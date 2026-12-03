@@ -1,0 +1,20 @@
+/*
+Theme Name: АМРЕС
+Theme URI: https://www.amres.ac.rs/
+Author: АМРЕС – Академска мрежа Републике Србије
+Author URI: https://www.amres.ac.rs/
+Description: Званична тема веб-сајта Академске мреже Републике Србије. Мега-мени, почетна страна са секцијама које се уређују кроз Прилагођавање, услуге, вести, догађаји и документи као посебни типови садржаја. Сав садржај на српској ћирилици.
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 6.8
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: amres
+Tags: one-column, two-columns, custom-menu, custom-logo, featured-images, translation-ready, theme-options
+*/
+
+/*
+ * Стилови теме налазе се у assets/css/main.css (компајлирано из assets/src/main.css).
+ * Овај фајл садржи само заглавље теме које WordPress захтева.
+ */

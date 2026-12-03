@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 128" role="img" aria-labelledby="title desc">
+  <title id="title">RCUB Media</title>
+  <desc id="desc">Računarski centar Univerziteta u Beogradu</desc>
+  <defs>
+    <pattern id="orange-pixels" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#f58220" />
+    </pattern>
+    <mask id="rcub-mask">
+      <rect width="432" height="128" fill="black" />
+      <text x="8" y="78" textLength="286" lengthAdjust="spacingAndGlyphs" font-family="Arial Black, Arial, sans-serif" font-size="75" font-weight="900" fill="white">RCUB</text>
+    </mask>
+  </defs>
+  <rect width="432" height="128" fill="#111e30" />
+  <rect x="0" y="0" width="300" height="92" fill="url(#orange-pixels)" mask="url(#rcub-mask)" />
+  <text x="306" y="77" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#f4f5f7">MEDIA</text>
+  <text x="10" y="116" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#f4f5f7">Računarski centar Univerziteta u Beogradu</text>
+</svg>

@@ -1,0 +1,48 @@
+[ req ]
+
+default_bits           = 2048
+
+default_keyfile        = keyfile.pem
+
+distinguished_name     = req_distinguished_name
+
+encrypt_key            = no 
+
+req_extensions         = v3_req
+
+ 
+
+[ req_distinguished_name ]
+
+countryName                    = Oznaka zemlje (2 znaka)
+countryName_default            = RS
+countryName_min                = 2
+countryName_max                = 2
+
+stateOrProvinceName            = Pun naziv drzave
+
+localityName                   = Lokacija (mesto)
+postalCode                     = Postanski broj
+
+streetAddress                  = Ulica i broj
+
+organizationName               = Zvanièni naziv institucije
+
+0.commonName                   = FQDN adresa servera
+0.commonName_max               = 64
+
+ 
+
+[ v3_req ]
+
+subjectAltName                 = @alt_names
+
+ 
+
+[ alt_names ]
+
+DNS.1                              =
+
+DNS.2                              =
+
+DNS.3                              =

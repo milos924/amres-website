@@ -1,0 +1,325 @@
+#########################################################
+# rsEdu.schema, v1.2  05.03.2014.
+#########################################################
+#
+#
+# 1.3.6.1.4.1.11067      = RCUB
+#             	    .1   = AMRES AAI
+#             	    .1.1 = attributes
+#            	    .1.2 = objectclass
+#
+#Lista promena
+# v1.2 05.03.2014. u rsEduPerson semu dodat displayName atribut nasledjen iz eduPerson seme
+# v1.3 30.01.2015. u rsEduPerson semu dodat rsEduIAMRESPassword atribut za potrebe web servisa
+
+#rsEduPerson klasa - sadrzi atribute koji opisuju osobu
+#
+#rsEduPersonUniqueNumber
+#Jedinstveni, zvanicno dodeljen, nacionalni brojni identifikator osobe.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.1
+		NAME 'rsEduPersonUniqueNumber'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+	)
+	
+#rsEduPersonEduLevel
+#Najvisi strucni stepen koji je osoba stekla u domenu obrazovanja
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.2
+		NAME 'rsEduPersonEduLevel'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+		SINGLE-VALUE
+   )
+ 
+#rsEduPersonAccessPhoneNumber
+#Pristupni broj telefona za Dial-up pristup.
+attributetype 
+	( 1.3.6.1.4.1.11067.1.1.3
+		NAME 'rsEduPersonAccessPhoneNumber'
+		DESC 'RFC2256: Telephone Number'
+		EQUALITY telephoneNumberMatch
+		SUBSTR telephoneNumberSubstringsMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.50{32} 
+	)
+	
+#rsEduPersonAffiliation
+#Definise nacin na koji je osoba povezana sa institucijom.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.10
+		NAME 'rsEduPersonAffiliation'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+	)
+
+#rsEduPersonPrimaryAffiliation
+#Definise nacin na koji je osoba primarno povezana sa institucijom.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.11
+		NAME 'rsEduPersonPrimaryAffiliation'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+		SINGLE-VALUE
+	)
+
+#rsEduPersonScopedAffiliation
+#Definise nacin na koji je osoba povezana sa institucijom, sa domenom institucije. 
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.12
+		NAME 'rsEduPersonScopedAffiliation'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+	)
+
+#rsEduPersonLocalNumber
+#Lokalni brojni identifikator osobe: npr za studenta broj studenta ili za zaposlenog broj zaposlenog.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.13
+		NAME 'rsEduPersonLocalNumber'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+		SINGLE-VALUE
+	)
+
+#rsEduPersonAddressCode
+#Postanski adresni kod (PAK) je niz karaktera koji jednoznacno odreduje adresu primaoca, jedinstven za teritoriju Republike Srbije.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.14
+		NAME 'rsEduPersonAddressCode'
+		DESC ''
+		EQUALITY numericStringMatch
+		SUBSTR numericStringSubstringsMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.36
+	)
+
+#rsEduPersonExtensionNumber
+#Broj telefonskog lokala osobe u instituciji
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.15
+		NAME 'rsEduPersonExtensionNumber'
+		DESC ''
+		EQUALITY numericStringMatch
+		SUBSTR numericStringSubstringsMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.36
+	)
+
+#rsEduPersonDesignation
+#Zvanje (akademski status) koju osoba ima u maticnoj instituciji.
+#Odnosi se na osobe koje su zaposlene, pri cemu osoba koja je zaposlena ne mora da ima akademski status.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.16
+		NAME 'rsEduPersonDesignation'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+		SINGLE-VALUE
+	)
+
+#rsEduPersonPosition
+#Pozicija na kojoj je soba u maticnoj instituciji.
+#Odnosi se na osobe koje su zaposlene, pri cemu zaposlena osoba ne mora da bude na poziciji.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.17
+		NAME 'rsEduPersonPosition'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+		SINGLE-VALUE
+	)
+
+#rsEduPersonStudyType
+#Odreduje tip studija koje osoba pohada.
+#Odnosi se na osobe koje su studenti, pri cemu svaki student treba da poseduje ovaj atribut.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.18
+		NAME 'rsEduPersonStudyType'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+		SINGLE-VALUE
+	)
+	
+#rsEduPersonStudyStatus
+#Odreduje status studiranja.
+#Odnosi se na osobe koje su studenti, pri cemu svaki student treba da poseduje ovaj atribut.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.19
+		NAME 'rsEduPersonStudyStatus'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+		SINGLE-VALUE
+	)
+
+#rsEduPersonStaffCategory
+#Vrsta posla koju osoba obavlja u maticnoj instituciji.
+#Atribut se odnosi se na osobe koje su zaposlene.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.20
+		NAME 'rsEduPersonStaffCategory'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+	)
+
+#rsEduPersonExpiryDate
+#Datum do koga vazi primarna povezanost sa institucijom zapisan prema RFC 3339 standardu (u formatu ggggmmdd)
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.21
+		NAME 'rsEduPersonExpiryDate'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+		SINGLE-VALUE
+	)
+#rsEduPersonActivationCode
+#Atribut koji se koristi za identifikaciju pri kreiranju digitalnog identiteta
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.22
+		NAME 'rsEduPersonActivationCode'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+		SINGLE-VALUE
+	)
+# Atribut za web servise koji ce moci da se koriste preko iAMRES-a
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.25
+		NAME 'rsEduIAMRESpassword'
+		DESC 'RFC4519/2307: password of user'
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+	)
+
+#rsEduPerson - definicija klase; ukljucuje i atribute person, eduPerson i schac seme
+objectclass
+	( 1.3.6.1.4.1.11067.1.2.1
+	NAME 'rsEduPerson'
+	SUP top STRUCTURAL
+	MUST ( cn $ sn $ givenName $ rsEduPersonUniqueNumber $
+		eduPersonPrincipalName $ uid $ userPassword $
+		o $ rsEduPersonAffiliation $ 
+		rsEduPersonScopedAffiliation)
+	MAY ( rsEduIAMRESPassword $ homePhone $ mobile $ homePostalAddress $ schacDateOfBirth $
+		rsEduPersonEduLevel $ preferredLanguage $
+		schacUserPrivateAttribute $ schacGender $ jpegPhoto $  
+                rsEduPersonPrimaryAffiliation $labeledURI $
+		userCertificate	$ eduPersonEntitlement $ eduPersonTargetedID $
+		rsEduPersonAccessPhoneNumber $ 
+		ou $ rsEduPersonLocalNumber $ mail $ schacUserPresenceID $
+		postalAddress $ postalCode $ l $ street $                   rsEduPersonAddressCode $
+		telephoneNumber $ rsEduPersonExtensionNumber $ facsimileTelephoneNumber $
+		rsEduPersonDesignation $ rsEduPersonPosition $
+		rsEduPersonStudyType $ rsEduPersonStudyStatus $
+		rsEduPersonStaffCategory $ rsEduPersonExpiryDate $ userClass $ rsEduPersonActivationCode $ description $ displayName)
+	)
+
+###############################################################################
+#
+#rsEduOrg klasa - sadrzi atribute koji opisuju instituciju
+#
+#rsEduOrgLegalName
+#Zvanicni naziv institucije
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.23
+		NAME 'rsEduOrgLegalName'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+	)
+
+#rsEduOrgUniqueNumber
+#Jedinstveni brojni identifikator institucije.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.4
+		NAME 'rsEduOrgUniqueNumber'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+	)
+
+#rsEduOrgDomainFQN
+#Puni naziv domena institucije saglasno standardu RFC 1034
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.5
+		NAME 'rsEduOrgDomainFQN'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+		SINGLE-VALUE
+	)
+
+#rsEduOrgType
+#Tip institucije, prema definisanom sifrarniku
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.6
+		NAME 'rsEduOrgType'
+		DESC ''
+		EQUALITY caseExactMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.15
+		SINGLE-VALUE
+	)
+
+#rsEduOrgMail
+#Elektronska adresa koja se koristi u zvanicnoj komunikaciji sa institucijom
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.7
+		NAME 'rsEduOrgMail'
+		DESC 'RFC1274: RFC822 Mailbox'
+		EQUALITY caseIgnoreIA5Match
+		SUBSTR caseIgnoreIA5SubstringsMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.26{256}
+	)
+	
+#rsEduOrgMobile
+#Broj mobilnog telefona institucije zapisan saglasno formatu za zapis internacionalnih telefonskih brojeva ITU E.123
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.8
+		NAME 'rsEduOrgMobile'
+		DESC 'RFC1274: mobile telephone number'
+		EQUALITY telephoneNumberMatch
+		SUBSTR telephoneNumberSubstringsMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.50
+	)
+	
+#rsEduOrgAddressCode
+#Postanski adresni kod (PAK) je niz karaktera koji jednoznacno odreduje adresu primaoca, jedinstven za teritoriju Republike Srbije.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.9
+		NAME 'rsEduOrgAddressCode'
+		DESC ''
+		EQUALITY numericStringMatch
+		SUBSTR numericStringSubstringsMatch
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.36
+	)
+
+#rsEduOrgLogo
+#Logotip institucije, u formatu slike.
+attributetype
+	( 1.3.6.1.4.1.11067.1.1.24
+		NAME 'rsEduOrgLogo'
+		DESC ''
+		SYNTAX 1.3.6.1.4.1.1466.115.121.1.28
+	)
+
+#rsEduOrganization - definicija klase; ukljucuje i atribute eduOrg i schac seme
+objectclass
+	( 1.3.6.1.4.1.11067.1.2.2
+	NAME 'rsEduOrganization'
+	SUP top STRUCTURAL
+	MUST ( rsEduOrgLegalName $ o $ rsEduOrgUniqueNumber $ rsEduOrgDomainFQN $
+		rsEduOrgType )
+	MAY ( rsEduOrgMail $ rsEduOrgMobile $ telephoneNumber $
+		facsimileTelephoneNumber $ postalAddress $ postalCode $
+		rsEduOrgAddressCode $ l $ street $ eduOrgHomePageURI $
+		eduOrgIdentityAuthNPolicyURI $ eduOrgWhitePagesURI $ rsEduOrgLogo $ description )
+	)
+
+###############################################################################

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="background" x1="100" y1="54" x2="1097" y2="727" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F8FC"/>
+      <stop offset=".55" stop-color="#E7EEF6"/>
+      <stop offset="1" stop-color="#D8E4F0"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="755" y1="230" x2="1094" y2="616" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#264E79"/>
+      <stop offset="1" stop-color="#102B4B"/>
+    </linearGradient>
+    <linearGradient id="fiber" x1="119" y1="650" x2="989" y2="192" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8474C"/>
+      <stop offset=".52" stop-color="#E26C62"/>
+      <stop offset="1" stop-color="#E7A36F"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#7891AA" stroke-opacity=".11"/>
+    </pattern>
+    <filter id="shadow" x="175" y="159" width="904" height="531" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1200v750H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v750H0z"/>
+
+  <!-- Institutional building silhouette -->
+  <ellipse cx="632" cy="644" fill="#183451" fill-opacity=".18" rx="421" ry="28" filter="url(#shadow)"/>
+  <path d="M280 332 630 194l351 138v24H280v-24Z" fill="#F9FBFD" stroke="#6B8299" stroke-width="3"/>
+  <path d="m321 329 309-121 310 121H321Z" fill="#E7EDF4" stroke="#6B8299" stroke-width="3"/>
+  <path d="M630 208v120" stroke="#91A4B7" stroke-width="2"/>
+  <path d="M252 356h756v25H252z" fill="#294863"/>
+  <path d="M277 381h706v22H277z" fill="#D8E1EA" stroke="#6B8299" stroke-width="3"/>
+  <path d="M300 402h660v197H300z" fill="#F8FAFC" stroke="#6B8299" stroke-width="3"/>
+  <path d="M278 599h704v28H278z" fill="#294863"/>
+  <path d="M252 627h756v20H252z" fill="#D8E1EA" stroke="#6B8299" stroke-width="3"/>
+  <g fill="#E2EAF2" stroke="#6B8299" stroke-width="3">
+    <path d="M348 403h56v196h-56z"/><path d="M459 403h56v196h-56z"/>
+    <path d="M570 403h56v196h-56z"/><path d="M681 403h56v196h-56z"/>
+    <path d="M792 403h56v196h-56z"/><path d="M903 403h34v196h-34z"/>
+  </g>
+  <g fill="#637E98">
+    <path d="M357 410h38v10h-38zM468 410h38v10h-38zM579 410h38v10h-38zM690 410h38v10h-38zM801 410h38v10h-38zM908 410h23v10h-23z"/>
+  </g>
+  <path d="M420 487h74v112h-74z" fill="#DCE7F1" stroke="#6B8299" stroke-width="3"/>
+  <path d="M437 504h40v95h-40z" fill="#294863"/>
+  <circle cx="468" cy="551" r="3" fill="#E7A36F"/>
+  <path d="M300 485h660M300 545h660" stroke="#7891A8" stroke-opacity=".42" stroke-width="2"/>
+
+  <!-- Digital network arcs and connected nodes -->
+  <path d="M77 570C222 427 338 500 473 424c115-65 153-169 310-165 122 3 190 76 333 11" stroke="url(#fiber)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M112 679c155-99 238-65 359-138 98-59 166-145 296-142 136 3 224 103 355 46" stroke="#2E6DA3" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M143 267c95 58 126 137 222 151 73 11 127-19 190-3 89 23 132 108 224 113 67 4 110-31 172-15" stroke="#527D9F" stroke-opacity=".48" stroke-width="3" stroke-dasharray="7 11"/>
+  <g fill="#F9FBFD" stroke="#D8474C" stroke-width="5">
+    <circle cx="77" cy="570" r="12"/><circle cx="226" cy="477" r="11"/><circle cx="473" cy="424" r="12"/>
+    <circle cx="783" cy="259" r="13"/><circle cx="1116" cy="270" r="12"/>
+  </g>
+  <g fill="#F9FBFD" stroke="#2E6DA3" stroke-width="4">
+    <circle cx="112" cy="679" r="10"/><circle cx="471" cy="541" r="11"/><circle cx="767" cy="399" r="12"/>
+    <circle cx="1122" cy="445" r="11"/><circle cx="365" cy="418" r="9"/>
+  </g>
+  <g fill="#D8474C" fill-opacity=".13">
+    <circle cx="77" cy="570" r="27"/><circle cx="783" cy="259" r="29"/><circle cx="1116" cy="270" r="27"/>
+  </g>
+
+  <!-- Fine signal rings -->
+  <g stroke="#2E6DA3" stroke-opacity=".25" stroke-width="2">
+    <circle cx="1022" cy="129" r="31"/><circle cx="1022" cy="129" r="54"/><circle cx="1022" cy="129" r="77"/>
+  </g>
+  <circle cx="1022" cy="129" r="7" fill="#D8474C"/>
+</svg>
