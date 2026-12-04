@@ -7,7 +7,7 @@ import { SidebarLayout, type SidebarGroup } from "@/components/site/SidebarLayou
 import { AppLink } from "@/components/site/AppLink";
 import { Button } from "@/components/ui/button";
 import { categoryLabels, getService } from "@/data/services";
-import { englishServices } from "@/data/locales/en";
+import { englishCopy, englishServices } from "@/data/locales/en";
 import { pageMeta } from "@/lib/seo";
 import { useContent } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
@@ -47,7 +47,10 @@ export const Route = createFileRoute("/usluge/$slug")({
   loader: ({ params }) => ({ slug: params.slug }),
   head: ({ loaderData }) => {
     const s = loaderData ? getService(loaderData.slug) : undefined;
-    return { meta: s ? pageMeta(s.title, s.short) : [{ title: "Услуга није пронађена | АМРЕС" }, { name: "robots", content: "noindex" }] };
+    const translation = s ? englishServices[s.slug] : undefined;
+    const title = s?.slug === "iamres-mrps" ? translation?.title ?? s.title : s?.title;
+    const description = s?.slug === "iamres-mrps" ? translation?.short ?? s.short : s?.short;
+    return { meta: s && title && description ? pageMeta(title, description) : [{ title: "Услуга није пронађена | АМРЕС" }, { name: "robots", content: "noindex" }] };
   },
   component: ServicePage,
 });
@@ -58,8 +61,10 @@ function ServicePage() {
   const { lang, t } = useLang();
   const s = services.find((service) => service.slug === slug);
   if (!s) throw notFound();
+  const alwaysEnglish = s.slug === "iamres-mrps";
+  const pageT = (label: string) => alwaysEnglish ? englishCopy[label] ?? label : t(label);
   const forInstitutions = s.audience.includes("institucije");
-  const translation = lang === "en" ? englishServices[s.slug] : undefined;
+  const translation = alwaysEnglish || lang === "en" ? englishServices[s.slug] : undefined;
   const serviceTitle = translation?.title ?? (lang === "en" ? t(s.title) : s.title);
   const serviceShort = translation?.short ?? (lang === "en" ? t(s.short) : s.short);
   const serviceDescription = translation?.description ?? s.description;
@@ -68,14 +73,18 @@ function ServicePage() {
 
   const groups: SidebarGroup[] = [
     {
-      title: t(categoryLabels[s.category]),
-      links: related.map((r) => ({ label: { sr: r.title, en: t(r.title) }, href: { service: r.slug } })),
+      title: pageT(categoryLabels[s.category]),
+      links: related.map((r) => {
+        const englishTitle = englishServices[r.slug]?.title ?? englishCopy[r.title] ?? r.title;
+        const label = alwaysEnglish ? englishTitle : r.title;
+        return { label: { sr: label, en: englishTitle }, href: { service: r.slug } };
+      }),
     },
     {
-      title: t("Каталози"),
+      title: pageT("Каталози"),
       links: [
-        { label: { sr: "Услуге за институције", en: t("Услуге за институције") }, href: { to: "/usluge-za-institucije" } },
-        { label: { sr: "Услуге за крајње кориснике", en: t("Услуге за крајње кориснике") }, href: { to: "/usluge-za-krajnje-korisnike" } },
+        { label: { sr: alwaysEnglish ? "Services for institutions" : "Услуге за институције", en: pageT("Услуге за институције") }, href: { to: "/usluge-za-institucije" } },
+        { label: { sr: alwaysEnglish ? "Services for end users" : "Услуге за крајње кориснике", en: pageT("Услуге за крајње кориснике") }, href: { to: "/usluge-za-krajnje-korisnike" } },
       ],
     },
   ];
@@ -83,13 +92,13 @@ function ServicePage() {
   return (
     <>
       <PageHeader
-        eyebrow={t(categoryLabels[s.category])}
+        eyebrow={alwaysEnglish ? "iAMRES Identity Federation" : pageT(categoryLabels[s.category])}
         title={serviceTitle}
         intro={serviceShort}
         crumbs={[
           forInstitutions
-            ? { label: t("Институције"), href: { to: "/usluge-za-institucije" } }
-            : { label: t("Крајњи корисници"), href: { to: "/usluge-za-krajnje-korisnike" } },
+            ? { label: pageT("Институције"), href: { to: "/usluge-za-institucije" } }
+            : { label: pageT("Крајњи корисници"), href: { to: "/usluge-za-krajnje-korisnike" } },
           { label: serviceTitle },
         ]}
         aside={
@@ -110,7 +119,7 @@ function ServicePage() {
             {renderInlineLinks(t(s.callout))}
           </aside>
         )}
-        <div className="prose-amres max-w-3xl">
+        <div className="prose-amres max-w-3xl" lang={alwaysEnglish ? "en" : undefined}>
           {serviceDescription.map((p, i) => (
             <p key={i}>
               {renderInlineLinks(t(p))}
@@ -192,7 +201,7 @@ function ServicePage() {
         </section>}
         </>}
 
-        <div className="mt-10 flex max-w-3xl flex-wrap gap-3">
+        {s.slug !== "iamres-mrps" && <div className="mt-10 flex max-w-3xl flex-wrap gap-3">
           {s.external && (
             <Button asChild variant="navy" size="xl">
               <a href={s.external.href} target="_blank" rel="noopener noreferrer">
@@ -205,7 +214,7 @@ function ServicePage() {
               {t("Контактирајте нас")} <ArrowRight />
             </Link>
           </Button>}
-        </div>
+        </div>}
       </SidebarLayout>
     </>
   );

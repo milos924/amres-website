@@ -80,6 +80,7 @@ function normalizePath(pathname: string) {
 
 export const amresUrlRewrites = {
   input: ({ url }: { url: URL }) => {
+    url.pathname = url.pathname.replace(/^\/en(?=\/|$)/i, "") || "/";
     const path = normalizePath(url.pathname).toLowerCase();
     const rewritten = legacyToCurrent.get(path);
     if (rewritten) url.pathname = rewritten;
@@ -89,6 +90,10 @@ export const amresUrlRewrites = {
     const path = normalizePath(url.pathname);
     const rewritten = currentToLegacy[path] ?? currentToLegacyDynamic[path];
     if (rewritten) url.pathname = rewritten;
+    const lang = typeof window !== "undefined" ? window.localStorage.getItem("amres-lang") : null;
+    if (lang === "en" && !/^\/en(?:\/|$)/i.test(url.pathname)) {
+      url.pathname = `/en${url.pathname === "/" ? "" : url.pathname}`;
+    }
     return url;
   },
 };

@@ -111,6 +111,94 @@ export const englishServices: Record<string, Partial<Pick<Service, "title" | "sh
   csirt: { title: "CSIRT", short: "Cybersecurity incident response and coordination for the AMRES community." },
   "digitalni-sertifikati": { title: "Digital certificates", short: "SSL/TLS certificates for eligible AMRES institutions." },
   "iamres-federacija": { title: "iAMRES Identity Federation", short: "Simplify secure access to services across institutions." },
+  "iamres-mrps": {
+    title: "Metadata Registration Practice Statement",
+    short: "",
+    description: [],
+    content: [
+      { paragraphs: ["Authors: A. Todosijević", "Publication date: 31.08.2022.", "Version: 2.0"] },
+      {
+        heading: "Definitions and Terminology",
+        paragraphs: [
+          'The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [RFC2119].',
+          "The following terms are used in this document:",
+        ],
+        list: [
+          "Identity Federation or iAMRES Identity Federation is the AMRES service by which identity federation is realized for AMRES needs, and within which Home organisations and Service Providers cooperate with the aim of authentication and exchange of appropriate data about end users in order to enable use of service.",
+          "iAMRES Federation Operator is the organization that provides identity federation services as described by the Terms for provision of identity federation services. Federation operator for iAMRES Identity Federation is AMRES.",
+          "Identity Federation User is AMRES user who has signed the agreement for Identity Federation User. Identity Federation User may be in capacity of Home organisation and/or Service Provider.",
+          "Identity Federation Partner is a legal entity that does not have the status of AMRES user, and that has signed agreement for Identity Federation Partner. Identity Federation Partner may be exclusively in capacity of Service Provider.",
+          "Terms for provision of identity federation services – A document describing the obligations, rights and expectations of the Federation members and the Identity Federation Operator, User and Partner.",
+          "Registered Representative – Individuals authorized to act on behlaf of the Federation User or Partner.",
+          "Entity – A discrete component that a Federation User or Partner wishes to register and describe in metadata. This is typically an Identity Provider or Service Provider.",
+        ],
+      },
+      {
+        heading: "Introduction and Applicability",
+        paragraphs: [
+          "This document describes the metadata registration practices of iAMRES Identity Federation.",
+          "This document is effective immediately starting from the publication date.",
+        ],
+      },
+      {
+        heading: "Member Eligibility and Ownership",
+        paragraphs: [
+          "The procedure for becoming a member of the Identity Federation is described in the Terms for provision of identity federation services document.",
+          "AMRES will register entities on behalf of Federation Partners and Users.",
+          "AMRES may choose to register entities during (i.e., before the completion of) the formal joining process in good faith that the procedure will be finished within a reasonable time. This is to avoid having dependencies between technical and non-technical issues that delay the joining process unduly. After that the entity will either be formally registered or removed.",
+          "AMRES may also choose to sponsor the registration of entities in the exceptional case where a service is considered to be of value to federation members but the party responsible for the entity is not currently willing or able to formally join the Federation at that time.",
+          "To register a new entity, the Registered Representative needs to send request to AMRES via e-mail helpdesk@amres.ac.rs.",
+          "Each entity's metadata is registered once with the iAMRES Identity Federation. Aggregated metadata of all registered entities is published by AMRES so that it can be consumed by all entities participating in iAMRES Identity Federation.",
+          "The Entity eduGAIN publishing policy varies:",
+        ],
+        list: [
+          "Identity Providers follow an opt-out policy, so they are published to eduGAIN, unless specified differently by the User they belong to.",
+          "Service Providers follow an opt-in policy: they are published to eduGAIN only if the User or the Partner they belong to explicitly ask for the eduGAIN publishing.",
+        ],
+      },
+      {
+        paragraphs: [
+          'iAMRES Identity Federation produces an "export metadata aggregate", published by AMRES, comprising the metadata of entities chosen to be exported to eduGAIN. The “export metadata aggregates” produced by the participating federations are all consumed by eduGAIN, which from them generates an "eduGAIN aggregate", that is made available for consumption by each participating federation.',
+          'Entities from the ”eduGAIN aggregate” are checked for conformance to iAMRES Identity Federation standards and if satisfactory are re-published in the “iAMRES Identity Federation\'s aggregates” by AMRES, which are consumed by entities in iAMRES Identity Federation.',
+        ],
+      },
+      {
+        heading: "Metadata Format",
+        paragraphs: [
+          "Metadata for all entities registered by the Federation Operator shall make use of the metadata extension to indicate that the iAMRES Federation Operator is the registrar for the entity and to detail the version of the MRPS statement that applies to the entity. The following is a non-normative example:",
+          '<mdrpi:RegistrationInfo registrationAuthority="https://federacija.iamres.ac.rs/" registrationInstant="2021-09-22T12:39:00Z"> <mdrpi:RegistrationPolicy xml:lang="en">https://www.amres.ac.rs/en/institutions/iamres-identity-federation/mrps </mdrpi:RegistrationPolicy> </mdrpi:RegistrationInfo>',
+        ],
+      },
+      {
+        heading: "Entity Eligibility and Validation",
+        paragraphs: ["For each entity, AMRES is responsible for verifying that:"],
+        list: [
+          "All required information is present in the metadata;",
+          "Metadata is correctly formatted;",
+          "Identity federation User or Partner has the right to use particular domain names in relation to entityID attributes and <shibmd:Scope> elements;",
+          "EntityID values are an absolute URI using http, https or urn schemes;",
+          "Only necessary attributes are requested;",
+          "Text content elements properly represents the organization or service(s) concerned;",
+          "URLs specified in the metadata are valid;",
+          "Protocol endpoints are properly protected with TLS/SSL certificates.",
+        ],
+      },
+      {
+        heading: "Entity Management",
+        paragraphs: [
+          "Once a Federation User or Partner has joined the iAMRES Identity Federation new entities may be added, modified or removed by the organisation with the approval of the Federation Operator.",
+          "To change or remove an entity that has already been registered, the Registered Representative needs to send request to AMRES via e-mail helpdesk@amres.ac.rs.",
+          "AMRES may amend or modify the Identity federation metadata at any time in order to, for example, but not limited to:",
+        ],
+        list: [
+          "ensure the security and integrity of the metadata;",
+          "comply with Interfederation agreements;",
+          "improve interoperability, or",
+          "generally add value to the metadata.",
+        ],
+      },
+    ],
+  },
   "video-konferencije": { title: "Video conferencing", short: "Professional video links between equipped rooms and institutions." },
   "veb-konferencije": {
     title: "Web conferencing",

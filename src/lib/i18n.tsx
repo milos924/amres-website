@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { englishCopy } from "@/data/locales/en";
+import { translateSerbianBatch } from "@/lib/translation.server";
 
 export type Lang = "sr" | "en";
 /** Bilingual label: Serbian Cyrillic is the source language, English is the secondary version. */
@@ -12,8 +14,7 @@ type LangContextValue = {
 };
 
 const STORAGE_KEY = "amres-lang";
-const TRANSLATION_CACHE_KEY = "amres-translation-cache-v1";
-const GOOGLE_TRANSLATE_API_KEY = import.meta.env["VITE_GOOGLE_TRANSLATE_API_KEY"] as string | undefined;
+const TRANSLATION_CACHE_KEY = "amres-translation-cache-v2";
 
 function splitTranslationText(text: string, maxBytes = 440): string[] {
   const words = text.trim().split(/\s+/u);
@@ -32,8 +33,7 @@ function splitTranslationText(text: string, maxBytes = 440): string[] {
   return chunks;
 }
 
-/** Translate page text that has no authored English copy. MyMemory is keyless,
- * but its free anonymous allowance is limited, so successful results are cached. */
+/** Translate page text that has no authored English copy through the server translator. */
 function useDocumentTranslation(lang: Lang) {
   const originalsRef = useRef(new WeakMap<Text, string>());
   const activeRef = useRef(new WeakSet<Text>());
@@ -53,6 +53,10 @@ function useDocumentTranslation(lang: Lang) {
     };
 
     const visit = (root: Node) => {
+      if (root instanceof Text) {
+        queued.add(root);
+        return;
+      }
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
           const parent = node.parentElement;
@@ -84,95 +88,72 @@ function useDocumentTranslation(lang: Lang) {
         else apiQueue.push({ node, source });
       }
 
-      if (GOOGLE_TRANSLATE_API_KEY) {
-        // Google accepts arrays of strings, so one request can translate many
-        // page fragments together (up to 5,000 characters per request).
-        const batches: typeof apiQueue[] = [];
-        let batch: typeof apiQueue = [];
-        let chars = 0;
-        for (const item of apiQueue) {
-          if (batch.length >= 100 || chars + item.source.length > 4500) {
-            if (batch.length) batches.push(batch);
-            batch = [];
-            chars = 0;
-          }
-          batch.push(item);
-          chars += item.source.length;
+      const chunks = apiQueue.flatMap((item) =>
+        splitTranslationText(item.source, 4200).map((source, index, all) => ({
+          ...item,
+          original: item.source,
+          source,
+          index,
+          count: all.length,
+        })),
+      );
+      const batches: typeof chunks[] = [];
+      let batch: typeof chunks = [];
+      let bytes = 0;
+      for (const item of chunks) {
+        const itemBytes = new TextEncoder().encode(item.source).length;
+        if (batch.length >= 100 || bytes + itemBytes > 4500) {
+          if (batch.length) batches.push(batch);
+          batch = [];
+          bytes = 0;
         }
-        if (batch.length) batches.push(batch);
-        let cursor = 0;
-        const translateBatch = async () => {
-          while (cursor < batches.length && !stopped) {
-            const current = batches[cursor++];
-            if (!current) continue;
+        batch.push(item);
+        bytes += itemBytes;
+      }
+      if (batch.length) batches.push(batch);
+
+      const translatedByNode = new Map<Text, { source: string; parts: string[]; count: number }>();
+      let cursor = 0;
+      const translateBatch = async () => {
+        while (cursor < batches.length && !stopped) {
+          const current = batches[cursor++];
+          if (!current) continue;
+          let result: Awaited<ReturnType<typeof translateSerbianBatch>> | undefined;
+          for (let attempt = 0; attempt < 3 && !result && !stopped; attempt += 1) {
             try {
-              const response = await fetch(`https://translation.googleapis.com/language/translate/v2?key=${encodeURIComponent(GOOGLE_TRANSLATE_API_KEY)}`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ q: current.map((item) => item.source), source: "sr", target: "en", format: "text" }),
-              });
-              if (!response.ok) continue;
-              const result = await response.json() as { data?: { translations?: Array<{ translatedText?: string }> } };
-              const translations = result.data?.translations ?? [];
-              current.forEach((item, index) => {
-                const translated = translations[index]?.translatedText?.trim();
-                if (translated) {
-                  cache[item.source] = translated;
-                  pending.set(item.node, { source: item.source, translated });
-                }
-              });
-            } catch {
-              // Leave failed fragments in Serbian; do not replace them with partial text.
+              result = await translateSerbianBatch({ data: { texts: current.map((item) => item.source) } });
+            } catch (error) {
+              const message = error instanceof Error ? error.message : "";
+              if (/not configured/i.test(message) || attempt === 2) {
+                console.error("Page translation failed.", error);
+              } else {
+                await new Promise((resolve) => setTimeout(resolve, 400 * 2 ** attempt));
+              }
             }
           }
-        };
-        await Promise.all(Array.from({ length: Math.min(4, batches.length) }, () => translateBatch()));
-      } else {
-        // Split long paragraphs into valid MyMemory requests. The public API
-        // rejects q values above 500 bytes, which used to leave whole paragraphs untranslated.
-        let cursor = 0;
-        let quotaReached = false;
-        const translateOne = async () => {
-          while (cursor < apiQueue.length && !stopped && !quotaReached) {
-            const item = apiQueue[cursor++];
-            if (!item) continue;
-            try {
-              const chunks = splitTranslationText(item.source);
-              const translatedChunks: string[] = [];
-              for (const chunk of chunks) {
-                const params = new URLSearchParams({ q: chunk, langpair: "sr|en" });
-                const response = await fetch(`https://api.mymemory.translated.net/get?${params}`);
-                const result = await response.json() as {
-                  responseStatus?: number;
-                  responseDetails?: string;
-                  responseData?: { translatedText?: string };
-                };
-                if (
-                  response.status === 429 ||
-                  result.responseStatus === 429 ||
-                  /quota|limit|429|daily|free translation/i.test(result.responseDetails ?? "")
-                ) {
-                  quotaReached = true;
-                  break;
-                }
-                const translated = result.responseData?.translatedText?.trim();
-                if (response.ok && result.responseStatus === 200 && translated && translated !== chunk) {
-                  translatedChunks.push(translated);
-                } else {
-                  translatedChunks.push(chunk);
-                }
-              }
-              if (translatedChunks.length) {
-                const translated = translatedChunks.join(" ");
-                cache[item.source] = translated;
-                pending.set(item.node, { source: item.source, translated });
-              }
-            } catch {
-              // MyMemory may be unavailable or out of its free daily quota.
-            }
+          if (result) {
+            current.forEach((item, index) => {
+              const translated = result.translations[index];
+              if (!translated) return;
+              cache[item.source] = translated;
+              const entry = translatedByNode.get(item.node) ?? {
+                source: item.original,
+                parts: Array.from({ length: item.count }, () => ""),
+                count: item.count,
+              };
+              entry.parts[item.index] = translated;
+              translatedByNode.set(item.node, entry);
+            });
           }
-        };
-        await Promise.all(Array.from({ length: Math.min(2, apiQueue.length) }, () => translateOne()));
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(4, batches.length) }, () => translateBatch()));
+      for (const [node, entry] of translatedByNode) {
+        if (entry.parts.length === entry.count && entry.parts.every(Boolean)) {
+          const translated = entry.parts.join(" ");
+          cache[entry.source] = translated;
+          pending.set(node, { source: entry.source, translated });
+        }
       }
 
       if (!stopped) {
@@ -197,7 +178,10 @@ function useDocumentTranslation(lang: Lang) {
       while ((node = walker.nextNode())) {
         const textNode = node as Text;
         const original = originals.get(textNode);
-        if (original !== undefined) textNode.data = original;
+        if (original !== undefined) {
+          textNode.data = original;
+          active.delete(textNode);
+        }
       }
       return;
     }
@@ -231,12 +215,25 @@ const LangContext = createContext<LangContextValue>({
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("sr");
+  const publicPath = useRouterState({ select: (state) => state.location.publicHref ?? state.location.pathname });
+  const [lang, setLangState] = useState<Lang>(() => /^\/en(?:\/|$)/i.test(publicPath) ? "en" : "sr");
 
   useEffect(() => {
+    const fromUrl: Lang | undefined = /^\/en(?:\/|$)/i.test(publicPath) ? "en" : undefined;
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "en" || stored === "sr") setLangState(stored);
-  }, []);
+    const next = fromUrl ?? (stored === "en" || stored === "sr" ? stored : "sr");
+    setLangState(next);
+    window.localStorage.setItem(STORAGE_KEY, next);
+
+    const pathname = window.location.pathname;
+    const unprefixed = pathname.replace(/^\/en(?=\/|$)/i, "") || "/";
+    const localized = next === "en"
+      ? `/en${unprefixed === "/" ? "" : unprefixed}`
+      : unprefixed;
+    if (localized !== pathname) {
+      window.history.replaceState(window.history.state, "", `${localized}${window.location.search}${window.location.hash}`);
+    }
+  }, [publicPath]);
 
   useEffect(() => {
     document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : "en";
@@ -247,6 +244,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
     window.localStorage.setItem(STORAGE_KEY, next);
+    const pathname = window.location.pathname;
+    const unprefixed = pathname.replace(/^\/en(?=\/|$)/i, "") || "/";
+    const localized = next === "en"
+      ? `/en${unprefixed === "/" ? "" : unprefixed}`
+      : unprefixed;
+    if (localized !== pathname) {
+      window.history.replaceState(window.history.state, "", `${localized}${window.location.search}${window.location.hash}`);
+    }
   }, []);
 
   const t = useCallback(

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import type { Href } from "@/data/navigation";
+import { useLang } from "@/lib/i18n";
 
 type Props = {
   href: Href;
@@ -13,7 +14,11 @@ type Props = {
 
 /** Renders the right kind of link (typed internal route or external URL) for a nav Href. */
 export function AppLink({ href, className, children, onClick, activeClassName }: Props) {
-  const extra = activeClassName ? { activeProps: { className: activeClassName } } : {};
+  const { lang } = useLang();
+  const extra = {
+    key: lang,
+    ...(activeClassName ? { activeProps: { className: activeClassName } } : {}),
+  };
   if ("external" in href) {
     return (
       <a href={href.external} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
