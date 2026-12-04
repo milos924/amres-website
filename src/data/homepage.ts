@@ -14,7 +14,7 @@ export const homeCopy = {
     aboutLink: "Сазнајте више о нама",
     metrics: [
       ["50", "градова у мрежи"],
-      ["10 Gb/s", "капацитет мреже"],
+      ["100 Gb/s", "капацитет мреже"],
       ["24/7", "надзор и подршка"],
     ],
     mapTitle: "Апстрактни приказ АМРЕС мреже која повезује градове Србије",
@@ -70,7 +70,7 @@ export const homeCopyEn = {
     description: "Reliable digital infrastructure for education, science and research. We connect academic and research institutions with modern digital services and the international research community.",
     servicesLink: "AMRES services",
     aboutLink: "Learn more about us",
-    metrics: [["50", "cities connected"], ["10 Gb/s", "backbone capacity"], ["24/7", "monitoring and support"]],
+    metrics: [["50", "cities connected"], ["100 Gb/s", "backbone capacity"], ["24/7", "monitoring and support"]],
     mapTitle: "Abstract view of the AMRES network connecting cities across Serbia",
     mapCaption: "Active access points · network backbone · GÉANT",
   },

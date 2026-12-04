@@ -73,7 +73,7 @@ const links: [string, string][] = [
   ["ue", "iv"], ["ue", "ca"], ["ca", "gm"], ["ca", "kv"], ["kv", "kg"], ["kv", "ks"], ["ks", "ja"],
   ["ml", "bg"], ["bg", "va"], ["sd", "po"], ["bo", "za"], ["za", "ne"], ["ne", "kl"],
   ["po", "vp"], ["bg", "vp"], ["vp", "ja"], ["ja", "pa2"], ["vp", "kg"], ["ni", "pi"], ["pi", "di"], ["ni", "pk"],
-  ["ni", "le"], ["le", "me"], ["le", "vr"], ["vr", "bu"], ["vr", "pre"], ["ni", "ks"], ["ni", "bo"], ["pa", "bg"], ["vs", "pa"],
+  ["ni", "le"], ["le", "me"], ["le", "vr"], ["vr", "bu"], ["vr", "pre"], ["ni", "ks"], ["ni", "za"], ["pa", "bg"], ["vs", "pa"],
 ];
 
 const W = 400;
