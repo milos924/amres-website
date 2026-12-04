@@ -1,47 +1,79 @@
 import { cn } from "@/lib/utils";
 import { serbiaOutline } from "@/data/serbia-outline";
 
-type City = { id: string; name: string; lat: number; lon: number; hub?: boolean };
+type City = {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  hub?: boolean;
+  labelDx?: number;
+  labelDy?: number;
+  labelAnchor?: "start" | "end";
+};
 
-// Selected AMRES points of presence (approximate coordinates).
+// AMRES points of presence shown on the infrastructure map (approximate coordinates).
 const cities: City[] = [
-  { id: "su", name: "Суботица", lat: 46.1, lon: 19.67 },
-  { id: "so", name: "Сомбор", lat: 45.77, lon: 19.11 },
-  { id: "ki", name: "Кикинда", lat: 45.83, lon: 20.47 },
+  { id: "bg", name: "Београд", lat: 44.79, lon: 20.45, hub: true },
   { id: "ns", name: "Нови Сад", lat: 45.25, lon: 19.84, hub: true },
+  { id: "ni", name: "Ниш", lat: 43.32, lon: 21.9, hub: true },
+  { id: "kg", name: "Крагујевац", lat: 44.01, lon: 20.91, hub: true, labelDy: -2 },
+  { id: "su", name: "Суботица", lat: 46.1, lon: 19.67 },
+  { id: "ki", name: "Кикинда", lat: 45.83, lon: 20.47 },
   { id: "zr", name: "Зрењанин", lat: 45.38, lon: 20.39 },
   { id: "vs", name: "Вршац", lat: 45.12, lon: 21.3 },
   { id: "pa", name: "Панчево", lat: 44.87, lon: 20.64 },
-  { id: "bg", name: "Београд", lat: 44.79, lon: 20.45, hub: true },
-  { id: "sm", name: "Ср. Митровица", lat: 44.97, lon: 19.61 },
+  { id: "so", name: "Сомбор", lat: 45.77, lon: 19.11 },
+  { id: "ap", name: "Апатин", lat: 45.67, lon: 18.98 },
+  { id: "vb", name: "Врбас", lat: 45.57, lon: 19.64 },
+  { id: "bc", name: "Бечеј", lat: 45.62, lon: 20.04 },
+  { id: "in", name: "Инђија", lat: 45.05, lon: 20.08 },
+  { id: "zv", name: "Зворник", lat: 44.38, lon: 19.12 },
+  { id: "si", name: "Шид", lat: 45.13, lon: 19.23 },
+  { id: "sm", name: "Сремска Митровица", lat: 44.97, lon: 19.61 },
   { id: "sa", name: "Шабац", lat: 44.75, lon: 19.69 },
   { id: "lo", name: "Лозница", lat: 44.53, lon: 19.22 },
   { id: "va", name: "Ваљево", lat: 44.27, lon: 19.89 },
-  { id: "sd", name: "Смедерево", lat: 44.66, lon: 20.93 },
-  { id: "po", name: "Пожаревац", lat: 44.62, lon: 21.19 },
-  { id: "kg", name: "Крагујевац", lat: 44.01, lon: 20.91, hub: true },
-  { id: "ja", name: "Јагодина", lat: 43.98, lon: 21.26 },
   { id: "ue", name: "Ужице", lat: 43.86, lon: 19.84 },
+  { id: "pr", name: "Пријепоље", lat: 43.39, lon: 19.65 },
+  { id: "iv", name: "Ивањица", lat: 43.58, lon: 20.23 },
   { id: "ca", name: "Чачак", lat: 43.89, lon: 20.35 },
   { id: "kv", name: "Краљево", lat: 43.72, lon: 20.69 },
   { id: "ks", name: "Крушевац", lat: 43.58, lon: 21.33 },
+  { id: "ja", name: "Јагодина", lat: 43.98, lon: 21.26, labelDx: 8, labelDy: 3.5 },
+  { id: "vp", name: "Велика Плана", lat: 44.33, lon: 21.08 },
+  { id: "ml", name: "Младеновац", lat: 44.44, lon: 20.70 },
+  { id: "sd", name: "Смедерево", lat: 44.66, lon: 20.93, labelDy: -3 },
+  { id: "po", name: "Пожаревац", lat: 44.62, lon: 21.19 },
+  { id: "pa2", name: "Параћин", lat: 43.86, lon: 21.41 },
+  { id: "gm", name: "Горњи Милановац", lat: 44.03, lon: 20.46, labelDy: -8, labelAnchor: "middle" },
+  { id: "le", name: "Лесковац", lat: 42.99, lon: 21.94 },
+  { id: "pk", name: "Прокупље", lat: 43.23, lon: 21.59 },
+  { id: "vr", name: "Врање", lat: 42.55, lon: 21.9 },
+  { id: "me", name: "Медвеђа", lat: 42.84, lon: 21.58, labelDx: 0, labelDy: 12, labelAnchor: "middle" },
+  { id: "bu", name: "Бујановац", lat: 42.46, lon: 21.77 },
+  { id: "pre", name: "Прешево", lat: 42.31, lon: 21.65 },
   { id: "bo", name: "Бор", lat: 44.08, lon: 22.1 },
   { id: "za", name: "Зајечар", lat: 43.9, lon: 22.27 },
-  { id: "ni", name: "Ниш", lat: 43.32, lon: 21.9, hub: true },
+  { id: "ne", name: "Неготин", lat: 44.23, lon: 22.53 },
+  { id: "kl", name: "Кладово", lat: 44.61, lon: 22.61 },
   { id: "pi", name: "Пирот", lat: 43.15, lon: 22.59 },
+  { id: "di", name: "Димитровград", lat: 43.02, lon: 22.77 },
   { id: "np", name: "Нови Пазар", lat: 43.14, lon: 20.51 },
-  { id: "pk", name: "Прокупље", lat: 43.23, lon: 21.59 },
-  { id: "le", name: "Лесковац", lat: 42.99, lon: 21.94 },
-  { id: "km", name: "К. Митровица", lat: 42.89, lon: 20.87 },
-  { id: "vr", name: "Врање", lat: 42.55, lon: 21.9 },
+  { id: "ra", name: "Рашка", lat: 43.29, lon: 20.62 },
+  { id: "sj", name: "Сјеница", lat: 43.27, lon: 19.99 },
+  { id: "tu", name: "Тутин", lat: 42.99, lon: 20.33 },
+  { id: "km", name: "Косовска Митровица", lat: 42.89, lon: 20.87 },
 ];
 
 const links: [string, string][] = [
-  ["su", "ns"], ["su", "so"], ["so", "ns"], ["su", "ki"], ["ki", "zr"], ["zr", "bg"], ["ns", "bg"],
-  ["ns", "sm"], ["sm", "sa"], ["vs", "pa"], ["pa", "bg"], ["bg", "sa"], ["sa", "lo"], ["lo", "va"],
-  ["bg", "va"], ["va", "ue"], ["ue", "ca"], ["ca", "kv"], ["kv", "np"], ["np", "km"], ["bg", "sd"],
-  ["sd", "po"], ["po", "bo"], ["bo", "za"], ["za", "ni"], ["bg", "kg"], ["kg", "ca"], ["kg", "ja"],
-  ["ja", "ks"], ["ks", "kv"], ["ja", "ni"], ["ni", "pk"], ["pk", "km"], ["ni", "pi"], ["ni", "le"], ["le", "vr"],
+  ["su", "ns"], ["su", "ki"], ["ki", "zr"], ["zr", "pa"], ["so", "ap"], ["ap", "ns"], ["ns", "vb"], ["ns", "bc"],
+  ["ns", "in"], ["in", "bg"], ["ns", "sm"], ["sm", "si"], ["sm", "sa"], ["sa", "lo"], ["lo", "zv"],
+  ["va", "ue"], ["ue", "pr"], ["sj", "np"], ["np", "tu"], ["np", "ra"], ["ra", "kv"], ["np", "km"],
+  ["ue", "iv"], ["ue", "ca"], ["ca", "gm"], ["ca", "kv"], ["kv", "kg"], ["kv", "ks"], ["ks", "ja"],
+  ["ml", "bg"], ["bg", "va"], ["sd", "po"], ["bo", "za"], ["za", "ne"], ["ne", "kl"],
+  ["po", "vp"], ["bg", "vp"], ["vp", "ja"], ["ja", "pa2"], ["vp", "kg"], ["ni", "pi"], ["pi", "di"], ["ni", "pk"],
+  ["ni", "le"], ["le", "me"], ["le", "vr"], ["vr", "bu"], ["vr", "pre"], ["ni", "ks"], ["ni", "bo"], ["pa", "bg"], ["vs", "pa"],
 ];
 
 const W = 400;
@@ -125,8 +157,9 @@ export function NetworkMap({ variant = "dark", labels = "hubs", className, title
             <circle cx={p.x} cy={p.y} r={c.hub ? 4.2 : 2.4} className={c.hub ? (dark ? "fill-signal" : "fill-signal-strong") : node} />
             {showLabel && (
               <text
-                x={p.x + (c.hub ? 9 : 6)}
-                y={p.y + 3.5}
+                x={p.x + (c.labelDx ?? (c.hub ? 9 : 6))}
+                y={p.y + (c.labelDy ?? 3.5)}
+                textAnchor={c.labelAnchor}
                 className={cn(label, c.hub ? "text-[11px] font-semibold" : "text-[8.5px]", c.hub && dark && "fill-ink-foreground")}
               >
                 {c.name}
