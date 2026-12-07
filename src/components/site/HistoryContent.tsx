@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
 import historyText from "@/data/history-content.md?raw";
+import historyTextEn from "@/data/history-content.en.md?raw";
+import { useLang } from "@/lib/i18n";
 
 function inlineLinks(text: string): ReactNode[] {
   return text.split(/(\[[^\]]+\]\(https?:\/\/[^)]+\))/g).map((part, index) => {
@@ -14,7 +16,8 @@ function inlineLinks(text: string): ReactNode[] {
 }
 
 export function HistoryContent() {
-  const blocks = historyText.trim().split(/\n\s*\n/);
+  const { lang } = useLang();
+  const blocks = (lang === "en" ? historyTextEn : historyText).trim().split(/\n\s*\n/);
 
   return (
     <div className="prose-amres max-w-3xl space-y-5">

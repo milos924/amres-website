@@ -62,7 +62,7 @@ export function ServiceCatalog({ audience, steps, showSteps = true }: { audience
               <p className="mt-2 text-justify text-sm leading-relaxed text-body">{lang === "en" ? englishServices[s.slug]?.short ?? t(s.short) : s.short}</p>
               <p className="mt-5 flex gap-2 border-t pt-4 text-xs leading-relaxed text-muted-foreground">
                 <Check className="mt-0.5 size-3.5 shrink-0 text-success" />
-                <span><span className="font-semibold text-foreground">{t("Право коришћења: ")}</span>{t(s.eligibility)}</span>
+                <span><span className="font-semibold text-foreground">{t("Право коришћења: ")}</span>{lang === "en" ? englishServices[s.slug]?.eligibility ?? t(s.eligibility) : s.eligibility}</span>
               </p>
               <span className="mt-auto flex items-center gap-1.5 pt-6 text-sm font-semibold text-navy">
                 {t("Процедура и детаљи")}

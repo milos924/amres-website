@@ -3,11 +3,12 @@ import { useMemo, useState } from "react";
 
 import { amresUsers } from "@/data/amres-users";
 import { useLang } from "@/lib/i18n";
+import { serbianLatin } from "@/lib/serbian";
 
 const pageSizes = [10, 25, 50, 100];
 
 export function AmresUserDirectory() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(10);
@@ -15,7 +16,7 @@ export function AmresUserDirectory() {
   const filteredUsers = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase("sr");
     return needle
-      ? amresUsers.filter((user) => user.toLocaleLowerCase("sr").includes(needle))
+      ? amresUsers.filter((user) => user.toLocaleLowerCase("sr").includes(needle) || serbianLatin(user).toLocaleLowerCase("en").includes(needle))
       : amresUsers;
   }, [query]);
 
@@ -80,7 +81,7 @@ export function AmresUserDirectory() {
           <tbody>
             {pageUsers.map((user, index) => (
               <tr key={`${user}-${currentPage * pageSize + index}`} className="odd:bg-slate-200 even:bg-white hover:bg-signal/10">
-                <td className="border-b border-slate-500 px-4 py-3 leading-relaxed text-slate-950">{user}</td>
+                <td className="border-b border-slate-500 px-4 py-3 leading-relaxed text-slate-950">{lang === "en" ? serbianLatin(user) : user}</td>
               </tr>
             ))}
             {pageUsers.length === 0 && (

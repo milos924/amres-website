@@ -10,6 +10,7 @@ import { getInfoPage, type InfoPage } from "@/data/info-pages";
 import { pageMeta } from "@/lib/seo";
 import { useContent } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
+import { serbianLatin } from "@/lib/serbian";
 
 function renderInlineLinks(text: string) {
   return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
@@ -67,7 +68,7 @@ function InfoPageView() {
 
 export function InfoPageContent({ slug, page: directPage }: { slug?: string; page?: InfoPage }) {
   const { infoPages } = useContent();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const p = directPage ?? infoPages.find((page) => page.slug === slug);
   if (!p) throw notFound();
   const isInst = p.group === "institucije";
@@ -95,7 +96,7 @@ export function InfoPageContent({ slug, page: directPage }: { slug?: string; pag
               {s.list && (
                 <ul>
                   {s.list.map((li) => (
-                    <li key={li}>{renderInlineLinks(t(li))}</li>
+                    <li key={li}>{renderInlineLinks(lang === "en" && p.slug === "iamres-lista-korisnika-i-servisa" ? serbianLatin(t(li)) : t(li))}</li>
                   ))}
                 </ul>
               )}

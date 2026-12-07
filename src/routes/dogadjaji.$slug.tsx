@@ -54,16 +54,15 @@ function EventPage() {
   if (!event || event.externalUrl) throw notFound();
   const translation = lang === "en" ? englishEvents[event.slug] : undefined;
   const title = translation?.title ?? t(event.title);
-  const contentBlocks: EventContentBlock[] | undefined = translation?.details
-    ? translation.details.map((paragraph) => ({ paragraph }))
-    : event.contentBlocks ?? event.details?.map((paragraph) => ({ paragraph }));
+  const contentBlocks: EventContentBlock[] | undefined = translation?.contentBlocks
+    ?? (translation?.details ? translation.details.map((paragraph) => ({ paragraph })) : event.contentBlocks ?? event.details?.map((paragraph) => ({ paragraph })));
 
   return (
     <>
       <PageHeader
-        eyebrow={event.contentBlocks || event.slug.startsWith("iamres-trening") ? undefined : `${t(event.type)} · ${translation?.dateLabel ?? event.dateLabel}`}
+        eyebrow={event.contentBlocks && !translation?.contentBlocks || event.slug.startsWith("iamres-trening") ? undefined : `${t(event.type)} · ${translation?.dateLabel ?? event.dateLabel}`}
         title={title}
-        intro={event.contentBlocks || event.slug.startsWith("iamres-trening") ? undefined : translation?.description ?? t(event.description)}
+        intro={event.contentBlocks && !translation?.contentBlocks || event.slug.startsWith("iamres-trening") ? undefined : translation?.description ?? t(event.description)}
         crumbs={[{ label: t("Догађаји"), href: { to: "/dogadjaji" } }, { label: title }]}
       />
       <article className="container-site max-w-4xl py-14">
@@ -74,15 +73,15 @@ function EventPage() {
         </div>
         {event.registrationUrl && (
           <p className="mt-8">
-            <a href={event.registrationUrl} target="_blank" rel="noreferrer" className="inline-flex rounded-sm bg-signal px-5 py-3 text-sm font-semibold text-black underline-offset-4 hover:underline">РЕГИСТРАЦИЈА</a>
+          <a href={event.registrationUrl} target="_blank" rel="noreferrer" className="inline-flex rounded-sm bg-signal px-5 py-3 text-sm font-semibold text-black underline-offset-4 hover:underline">{t("РЕГИСТРАЦИЈА")}</a>
           </p>
         )}
         <div className="mt-10 overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm text-black">
             <thead>
               <tr className="bg-signal text-black">
-                <th scope="col" className="border border-signal-strong px-4 py-3 font-semibold">Време одржавања</th>
-                <th scope="col" className="border border-signal-strong px-4 py-3 font-semibold">Место одржавања</th>
+                <th scope="col" className="border border-signal-strong px-4 py-3 font-semibold">{t("Време одржавања")}</th>
+                <th scope="col" className="border border-signal-strong px-4 py-3 font-semibold">{t("Место одржавања")}</th>
               </tr>
             </thead>
             <tbody>
@@ -117,8 +116,8 @@ function EventPage() {
               <table className="w-full border-collapse text-left text-sm text-black">
                 <thead>
                   <tr className="bg-signal text-black">
-                    <th scope="col" className="w-40 border border-signal-strong px-4 py-3 font-semibold">Време</th>
-                    <th scope="col" className="border border-signal-strong px-4 py-3 font-semibold">Агенда</th>
+                    <th scope="col" className="w-40 border border-signal-strong px-4 py-3 font-semibold">{t("Време")}</th>
+                    <th scope="col" className="border border-signal-strong px-4 py-3 font-semibold">{t("Агенда")}</th>
                   </tr>
                 </thead>
                 <tbody>

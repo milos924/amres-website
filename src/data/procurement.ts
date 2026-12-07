@@ -1873,5 +1873,6 @@ export const procurementCopy = {
   documentation: "Документација поступка",
   documentCount: "докумената",
   noDocuments: "Набавке на које се ЗЈН не примењује",
+  originalPage: "Изворна страница",
 } as const;
 

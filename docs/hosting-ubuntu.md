@@ -55,34 +55,9 @@ sudo -u amres-site bash -c \
 
 Build je podešen za Nitro `node-server` i treba da napravi `/.output/server/index.mjs` u direktorijumu projekta. Aplikaciju pokrećeš komandom `npm start`; `npm run dev` je samo za razvoj.
 
-Ako su za build potrebne promenljive `VITE_*`, obezbedi ih pre `npm run build`-a. Vrednosti prefiksirane sa `VITE_` ulaze u JavaScript koji se šalje pregledaču, zato u njih ne stavljaj tajne. Posebno ograniči API ključ za Google Translate na potreban API i domen, ako je ta opcija uključena.
+Ako su za build potrebne promenljive `VITE_*`, obezbedi ih pre `npm run build`-a. Vrednosti prefiksirane sa `VITE_` ulaze u JavaScript koji se šalje pregledaču, zato u njih ne stavljaj tajne.
 
-## 4. Podešavanje engleskog prevoda
-
-Za prevod dinamičkog sadržaja aplikacija poziva Google Cloud Translation sa servera. API ključ se čuva samo na serveru i ne šalje se u JavaScript pregledača. U Google Cloud projektu uključi Cloud Translation API i napravi ključ ograničen na taj API; po mogućnosti ograniči ga i na izlaznu IP adresu servera.
-
-Za lokalni razvoj prosledi ključ procesu koji pokreće Vite. U PowerShell-u:
-
-```powershell
-$env:GOOGLE_TRANSLATE_API_KEY = "tvoj_google_cloud_api_ključ"
-npm run dev
-```
-
-Napravi zaštićenu datoteku sa promenljivom okruženja:
-
-```bash
-sudo install -d -o root -g amres-site -m 0750 /etc/amres-site
-sudo install -o root -g amres-site -m 0640 /dev/null /etc/amres-site/amres-site.env
-sudo nano /etc/amres-site/amres-site.env
-```
-
-U datoteku upiši:
-
-```text
-GOOGLE_TRANSLATE_API_KEY=твој_google_cloud_api_кључ
-```
-
-## 5. Pokretanje preko systemd-a
+## 4. Pokretanje preko systemd-a
 
 U projektu postoji systemd jedinica [deploy/amres-site.service](../deploy/amres-site.service). Instaliraj je i pokreni servis:
 
@@ -97,7 +72,7 @@ curl -I http://127.0.0.1:3000
 
 Jedinica pokreće Node kao `amres-site`, vezuje ga samo za localhost i automatski ga podiže nakon pada ili restarta servera.
 
-## 6. Podešavanje Apache-a
+## 5. Podešavanje Apache-a
 
 U [deploy/apache-vhost.conf](../deploy/apache-vhost.conf) zameni `example.org` i `www.example.org` svojim domenima. Zatim uključi potrebne Apache module i instaliraj virtual host:
 
@@ -113,7 +88,7 @@ sudo systemctl reload apache2
 
 Otvori `http://tvoj-domen` u pregledaču. Ako ne radi, proveri DNS, firewall provajdera, Apache logove (`/var/log/apache2/amres-site-error.log`) i `sudo journalctl -u amres-site -n 100 --no-pager`. Apache koristi `mod_proxy` i `mod_proxy_http` da zahteve prosledi Node serveru; `ProxyRequests Off` ostavlja konfiguraciju u reverse-proxy režimu. [Apache reverse-proxy dokumentacija](https://httpd.apache.org/docs/2.4/howto/reverse_proxy.html)
 
-## 7. HTTPS sertifikat
+## 6. HTTPS sertifikat
 
 Kada DNS pokazuje na VM i HTTP stranica radi, instaliraj Certbot preko Snap-a i izdaj sertifikat. Zameni primere stvarnim domenima:
 
@@ -127,7 +102,7 @@ sudo certbot renew --dry-run
 
 Certbot će izmeniti Apache konfiguraciju i uključiti HTTPS. Zvanična [Certbot uputstva za Apache](https://certbot.eff.org/instructions?os=snap&ws=apache) sadrže aktuelne korake za instalaciju i obnovu sertifikata.
 
-## 8. Objavljivanje narednih izmena
+## 7. Objavljivanje narednih izmena
 
 Kada je nova izmena dostupna na grani koju server prati:
 

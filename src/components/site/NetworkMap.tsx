@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils";
 import { serbiaOutline } from "@/data/serbia-outline";
+import { useLang } from "@/lib/i18n";
+import { serbianLatin } from "@/lib/serbian";
 
 type City = {
   id: string;
@@ -89,6 +91,7 @@ const geant = project(46.42, 20.15); // Сегедин – GÉANT
 type Props = { variant?: "dark" | "light"; labels?: "hubs" | "all"; className?: string; title?: string };
 
 export function NetworkMap({ variant = "dark", labels = "hubs", className, title = "Мапа АМРЕС мреже" }: Props) {
+  const { lang } = useLang();
   const dark = variant === "dark";
   const line = dark ? "stroke-ink-foreground/20" : "stroke-navy/25";
   const flow = dark ? "stroke-signal" : "stroke-signal-strong";
@@ -162,7 +165,7 @@ export function NetworkMap({ variant = "dark", labels = "hubs", className, title
                 textAnchor={c.labelAnchor}
                 className={cn(label, c.hub ? "text-[11px] font-semibold" : "text-[8.5px]", c.hub && dark && "fill-ink-foreground")}
               >
-                {c.name}
+                {lang === "en" ? serbianLatin(c.name) : c.name}
               </text>
             )}
           </g>

@@ -116,10 +116,10 @@ function ServicePage() {
             role={s.slug === "vpn-krajnji-korisnici" ? "alert" : undefined}
           >
             {s.slug === "vpn-krajnji-korisnici" && <TriangleAlert className="mr-2 inline size-5 -translate-y-0.5 text-amber-700" aria-hidden="true" />}
-            {renderInlineLinks(t(s.callout))}
+            {renderInlineLinks(translation?.callout ?? t(s.callout))}
           </aside>
         )}
-        <div className="prose-amres max-w-3xl" lang={alwaysEnglish ? "en" : undefined}>
+        <div className="prose-amres max-w-3xl" lang={alwaysEnglish || lang === "en" ? "en" : undefined}>
           {serviceDescription.map((p, i) => (
             <p key={i}>
               {renderInlineLinks(t(p))}

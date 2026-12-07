@@ -1,0 +1,37 @@
+The Academic Computer Network began developing in the early 1990s by connecting several major faculties. After a period of technological stagnation in the late 1990s, rapid development and integration with European academic networks and associations began around 2001.
+
+At the end of 2000, the Government of the Federal Republic of Yugoslavia (FRY) authorised the University of Belgrade and its Computer Centre (RCUB) to temporarily act as the legal entity representing the Academic Network of Yugoslavia (AMREJ) abroad. In March 2001, the FRY Government appointed the Director of RCUB as Director of AMREJ and designated the University of Belgrade as the legal entity responsible for managing AMREJ.
+
+Between 2002 and 2006, the Academic Network of Serbia adopted its current name, AMRES. RCUB managed, maintained and developed AMRES, represented it in Serbia and abroad, and coordinated the work of the Universities of Novi Sad, Niš and Kragujevac, which also contributed to the network's development.
+
+In 2002, construction began on a new “gigabit Academic Network of Serbia”, gigaAMRES, with the introduction of the first gigabit-speed intercity fibre links. In the second half of 2003, Telekom Srbija, the University of Belgrade and the Serbian Ministry of Science and Technological Development signed an agreement under which the Ministry funded the deployment and lease of optical fibre on numerous intercity links and within Belgrade, Niš, Kragujevac and Novi Sad. This created the conditions for a reliable, high-capacity AMRES backbone reaching most towns with faculties, research institutes or colleges.
+
+Participation in the [SEEREN](http://www.seeren.org/seeren1) (South-East European Research and Education Networking) project (2002–2004), funded by the European Commission under the FP5 programme, played a key role in AMRES development, particularly by providing international internet connectivity. The project supported the development of computing and internet infrastructure in the Balkans through a connection to the GÉANT network, which links Europe's academic networks to the wider internet. Participants included the academic networks of Albania, Bosnia and Herzegovina, Bulgaria, North Macedonia, Serbia, Montenegro, Greece, Hungary and Romania. The Greek Research and Education Network, GRNet, led the project.
+
+In parallel, the [SEEFIRE](http://seefire.org/) (South-East Europe Fibre Infrastructure for Research & Education) project (2005–2006), funded by the European Commission under FP6, helped expand AMRES capacity. It assessed and recommended optical communications technologies and resources for building research and education fibre networks in South-East Europe. The project laid the groundwork for SEELIGHT, which delivered the backbone of today's AMRES network.
+
+The AMRES project was established to create an organisational model for managing, operating and developing AMRES as a national research and education network, pending the creation of a separate legal entity.
+
+An agreement between the Serbian Ministry of Science and Environmental Protection and the University established AMRES as a project, both organisationally and technically. This fulfilled one of the key objectives in Serbia's Information Society Development Strategy.
+
+The annual work programme defined technical, organisational and administrative activities, along with the specific results expected from the project.
+
+During this period, international connectivity for the AMRES network was first provided through SEEREN2 and later through GÉANT 3. The [SEEREN2](http://www.seeren.org/) project (2006–2008) continued the [SEEREN](http://www.seeren.org/seeren1) project, further developing infrastructure in South-East Europe, increasing link capacity and preparing the network and GRID infrastructure for full integration with Europe's GÉANT2 academic network and related projects, including EGEE, TEIN2 and ALICE. It brought together research and education networks from Serbia, Montenegro, Bosnia and Herzegovina, Bulgaria, North Macedonia, Greece, Hungary, Romania and Albania, as well as TERENA and DANTE.
+
+[GÉANT 3](http://geant3.archive.geant.net/) was the third generation of the GÉANT network and the successor to GÉANT 2. It was delivered through the European Commission's GN3 project (2009–2013). Designed and built on behalf of a consortium of national research and education networks and co-funded by the European Commission under FP7, its backbone connected users in 40 countries and provided links to other world regions and the internet.
+
+The GÉANT 3 project aimed to enable advanced collaboration among research and education communities across Europe and improve all aspects of European research and education. Its work included:
+- a fast and reliable GÉANT network;
+- advanced network infrastructure, support and service access for national research and education networks, projects, institutions and end users;
+- initiatives to reduce the digital divide between European countries;
+- technology research to keep GÉANT at the forefront of global networking.
+
+Alongside establishing and maintaining the connection to GÉANT, AMRES network engineers took part in service management, the development of eduroam and eduGAIN, development of perfSONAR monitoring tools, software implementation guidance, and campus network best-practice guidelines. AMRES representatives also led two GN3 work tasks: service management and software implementation guidance.
+
+AMRES also became part of TERENA (Trans-European Research and Education Network Association), the association of European academic networks.
+
+The public institution “Academic Network of the Republic of Serbia” (AMRES) was formally established on 22 April 2010. On 19 May 2011, the Government of Serbia adopted the institution's statute. AMRES began operating on 1 November 2011, after the necessary institutional work plans were adopted. Professor Zoran Jovanović, who had led AMRES network development since its pioneering days, was appointed its first Director.
+
+With legal-entity status, AMRES became responsible for managing Serbia's national research and education network, following a model successfully established in most European countries. This enabled AMRES to improve its organisation and more effectively develop, build and maintain the network and services for end users. Particular attention was given to strengthening cooperation with research and education networks abroad. Work on GN3 continued, and AMRES became a full member of the consortium of European academic networks.
+
+SEELIGHT was the key project for developing AMRES internal infrastructure during this period. The SEELight (South-East European Lambda Network Facility for Research and Education) project aimed to build a regional optical network across South-East Europe, addressing the long-term infrastructure needs of academic networks and their integration with GÉANT. Through the project, approximately 3,800 kilometres of optical fibre were leased for 15 years. This secured long-term internal fibre infrastructure for the Serbian Academic Network, connecting institutions in 50 Serbian cities and providing optical links to neighbouring academic networks. The project was co-funded by the Hellenic Republic's Hellenic Plan for the Economic Reconstruction of the Balkans (HiPERB) and the Government of Serbia. In Serbia, it was led by the ministry responsible for telecommunications.
