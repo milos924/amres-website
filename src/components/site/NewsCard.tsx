@@ -1,11 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
-import type { NewsItem } from "@/data/news";
+import type { NewsCategory, NewsItem } from "@/data/news";
 import { englishNews } from "@/data/locales/en";
 import { formatDateEn, formatDateSr } from "@/lib/format";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+
+const categoryCovers: Record<NewsCategory, string> = {
+  Догађаји: "/images/news/categories/events.svg",
+  Сервиси: "/images/news/categories/services.svg",
+  Инфраструктура: "/images/news/categories/infrastructure.svg",
+  "Међународна сарадња": "/images/news/categories/international.svg",
+  Обавештења: "/images/news/categories/announcements.svg",
+};
 
 export function NewsCard({ item, featured, className }: { item: NewsItem; featured?: boolean; className?: string }) {
   const { lang, t } = useLang();
@@ -14,7 +22,7 @@ export function NewsCard({ item, featured, className }: { item: NewsItem; featur
     <article className={cn("group relative flex flex-col border bg-background transition-colors hover:border-navy/40", className)}>
       <div className="relative aspect-[16/10] overflow-hidden bg-ink">
         <img
-          src={item.image}
+          src={categoryCovers[item.category] ?? item.image}
           alt=""
           width={1280}
           height={832}

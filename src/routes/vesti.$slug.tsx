@@ -41,6 +41,13 @@ function Article() {
         <div className="prose-amres mt-6">
           {(translation?.body ?? n.body).map((p, i) => <p key={i}>{t(p)}</p>)}
         </div>
+        {n.galleryImages && n.galleryImages.length > 0 && (
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {n.galleryImages.map((src, i) => (
+              <img key={src} src={src} alt={`${title} — ${i + 2}`} width={1280} height={832} className="h-auto max-h-[32rem] w-full bg-mist object-contain" loading="lazy" />
+            ))}
+          </div>
+        )}
         {n.links && (
           <ul className="mt-6 space-y-2 text-sm">
             {n.links.map((link) => <li key={link.href}><a className="text-navy underline underline-offset-4" href={link.href}>{t(link.label)}</a></li>)}

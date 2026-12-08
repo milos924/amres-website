@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+  <defs><linearGradient id="bg" x1="80" y1="20" x2="1080" y2="730" gradientUnits="userSpaceOnUse"><stop stop-color="#F7F9FC"/><stop offset="1" stop-color="#DCE8F3"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#315575" stroke-opacity=".08"/></pattern><filter id="shadow" x="433" y="170" width="333" height="436" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="15"/></filter></defs>
+  <path fill="url(#bg)" d="M0 0h1200v750H0z"/><path fill="url(#grid)" d="M0 0h1200v750H0z"/>
+  <path d="M0 590c168-93 315-82 464-20 151 64 288 65 437-16 115-62 199-77 299-34v230H0V590Z" fill="#0A3157"/><path d="M0 624c183-74 313-62 453-2 149 64 287 59 434-20 133-71 216-69 313-35" stroke="#F1862D" stroke-width="12"/>
+  <g stroke="#0C355C" stroke-width="11" stroke-linecap="round"><path d="m239 265 183 113 178-149 185 158 178-120M422 378l81 165 97-314m185 158-99 156m277-278L785 387"/></g>
+  <g fill="#fff" stroke="#0C355C" stroke-width="9"><circle cx="239" cy="265" r="32"/><circle cx="422" cy="378" r="32"/><circle cx="600" cy="229" r="32"/><circle cx="785" cy="387" r="32"/><circle cx="963" cy="267" r="32"/><circle cx="503" cy="543" r="32"/><circle cx="686" cy="543" r="32"/></g>
+  <g fill="#F1862D"><circle cx="239" cy="265" r="11"/><circle cx="422" cy="378" r="11"/><circle cx="600" cy="229" r="11"/><circle cx="785" cy="387" r="11"/><circle cx="963" cy="267" r="11"/><circle cx="503" cy="543" r="11"/><circle cx="686" cy="543" r="11"/></g>
+  <rect x="512" y="287" width="176" height="223" rx="20" fill="#0C355C" stroke="#fff" stroke-opacity=".85" stroke-width="6"/>
+  <g fill="#173F65" stroke="#7D9AB5" stroke-width="4"><rect x="533" y="309" width="134" height="49" rx="9"/><rect x="533" y="373" width="134" height="49" rx="9"/><rect x="533" y="437" width="134" height="49" rx="9"/></g>
+  <g fill="#F1862D"><circle cx="551" cy="333" r="6"/><circle cx="551" cy="397" r="6"/><circle cx="551" cy="461" r="6"/></g>
+  <g stroke="#C6D7E6" stroke-width="5" stroke-linecap="round"><path d="M570 333h76m-76 64h76m-76 64h76"/></g>
+  <path d="M289 475c42-29 70-29 101 0m-110 18c47-43 85-43 125 0m514-197c30-24 56-24 84 0m-96 17c39-38 73-38 107 0" stroke="#F1862D" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+</svg>

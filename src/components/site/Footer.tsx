@@ -61,14 +61,18 @@ export function Footer() {
                     </a>
                   </li>
                 ))}
-                {[site.emailGeneral, site.emailHelpdesk].map((e) => (
-                  <li key={e}>
-                    <a href={`mailto:${e}`} className={`${link} flex items-center gap-2`}>
-                      <Mail className="size-3.5 text-signal" aria-hidden="true" />
-                      {e}
-                    </a>
-                  </li>
-                ))}
+                <li>
+                  <a href={`mailto:${site.emailGeneral}`} className={`${link} flex min-w-0 items-center gap-2`}>
+                    <Mail className="size-4 shrink-0 text-signal" aria-hidden="true" />
+                    <span className="whitespace-nowrap">{site.emailGeneral}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${site.emailHelpdesk}`} className={`${link} flex min-w-0 items-center gap-2`}>
+                    <Mail className="size-4 shrink-0 text-signal" aria-hidden="true" />
+                    <span className="whitespace-nowrap">{site.emailHelpdesk}</span>
+                  </a>
+                </li>
                 <li className="flex gap-2">
                   <MapPin className="mt-0.5 size-3.5 shrink-0 text-signal" aria-hidden="true" />
                   <address className="not-italic leading-relaxed">
