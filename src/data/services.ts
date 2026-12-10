@@ -43,7 +43,7 @@ export type Service = {
 export const categoryLabels: Record<ServiceCategory, string> = {
   infrastruktura: "Инфраструктура и приступ",
   sigurnost: "Сигурност",
-  kolaboracija: "Комуникациони сервиси",
+  kolaboracija: "Кориснички сервиси",
   ostalo: "Остале услуге",
 };
 
@@ -1162,9 +1162,7 @@ if (clientCertificateService) {
 const certificateService = services.find((service) => service.slug === "digitalni-sertifikati");
 if (certificateService) {
   certificateService.short = "Дигитални сертификати омогућавају шифровану и поуздану комуникацију између корисника, сервера и сервиса.";
-  certificateService.description = [
-    "Дигитални сертификати омогућавају успостављање сигурних канала комуникације на Интернету. SSL/TLS технологија потврђује идентитет стране у комуникацији и шифрује размењене податке, тако да не могу бити пресретнути, прочитани или измењени.",
-  ];
+  certificateService.description = [];
   certificateService.content = [
     {
       heading: "Дигитални сертификати",
@@ -1398,9 +1396,17 @@ if (iamresService) {
   iamresService.description = [];
   iamresService.content = [
     {
+      image: {
+        src: "/dokumenti/institucije/iamres-federacija-identiteta/iAMRES_logo_srednji.png",
+        href: "/dokumenti/institucije/iamres-federacija-identiteta/iAMRES_logo_srednji.png",
+        size: "compact",
+        alt: "iAMRES",
+      },
+    },
+    {
       paragraphs: [
-        "[Федерација идентитета](/usluge/iamres-recnik) значајно поједностављује интер-институционално коришћење веб-сервиса. У оквиру федерације идентитета, корисник поседује један [дигитални идентитет](/institucije/iamres-federacija-identiteta/recnik-pojmova#IAMRES-digitalni-identitet) (скуп корисничког имена, лозинке и других података о њему) који му обезбеђује матична институција у којој ради или студира. Коришћењем тог дигиталног идентитета, корисник може приступити сервисима који се нуде кроз Федерацију идентитета. У Федерацији идентитета, институције које својим корисницима обезбеђују дигитални идентитет називају се [Даваоци идентитета](/institucije/iamres-federacija-identiteta/recnik-pojmova#IAMRES-davalac-identiteta), а институције које нуде ресурсе су [Даваоци сервиса](/institucije/iamres-federacija-identiteta/recnik-pojmova#IAMRES-davalac-servisa).",
-        "Даваоци идентитета задужени су за проверу идентитета корисника – [аутентификацију](/institucije/iamres-federacija-identiteta/recnik-pojmova#IAMRES-autentifikacija) и Даваоцу сервиса шаљу унапред договорене податке о кориснику. Давалац сервиса, на основу података о кориснику може да додатно обавља [ауторизацију](/institucije/iamres-federacija-identiteta/recnik-pojmova#IAMRES-autorizacija) односно доделу права и привилегија које корисник има на том сервису, као и да реализују персонализацију сервиса. Федерација идентитета je за потребе АМРЕС корисника реализована у оквиру иАМРЕС услуге.",
+        "[Федерација идентитета](/institucije/iamres-federacija-identiteta/recnik-pojmova#IAMRES-federacija) значајно поједностављује **интер-институционално коришћење веб-сервиса**. У оквиру федерације идентитета, корисник поседује **један** [дигитални идентитет](/institucije/iamres-federacija-identiteta/recnik-pojmova#IAMRES-digitalni-identitet) (скуп корисничког имена, лозинке и других података о њему) који му обезбеђује матична институција у којој ради или студира. Коришћењем тог дигиталног идентитета, корисник **може приступити сервисима који се нуде кроз Федерацију идентитета**. У Федерацији идентитета, институције које својим корисницима обезбеђују дигитални идентитет називају се [Даваоци идентитета](/institucije/iamres-federacija-identiteta/recnik-pojmova#IAMRES-davalac-identiteta), а институције које нуде ресурсе су [Даваоци сервиса](/institucije/iamres-federacija-identiteta/recnik-pojmova#IAMRES-davalac-servisa).",
+        "Даваоци идентитета задужени су за проверу идентитета корисника – [аутентификацију](/institucije/iamres-federacija-identiteta/recnik-pojmova#IAMRES-autentifikacija) и Даваоцу сервиса шаљу унапред договорене податке о кориснику. Давалац сервиса, на основу података о кориснику може да додатно обавља [ауторизацију](/institucije/iamres-federacija-identiteta/recnik-pojmova#IAMRES-autorizacija) односно доделу права и привилегија које корисник има на том сервису, као и да реализују персонализацију сервиса. Федерација идентитета је за потребе АМРЕС корисника реализована у оквиру иАМРЕС услуге.",
       ],
     },
     {
@@ -1442,7 +1448,7 @@ if (iamresService) {
     },
     {
       paragraphs: [
-        "иАМРЕС Федерација Идентитета постала је део [eduGAIN](http://www.edugain.org/) пројекта. Фише информација о статусу иАМРЕС Федерацијe Идентитета и њених ентитета у оквиру пројекта можете пронаћи на [https://technical.edugain.org/status](https://technical.edugain.org/status).",
+        "иАМРЕС Федерација Идентитета постала је део [eduGAIN](http://www.edugain.org/) пројекта. Више информација о статусу иАМРЕС Федерацијe Идентитета и њених ентитета у оквиру пројекта можете пронаћи на [https://technical.edugain.org/status](https://technical.edugain.org/status).",
       ],
     },
     {
@@ -1455,7 +1461,7 @@ if (iamresService) {
     {
       heading: "Како да моја институција постане корисник иАМРЕС услуге?",
       paragraphs: [
-        "иАМРЕС услуга је доступна свим АМРЕС корисницима који желе да учествују било као Давалац идентитета или као Давалац сервиса. АМРЕС је израдио упутства и потребну техничку документацију за имплементацију аутентификационог сервера Даваоца идентитета [https://docs.amres.ac.rs/uputstva/shibboleth/shibboleth/](https://docs.amres.ac.rs/uputstva/shibboleth/shibboleth/). АМРЕС пружа сву техничку и саветодавну помоћ АМЕРС корисницима, у циљу успешног придруживања иАМРЕС услузи.",
+        "иАМРЕС услуга је доступна свим АМРЕС корисницима који желе да учествују било као Давалац идентитета или као Давалац сервиса. АМРЕС је израдио упутства и потребну техничку документацију за имплементацију аутентификационог сервера Даваоца идентитета [https://docs.amres.ac.rs/uputstva/shibboleth/shibboleth/](https://docs.amres.ac.rs/uputstva/shibboleth/shibboleth/). АМРЕС пружа сву техничку и саветодавну помоћ АМРЕС корисницима, у циљу успешног придруживања иАМРЕС услузи.",
         "Уколико ваша институција жели да се прикључи иАМРЕС услузи, можете упутити захтев на [helpdesk@amres.ac.rs](mailto:helpdesk@amres.ac.rs).",
       ],
     },
@@ -1697,12 +1703,32 @@ services.push({
   eligibility: "",
   steps: [],
 });
+services.push({
+  slug: "edumeet",
+  title: "eduMEET услуга веб-конференција",
+  icon: Video,
+  short: "Одржавајте веб-конференције помоћу eduMEET платформе.",
+  category: "kolaboracija",
+  audience: ["institucije", "krajnji"],
+  description: [
+    "eduMEET је платформа за одржавање веб-конференција. Отворите услугу и приступите могућностима које нуди.",
+  ],
+  features: ["Веб-конференције преко eduMEET платформе"],
+  eligibility: "Корисници којима је потребна услуга веб-конференција.",
+  steps: [],
+  external: { label: "Отворите eduMEET", href: "https://edumeet.amres.ac.rs/" },
+});
+
 export function getService(slug: string) {
   return services.find((s) => s.slug === slug);
 }
 
 /** The nine highlighted services shown on the home page, in the order from the brief. */
 export const featuredServices: { slug: string; title: string; icon: LucideIcon; short: string }[] = [
+  ...["edumeet"].map((slug) => {
+    const s = getService(slug)!;
+    return { slug: s.slug, title: s.title, icon: s.icon, short: s.short };
+  }),
   ...["digitalni-sertifikati", "veb-konferencije", "iamres-federacija"].map((slug) => {
     const s = getService(slug)!;
     return { slug: s.slug, title: s.title, icon: s.icon, short: s.short };

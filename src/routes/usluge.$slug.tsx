@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Check, TriangleAlert, Users } from "lucide-re
 
 import { PageHeader } from "@/components/site/PageHeader";
 import { SidebarLayout, type SidebarGroup } from "@/components/site/SidebarLayout";
+import { WebProxyNavigation } from "@/components/site/WebProxyNavigation";
 import { AppLink } from "@/components/site/AppLink";
 import { Button } from "@/components/ui/button";
 import { categoryLabels, getService } from "@/data/services";
@@ -73,8 +74,16 @@ function ServicePage() {
 
   const groups: SidebarGroup[] = [
     {
-      title: pageT(categoryLabels[s.category]),
-      links: related.map((r) => {
+      title: s.slug === "video-konferencije" || s.slug === "gds" || s.slug === "gatekeeper" || s.slug === "multipoint-video-konferencije"
+        ? (lang === "en" ? "Videoconferencing" : "Видео-конференције")
+        : pageT(categoryLabels[s.category]),
+      links: ["video-konferencije", "gds", "gatekeeper", "multipoint-video-konferencije"].includes(s.slug)
+        ? [
+            { label: { sr: "GDS", en: "GDS" }, href: { service: "gds" } },
+            { label: { sr: "Gatekeeper", en: "Gatekeeper" }, href: { service: "gatekeeper" } },
+            { label: { sr: "Multipoint видео-конференције", en: "Multipoint videoconferencing" }, href: { service: "multipoint-video-konferencije" } },
+          ]
+        : related.map((r) => {
         const englishTitle = englishServices[r.slug]?.title ?? englishCopy[r.title] ?? r.title;
         const label = alwaysEnglish ? englishTitle : r.title;
         return { label: { sr: label, en: englishTitle }, href: { service: r.slug } };
@@ -107,7 +116,13 @@ function ServicePage() {
           </span>
         }
       />
-      <SidebarLayout groups={groups}>
+      <SidebarLayout
+        groups={groups}
+        layoutClassName={s.slug === "filtriranje-saobracaja"
+          ? "container-site grid gap-8 py-14 lg:grid-cols-[17rem_minmax(0,1fr)_14rem] lg:gap-8 lg:py-20"
+          : undefined}
+        rightAside={s.slug === "filtriranje-saobracaja" ? <WebProxyNavigation /> : undefined}
+      >
         {s.callout && (
           <aside
             className={s.slug === "vpn-krajnji-korisnici"

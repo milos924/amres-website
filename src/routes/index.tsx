@@ -37,7 +37,18 @@ function HomePage() {
   const { lang, t } = useLang();
   const copy = lang === "en" ? homeCopyEn : homeCopy;
   const content = useContent();
-  const latest = [...content.news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const currentNews = content.news.filter((item) => item.slug !== "ministar-ristic-posetio-amres");
+  const eventCategory = currentNews.find((item) => item.slug === "amres-domacin-treninga-sse2018")?.category;
+  const latestEvent = currentNews
+    .filter((item) => item.category === eventCategory)
+    .sort((a, b) => b.date.localeCompare(a.date))[0];
+  const latest = [
+    ...currentNews
+      .filter((item) => item !== latestEvent)
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, latestEvent ? 2 : 3),
+    ...(latestEvent ? [latestEvent] : []),
+  ].sort((a, b) => b.date.localeCompare(a.date));
   const homeStats = lang === "en" ? stats.map((item, i) => ({ ...item, ...englishHomeStats[i] })) : stats;
   const homeInfraPoints = lang === "en" ? infraPoints.map((item, i) => ({ ...item, ...englishHomeInfraPoints[i] })) : infraPoints;
   const homePlatforms = lang === "en" ? platforms.map((item) => ({ ...item, ...englishHomePlatforms[item.domain] })) : platforms;

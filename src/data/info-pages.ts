@@ -447,4 +447,5 @@ export function getInfoPage(slug: string) {
 }
 
 export const iamresIdentityDirectoryPage = infoPages.find((page) => page.slug === "iamres-lista-korisnika-i-servisa")!;
+export const certificateProcedurePage = infoPages.find((page) => page.slug === "procedura-pribavljanja-sertifikata")!;
 

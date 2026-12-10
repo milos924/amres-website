@@ -26,9 +26,22 @@ import { Route as UslugeZaInstitucijeRouteImport } from './routes/usluge-za-inst
 import { Route as UslugeZaKrajnjeKorisnikeRouteImport } from './routes/usluge-za-krajnje-korisnike'
 import { Route as DogadjajiSlugRouteImport } from './routes/dogadjaji.$slug'
 import { Route as InfoSlugRouteImport } from './routes/info.$slug'
+import { Route as InstitucijeCsirtRouteImport } from './routes/institucije.csirt'
+import { Route as InstitucijeDigitalniSertifikatiRouteImport } from './routes/institucije.digitalni-sertifikati'
+import { Route as InstitucijeIamresFederacijaIdentitetaRouteImport } from './routes/institucije.iamres-federacija-identiteta'
+import { Route as InstitucijeVebProksiRouteImport } from './routes/institucije.veb-proksi'
 import { Route as UslugeSlugRouteImport } from './routes/usluge.$slug'
 import { Route as VestiIndexRouteImport } from './routes/vesti.index'
 import { Route as VestiSlugRouteImport } from './routes/vesti.$slug'
+import { Route as InstitucijeCsirtIndexRouteImport } from './routes/institucije.csirt.index'
+import { Route as InstitucijeCsirtDokumentiRouteImport } from './routes/institucije.csirt.dokumenti'
+import { Route as InstitucijeCsirtPrijavaBezbednosnihIncidenataRouteImport } from './routes/institucije.csirt.prijava-bezbednosnih-incidenata'
+import { Route as InstitucijeCsirtServisiRouteImport } from './routes/institucije.csirt.servisi'
+import { Route as InstitucijeDigitalniSertifikatiIndexRouteImport } from './routes/institucije.digitalni-sertifikati.index'
+import { Route as InstitucijeDigitalniSertifikatiCentralniPortalTcsRouteImport } from './routes/institucije.digitalni-sertifikati.centralni-portal-tcs'
+import { Route as InstitucijeDigitalniSertifikatiKakoPribavitiSertifikatRouteImport } from './routes/institucije.digitalni-sertifikati.kako-pribaviti-sertifikat'
+import { Route as InstitucijeDigitalniSertifikatiPrijavaTcsServisRouteImport } from './routes/institucije.digitalni-sertifikati.prijava-tcs-servis'
+import { Route as InstitucijeDigitalniSertifikatiRepozitorijumRouteImport } from './routes/institucije.digitalni-sertifikati.repozitorijum'
 import { Route as InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRouteImport } from './routes/institucije.iamres-federacija-identiteta.lista-korisnika-i-servisa'
 
 const IndexRoute = IndexRouteImport.update({
@@ -117,6 +130,28 @@ const InfoSlugRoute = InfoSlugRouteImport.update({
   path: '/info/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstitucijeCsirtRoute = InstitucijeCsirtRouteImport.update({
+  id: '/institucije/csirt',
+  path: '/institucije/csirt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstitucijeDigitalniSertifikatiRoute =
+  InstitucijeDigitalniSertifikatiRouteImport.update({
+    id: '/institucije/digitalni-sertifikati',
+    path: '/institucije/digitalni-sertifikati',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InstitucijeIamresFederacijaIdentitetaRoute =
+  InstitucijeIamresFederacijaIdentitetaRouteImport.update({
+    id: '/institucije/iamres-federacija-identiteta',
+    path: '/institucije/iamres-federacija-identiteta',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InstitucijeVebProksiRoute = InstitucijeVebProksiRouteImport.update({
+  id: '/institucije/veb-proksi',
+  path: '/institucije/veb-proksi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UslugeSlugRoute = UslugeSlugRouteImport.update({
   id: '/usluge/$slug',
   path: '/usluge/$slug',
@@ -132,12 +167,64 @@ const VestiSlugRoute = VestiSlugRouteImport.update({
   path: '/vesti/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstitucijeCsirtIndexRoute = InstitucijeCsirtIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => InstitucijeCsirtRoute,
+} as any)
+const InstitucijeCsirtDokumentiRoute =
+  InstitucijeCsirtDokumentiRouteImport.update({
+    id: '/dokumenti',
+    path: '/dokumenti',
+    getParentRoute: () => InstitucijeCsirtRoute,
+  } as any)
+const InstitucijeCsirtPrijavaBezbednosnihIncidenataRoute =
+  InstitucijeCsirtPrijavaBezbednosnihIncidenataRouteImport.update({
+    id: '/prijava-bezbednosnih-incidenata',
+    path: '/prijava-bezbednosnih-incidenata',
+    getParentRoute: () => InstitucijeCsirtRoute,
+  } as any)
+const InstitucijeCsirtServisiRoute = InstitucijeCsirtServisiRouteImport.update({
+  id: '/servisi',
+  path: '/servisi',
+  getParentRoute: () => InstitucijeCsirtRoute,
+} as any)
+const InstitucijeDigitalniSertifikatiIndexRoute =
+  InstitucijeDigitalniSertifikatiIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => InstitucijeDigitalniSertifikatiRoute,
+  } as any)
+const InstitucijeDigitalniSertifikatiCentralniPortalTcsRoute =
+  InstitucijeDigitalniSertifikatiCentralniPortalTcsRouteImport.update({
+    id: '/centralni-portal-tcs',
+    path: '/centralni-portal-tcs',
+    getParentRoute: () => InstitucijeDigitalniSertifikatiRoute,
+  } as any)
+const InstitucijeDigitalniSertifikatiKakoPribavitiSertifikatRoute =
+  InstitucijeDigitalniSertifikatiKakoPribavitiSertifikatRouteImport.update({
+    id: '/kako-pribaviti-sertifikat',
+    path: '/kako-pribaviti-sertifikat',
+    getParentRoute: () => InstitucijeDigitalniSertifikatiRoute,
+  } as any)
+const InstitucijeDigitalniSertifikatiPrijavaTcsServisRoute =
+  InstitucijeDigitalniSertifikatiPrijavaTcsServisRouteImport.update({
+    id: '/prijava-tcs-servis',
+    path: '/prijava-tcs-servis',
+    getParentRoute: () => InstitucijeDigitalniSertifikatiRoute,
+  } as any)
+const InstitucijeDigitalniSertifikatiRepozitorijumRoute =
+  InstitucijeDigitalniSertifikatiRepozitorijumRouteImport.update({
+    id: '/repozitorijum',
+    path: '/repozitorijum',
+    getParentRoute: () => InstitucijeDigitalniSertifikatiRoute,
+  } as any)
 const InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRoute =
   InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRouteImport.update(
     {
-      id: '/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa',
-      path: '/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa',
-      getParentRoute: () => rootRouteImport,
+      id: '/lista-korisnika-i-servisa',
+      path: '/lista-korisnika-i-servisa',
+      getParentRoute: () => InstitucijeIamresFederacijaIdentitetaRoute,
     } as any,
   )
 
@@ -159,10 +246,23 @@ export interface FileRoutesByFullPath {
   '/usluge-za-krajnje-korisnike': typeof UslugeZaKrajnjeKorisnikeRoute
   '/dogadjaji/$slug': typeof DogadjajiSlugRoute
   '/info/$slug': typeof InfoSlugRoute
+  '/institucije/csirt': typeof InstitucijeCsirtRouteWithChildren
+  '/institucije/digitalni-sertifikati': typeof InstitucijeDigitalniSertifikatiRouteWithChildren
+  '/institucije/iamres-federacija-identiteta': typeof InstitucijeIamresFederacijaIdentitetaRouteWithChildren
+  '/institucije/veb-proksi': typeof InstitucijeVebProksiRoute
   '/usluge/$slug': typeof UslugeSlugRoute
   '/vesti/$slug': typeof VestiSlugRoute
   '/vesti/': typeof VestiIndexRoute
+  '/institucije/csirt/dokumenti': typeof InstitucijeCsirtDokumentiRoute
+  '/institucije/csirt/prijava-bezbednosnih-incidenata': typeof InstitucijeCsirtPrijavaBezbednosnihIncidenataRoute
+  '/institucije/csirt/servisi': typeof InstitucijeCsirtServisiRoute
+  '/institucije/digitalni-sertifikati/centralni-portal-tcs': typeof InstitucijeDigitalniSertifikatiCentralniPortalTcsRoute
+  '/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat': typeof InstitucijeDigitalniSertifikatiKakoPribavitiSertifikatRoute
+  '/institucije/digitalni-sertifikati/prijava-tcs-servis': typeof InstitucijeDigitalniSertifikatiPrijavaTcsServisRoute
+  '/institucije/digitalni-sertifikati/repozitorijum': typeof InstitucijeDigitalniSertifikatiRepozitorijumRoute
   '/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa': typeof InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRoute
+  '/institucije/csirt/': typeof InstitucijeCsirtIndexRoute
+  '/institucije/digitalni-sertifikati/': typeof InstitucijeDigitalniSertifikatiIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -182,10 +282,21 @@ export interface FileRoutesByTo {
   '/usluge-za-krajnje-korisnike': typeof UslugeZaKrajnjeKorisnikeRoute
   '/dogadjaji/$slug': typeof DogadjajiSlugRoute
   '/info/$slug': typeof InfoSlugRoute
+  '/institucije/iamres-federacija-identiteta': typeof InstitucijeIamresFederacijaIdentitetaRouteWithChildren
+  '/institucije/veb-proksi': typeof InstitucijeVebProksiRoute
   '/usluge/$slug': typeof UslugeSlugRoute
   '/vesti/$slug': typeof VestiSlugRoute
   '/vesti': typeof VestiIndexRoute
+  '/institucije/csirt/dokumenti': typeof InstitucijeCsirtDokumentiRoute
+  '/institucije/csirt/prijava-bezbednosnih-incidenata': typeof InstitucijeCsirtPrijavaBezbednosnihIncidenataRoute
+  '/institucije/csirt/servisi': typeof InstitucijeCsirtServisiRoute
+  '/institucije/digitalni-sertifikati/centralni-portal-tcs': typeof InstitucijeDigitalniSertifikatiCentralniPortalTcsRoute
+  '/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat': typeof InstitucijeDigitalniSertifikatiKakoPribavitiSertifikatRoute
+  '/institucije/digitalni-sertifikati/prijava-tcs-servis': typeof InstitucijeDigitalniSertifikatiPrijavaTcsServisRoute
+  '/institucije/digitalni-sertifikati/repozitorijum': typeof InstitucijeDigitalniSertifikatiRepozitorijumRoute
   '/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa': typeof InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRoute
+  '/institucije/csirt': typeof InstitucijeCsirtIndexRoute
+  '/institucije/digitalni-sertifikati': typeof InstitucijeDigitalniSertifikatiIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -206,10 +317,23 @@ export interface FileRoutesById {
   '/usluge-za-krajnje-korisnike': typeof UslugeZaKrajnjeKorisnikeRoute
   '/dogadjaji/$slug': typeof DogadjajiSlugRoute
   '/info/$slug': typeof InfoSlugRoute
+  '/institucije/csirt': typeof InstitucijeCsirtRouteWithChildren
+  '/institucije/digitalni-sertifikati': typeof InstitucijeDigitalniSertifikatiRouteWithChildren
+  '/institucije/iamres-federacija-identiteta': typeof InstitucijeIamresFederacijaIdentitetaRouteWithChildren
+  '/institucije/veb-proksi': typeof InstitucijeVebProksiRoute
   '/usluge/$slug': typeof UslugeSlugRoute
   '/vesti/$slug': typeof VestiSlugRoute
   '/vesti/': typeof VestiIndexRoute
+  '/institucije/csirt/dokumenti': typeof InstitucijeCsirtDokumentiRoute
+  '/institucije/csirt/prijava-bezbednosnih-incidenata': typeof InstitucijeCsirtPrijavaBezbednosnihIncidenataRoute
+  '/institucije/csirt/servisi': typeof InstitucijeCsirtServisiRoute
+  '/institucije/digitalni-sertifikati/centralni-portal-tcs': typeof InstitucijeDigitalniSertifikatiCentralniPortalTcsRoute
+  '/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat': typeof InstitucijeDigitalniSertifikatiKakoPribavitiSertifikatRoute
+  '/institucije/digitalni-sertifikati/prijava-tcs-servis': typeof InstitucijeDigitalniSertifikatiPrijavaTcsServisRoute
+  '/institucije/digitalni-sertifikati/repozitorijum': typeof InstitucijeDigitalniSertifikatiRepozitorijumRoute
   '/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa': typeof InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRoute
+  '/institucije/csirt/': typeof InstitucijeCsirtIndexRoute
+  '/institucije/digitalni-sertifikati/': typeof InstitucijeDigitalniSertifikatiIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -231,10 +355,23 @@ export interface FileRouteTypes {
     | '/usluge-za-krajnje-korisnike'
     | '/dogadjaji/$slug'
     | '/info/$slug'
+    | '/institucije/csirt'
+    | '/institucije/digitalni-sertifikati'
+    | '/institucije/iamres-federacija-identiteta'
+    | '/institucije/veb-proksi'
     | '/usluge/$slug'
     | '/vesti/$slug'
     | '/vesti/'
+    | '/institucije/csirt/dokumenti'
+    | '/institucije/csirt/prijava-bezbednosnih-incidenata'
+    | '/institucije/csirt/servisi'
+    | '/institucije/digitalni-sertifikati/centralni-portal-tcs'
+    | '/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat'
+    | '/institucije/digitalni-sertifikati/prijava-tcs-servis'
+    | '/institucije/digitalni-sertifikati/repozitorijum'
     | '/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa'
+    | '/institucije/csirt/'
+    | '/institucije/digitalni-sertifikati/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -254,10 +391,21 @@ export interface FileRouteTypes {
     | '/usluge-za-krajnje-korisnike'
     | '/dogadjaji/$slug'
     | '/info/$slug'
+    | '/institucije/iamres-federacija-identiteta'
+    | '/institucije/veb-proksi'
     | '/usluge/$slug'
     | '/vesti/$slug'
     | '/vesti'
+    | '/institucije/csirt/dokumenti'
+    | '/institucije/csirt/prijava-bezbednosnih-incidenata'
+    | '/institucije/csirt/servisi'
+    | '/institucije/digitalni-sertifikati/centralni-portal-tcs'
+    | '/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat'
+    | '/institucije/digitalni-sertifikati/prijava-tcs-servis'
+    | '/institucije/digitalni-sertifikati/repozitorijum'
     | '/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa'
+    | '/institucije/csirt'
+    | '/institucije/digitalni-sertifikati'
   id:
     | '__root__'
     | '/'
@@ -277,10 +425,23 @@ export interface FileRouteTypes {
     | '/usluge-za-krajnje-korisnike'
     | '/dogadjaji/$slug'
     | '/info/$slug'
+    | '/institucije/csirt'
+    | '/institucije/digitalni-sertifikati'
+    | '/institucije/iamres-federacija-identiteta'
+    | '/institucije/veb-proksi'
     | '/usluge/$slug'
     | '/vesti/$slug'
     | '/vesti/'
+    | '/institucije/csirt/dokumenti'
+    | '/institucije/csirt/prijava-bezbednosnih-incidenata'
+    | '/institucije/csirt/servisi'
+    | '/institucije/digitalni-sertifikati/centralni-portal-tcs'
+    | '/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat'
+    | '/institucije/digitalni-sertifikati/prijava-tcs-servis'
+    | '/institucije/digitalni-sertifikati/repozitorijum'
     | '/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa'
+    | '/institucije/csirt/'
+    | '/institucije/digitalni-sertifikati/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -300,10 +461,13 @@ export interface RootRouteChildren {
   UslugeZaInstitucijeRoute: typeof UslugeZaInstitucijeRoute
   UslugeZaKrajnjeKorisnikeRoute: typeof UslugeZaKrajnjeKorisnikeRoute
   InfoSlugRoute: typeof InfoSlugRoute
+  InstitucijeCsirtRoute: typeof InstitucijeCsirtRouteWithChildren
+  InstitucijeDigitalniSertifikatiRoute: typeof InstitucijeDigitalniSertifikatiRouteWithChildren
+  InstitucijeIamresFederacijaIdentitetaRoute: typeof InstitucijeIamresFederacijaIdentitetaRouteWithChildren
+  InstitucijeVebProksiRoute: typeof InstitucijeVebProksiRoute
   UslugeSlugRoute: typeof UslugeSlugRoute
   VestiSlugRoute: typeof VestiSlugRoute
   VestiIndexRoute: typeof VestiIndexRoute
-  InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRoute: typeof InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -427,6 +591,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InfoSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/institucije/csirt': {
+      id: '/institucije/csirt'
+      path: '/institucije/csirt'
+      fullPath: '/institucije/csirt'
+      preLoaderRoute: typeof InstitucijeCsirtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/institucije/digitalni-sertifikati': {
+      id: '/institucije/digitalni-sertifikati'
+      path: '/institucije/digitalni-sertifikati'
+      fullPath: '/institucije/digitalni-sertifikati'
+      preLoaderRoute: typeof InstitucijeDigitalniSertifikatiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/institucije/iamres-federacija-identiteta': {
+      id: '/institucije/iamres-federacija-identiteta'
+      path: '/institucije/iamres-federacija-identiteta'
+      fullPath: '/institucije/iamres-federacija-identiteta'
+      preLoaderRoute: typeof InstitucijeIamresFederacijaIdentitetaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/institucije/veb-proksi': {
+      id: '/institucije/veb-proksi'
+      path: '/institucije/veb-proksi'
+      fullPath: '/institucije/veb-proksi'
+      preLoaderRoute: typeof InstitucijeVebProksiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/usluge/$slug': {
       id: '/usluge/$slug'
       path: '/usluge/$slug'
@@ -448,12 +640,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VestiSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/institucije/csirt/': {
+      id: '/institucije/csirt/'
+      path: '/'
+      fullPath: '/institucije/csirt/'
+      preLoaderRoute: typeof InstitucijeCsirtIndexRouteImport
+      parentRoute: typeof InstitucijeCsirtRoute
+    }
+    '/institucije/csirt/dokumenti': {
+      id: '/institucije/csirt/dokumenti'
+      path: '/dokumenti'
+      fullPath: '/institucije/csirt/dokumenti'
+      preLoaderRoute: typeof InstitucijeCsirtDokumentiRouteImport
+      parentRoute: typeof InstitucijeCsirtRoute
+    }
+    '/institucije/csirt/prijava-bezbednosnih-incidenata': {
+      id: '/institucije/csirt/prijava-bezbednosnih-incidenata'
+      path: '/prijava-bezbednosnih-incidenata'
+      fullPath: '/institucije/csirt/prijava-bezbednosnih-incidenata'
+      preLoaderRoute: typeof InstitucijeCsirtPrijavaBezbednosnihIncidenataRouteImport
+      parentRoute: typeof InstitucijeCsirtRoute
+    }
+    '/institucije/csirt/servisi': {
+      id: '/institucije/csirt/servisi'
+      path: '/servisi'
+      fullPath: '/institucije/csirt/servisi'
+      preLoaderRoute: typeof InstitucijeCsirtServisiRouteImport
+      parentRoute: typeof InstitucijeCsirtRoute
+    }
+    '/institucije/digitalni-sertifikati/': {
+      id: '/institucije/digitalni-sertifikati/'
+      path: '/'
+      fullPath: '/institucije/digitalni-sertifikati/'
+      preLoaderRoute: typeof InstitucijeDigitalniSertifikatiIndexRouteImport
+      parentRoute: typeof InstitucijeDigitalniSertifikatiRoute
+    }
+    '/institucije/digitalni-sertifikati/centralni-portal-tcs': {
+      id: '/institucije/digitalni-sertifikati/centralni-portal-tcs'
+      path: '/centralni-portal-tcs'
+      fullPath: '/institucije/digitalni-sertifikati/centralni-portal-tcs'
+      preLoaderRoute: typeof InstitucijeDigitalniSertifikatiCentralniPortalTcsRouteImport
+      parentRoute: typeof InstitucijeDigitalniSertifikatiRoute
+    }
+    '/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat': {
+      id: '/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat'
+      path: '/kako-pribaviti-sertifikat'
+      fullPath: '/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat'
+      preLoaderRoute: typeof InstitucijeDigitalniSertifikatiKakoPribavitiSertifikatRouteImport
+      parentRoute: typeof InstitucijeDigitalniSertifikatiRoute
+    }
+    '/institucije/digitalni-sertifikati/prijava-tcs-servis': {
+      id: '/institucije/digitalni-sertifikati/prijava-tcs-servis'
+      path: '/prijava-tcs-servis'
+      fullPath: '/institucije/digitalni-sertifikati/prijava-tcs-servis'
+      preLoaderRoute: typeof InstitucijeDigitalniSertifikatiPrijavaTcsServisRouteImport
+      parentRoute: typeof InstitucijeDigitalniSertifikatiRoute
+    }
+    '/institucije/digitalni-sertifikati/repozitorijum': {
+      id: '/institucije/digitalni-sertifikati/repozitorijum'
+      path: '/repozitorijum'
+      fullPath: '/institucije/digitalni-sertifikati/repozitorijum'
+      preLoaderRoute: typeof InstitucijeDigitalniSertifikatiRepozitorijumRouteImport
+      parentRoute: typeof InstitucijeDigitalniSertifikatiRoute
+    }
     '/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa': {
       id: '/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa'
-      path: '/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa'
+      path: '/lista-korisnika-i-servisa'
       fullPath: '/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa'
       preLoaderRoute: typeof InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof InstitucijeIamresFederacijaIdentitetaRoute
     }
   }
 }
@@ -469,6 +724,66 @@ const DogadjajiRouteChildren: DogadjajiRouteChildren = {
 const DogadjajiRouteWithChildren = DogadjajiRoute._addFileChildren(
   DogadjajiRouteChildren,
 )
+
+interface InstitucijeCsirtRouteChildren {
+  InstitucijeCsirtDokumentiRoute: typeof InstitucijeCsirtDokumentiRoute
+  InstitucijeCsirtPrijavaBezbednosnihIncidenataRoute: typeof InstitucijeCsirtPrijavaBezbednosnihIncidenataRoute
+  InstitucijeCsirtServisiRoute: typeof InstitucijeCsirtServisiRoute
+  InstitucijeCsirtIndexRoute: typeof InstitucijeCsirtIndexRoute
+}
+
+const InstitucijeCsirtRouteChildren: InstitucijeCsirtRouteChildren = {
+  InstitucijeCsirtDokumentiRoute: InstitucijeCsirtDokumentiRoute,
+  InstitucijeCsirtPrijavaBezbednosnihIncidenataRoute:
+    InstitucijeCsirtPrijavaBezbednosnihIncidenataRoute,
+  InstitucijeCsirtServisiRoute: InstitucijeCsirtServisiRoute,
+  InstitucijeCsirtIndexRoute: InstitucijeCsirtIndexRoute,
+}
+
+const InstitucijeCsirtRouteWithChildren =
+  InstitucijeCsirtRoute._addFileChildren(InstitucijeCsirtRouteChildren)
+
+interface InstitucijeDigitalniSertifikatiRouteChildren {
+  InstitucijeDigitalniSertifikatiCentralniPortalTcsRoute: typeof InstitucijeDigitalniSertifikatiCentralniPortalTcsRoute
+  InstitucijeDigitalniSertifikatiKakoPribavitiSertifikatRoute: typeof InstitucijeDigitalniSertifikatiKakoPribavitiSertifikatRoute
+  InstitucijeDigitalniSertifikatiPrijavaTcsServisRoute: typeof InstitucijeDigitalniSertifikatiPrijavaTcsServisRoute
+  InstitucijeDigitalniSertifikatiRepozitorijumRoute: typeof InstitucijeDigitalniSertifikatiRepozitorijumRoute
+  InstitucijeDigitalniSertifikatiIndexRoute: typeof InstitucijeDigitalniSertifikatiIndexRoute
+}
+
+const InstitucijeDigitalniSertifikatiRouteChildren: InstitucijeDigitalniSertifikatiRouteChildren =
+  {
+    InstitucijeDigitalniSertifikatiCentralniPortalTcsRoute:
+      InstitucijeDigitalniSertifikatiCentralniPortalTcsRoute,
+    InstitucijeDigitalniSertifikatiKakoPribavitiSertifikatRoute:
+      InstitucijeDigitalniSertifikatiKakoPribavitiSertifikatRoute,
+    InstitucijeDigitalniSertifikatiPrijavaTcsServisRoute:
+      InstitucijeDigitalniSertifikatiPrijavaTcsServisRoute,
+    InstitucijeDigitalniSertifikatiRepozitorijumRoute:
+      InstitucijeDigitalniSertifikatiRepozitorijumRoute,
+    InstitucijeDigitalniSertifikatiIndexRoute:
+      InstitucijeDigitalniSertifikatiIndexRoute,
+  }
+
+const InstitucijeDigitalniSertifikatiRouteWithChildren =
+  InstitucijeDigitalniSertifikatiRoute._addFileChildren(
+    InstitucijeDigitalniSertifikatiRouteChildren,
+  )
+
+interface InstitucijeIamresFederacijaIdentitetaRouteChildren {
+  InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRoute: typeof InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRoute
+}
+
+const InstitucijeIamresFederacijaIdentitetaRouteChildren: InstitucijeIamresFederacijaIdentitetaRouteChildren =
+  {
+    InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRoute:
+      InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRoute,
+  }
+
+const InstitucijeIamresFederacijaIdentitetaRouteWithChildren =
+  InstitucijeIamresFederacijaIdentitetaRoute._addFileChildren(
+    InstitucijeIamresFederacijaIdentitetaRouteChildren,
+  )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -487,11 +802,15 @@ const rootRouteChildren: RootRouteChildren = {
   UslugeZaInstitucijeRoute: UslugeZaInstitucijeRoute,
   UslugeZaKrajnjeKorisnikeRoute: UslugeZaKrajnjeKorisnikeRoute,
   InfoSlugRoute: InfoSlugRoute,
+  InstitucijeCsirtRoute: InstitucijeCsirtRouteWithChildren,
+  InstitucijeDigitalniSertifikatiRoute:
+    InstitucijeDigitalniSertifikatiRouteWithChildren,
+  InstitucijeIamresFederacijaIdentitetaRoute:
+    InstitucijeIamresFederacijaIdentitetaRouteWithChildren,
+  InstitucijeVebProksiRoute: InstitucijeVebProksiRoute,
   UslugeSlugRoute: UslugeSlugRoute,
   VestiSlugRoute: VestiSlugRoute,
   VestiIndexRoute: VestiIndexRoute,
-  InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRoute:
-    InstitucijeIamresFederacijaIdentitetaListaKorisnikaIServisaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

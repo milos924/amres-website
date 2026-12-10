@@ -14,7 +14,7 @@ export function ServiceCatalog({ audience, steps, showSteps = true }: { audience
   const [filter, setFilter] = useState<Filter>("sve");
   const { services } = useContent();
   const { lang, t } = useLang();
-  const list = services.filter((s) => s.audience.includes(audience) && !(audience === "institucije" && (s.slug === "gds" || (s.slug === "iamres-recnik" || s.slug === "iamres-nacin-rada" || s.slug === "iamres-mrps"))));
+  const list = services.filter((s) => s.audience.includes(audience) && !(audience === "institucije" && (s.slug === "forum-za-administratore" || s.slug === "gds" || s.slug === "iamres-recnik" || s.slug === "iamres-nacin-rada" || s.slug === "iamres-mrps")));
   const categories = (Object.keys(categoryLabels) as ServiceCategory[]).filter((c) => list.some((s) => s.category === c));
   const visible = list.filter((s) => filter === "sve" || s.category === filter);
 

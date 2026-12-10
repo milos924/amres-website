@@ -16,16 +16,28 @@ export type StaticPath =
   | "/kontakt"
   | "/politika-privatnosti"
   | "/uslovi-koriscenja"
+  | "/institucije/iamres-federacija-identiteta"
+  | "/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa"
+  | "/institucije/digitalni-sertifikati"
+  | "/institucije/digitalni-sertifikati/prijava-tcs-servis"
+  | "/institucije/digitalni-sertifikati/centralni-portal-tcs"
+  | "/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat"
+  | "/institucije/digitalni-sertifikati/repozitorijum"
+  | "/institucije/veb-proksi"
+  | "/institucije/csirt"
+  | "/institucije/csirt/servisi"
+  | "/institucije/csirt/prijava-bezbednosnih-incidenata"
+  | "/institucije/csirt/dokumenti"
   | "/mapa-sajta";
 
 export type Href =
-  | { to: StaticPath }
+  | { to: StaticPath; hash?: string }
   | { service: string }
   | { info: string }
   | { news: string }
   | { external: string };
 
-export type NavLink = { label: L; href: Href };
+export type NavLink = { label: L; href: Href; children?: NavLink[] };
 export type MegaColumn = { title: L; links: NavLink[] };
 export type NavItem = {
   id: string;
@@ -68,7 +80,14 @@ export const institutionColumns: MegaColumn[] = [
     title: { sr: "Инфраструктура и Интернет приступ", en: "Infrastructure & Internet access" },
     links: [
       svc("Повезивање на АМРЕС инфраструктуру", "Connecting to AMRES", "povezivanje"),
-      svc("Веб-прокси", "Web proxy", "veb-proksi"),
+      {
+        label: { sr: "Веб-прокси", en: "Web proxy" },
+        href: { to: "/institucije/veb-proksi" },
+        children: [
+          info("Начин рада АМРЕС прокси уређаја", "How AMRES proxy devices work", "nacin-rada-amres-proksi-uredjaja"),
+          svc("Услуга веб-филтрирања", "Web filtering service", "filtriranje-saobracaja"),
+        ],
+      },
       svc("DNS hosting", "DNS hosting", "dns-hosting"),
       svc("Регистрација домена", "Domain registration", "registracija-domena"),
       svc("eduroam", "eduroam", "eduroam"),
@@ -78,10 +97,44 @@ export const institutionColumns: MegaColumn[] = [
     title: { sr: "Колаборација и сигурност", en: "Collaboration & security" },
     links: [
       svc("VPN", "VPN", "vpn"),
-      svc("CSIRT", "CSIRT", "csirt"),
-      svc("Дигитални сертификати", "Digital certificates", "digitalni-sertifikati"),
-      svc("иАМРЕС Федерација идентитета", "iAMRES Identity Federation", "iamres-federacija"),
-      svc("Видео-конференције", "Videoconferencing", "video-konferencije"),
+      {
+        label: { sr: "CSIRT", en: "CSIRT" },
+        href: { to: "/institucije/csirt" },
+        children: [
+          page("CSIRT сервиси", "CSIRT services", "/institucije/csirt/servisi"),
+          page("Пријава безбедносних инцидената", "Reporting security incidents", "/institucije/csirt/prijava-bezbednosnih-incidenata"),
+          page("CSIRT документи", "CSIRT documents", "/institucije/csirt/dokumenti"),
+        ],
+      },
+      {
+        label: { sr: "Дигитални сертификати", en: "Digital certificates" },
+        href: { to: "/institucije/digitalni-sertifikati" },
+        children: [
+          page("Пријава на TCS сервис", "TCS service registration", "/institucije/digitalni-sertifikati/prijava-tcs-servis"),
+          page("Централни портал TCS", "TCS central portal", "/institucije/digitalni-sertifikati/centralni-portal-tcs"),
+          page("Како прибавити сертификат", "How to obtain a certificate", "/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat"),
+          page("Репозиторијум", "Repository", "/institucije/digitalni-sertifikati/repozitorijum"),
+        ],
+      },
+      {
+        label: { sr: "иАМРЕС Федерација идентитета", en: "iAMRES Identity Federation" },
+        href: { to: "/institucije/iamres-federacija-identiteta" },
+        children: [
+          svc("иАМРЕС начин рада", "How iAMRES works", "iamres-nacin-rada"),
+          page("Даваоци идентитета", "Identity Providers", "/institucije/iamres-federacija-identiteta"),
+          page("Листа корисника и сервиса", "List of users and services", "/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa"),
+          svc("Речник појмова", "Glossary", "iamres-recnik"),
+        ],
+      },
+      {
+        label: { sr: "Видео-конференције", en: "Videoconferencing" },
+        href: { service: "video-konferencije" },
+        children: [
+          svc("GDS", "GDS", "gds"),
+          svc("Gatekeeper", "Gatekeeper", "gatekeeper"),
+          svc("Multipoint видео-конференције", "Multipoint videoconferencing", "multipoint-video-konferencije"),
+        ],
+      },
       svc("Форум за администраторе", "Administrators' forum", "forum-za-administratore"),
     ],
   },

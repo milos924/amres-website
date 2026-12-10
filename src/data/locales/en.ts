@@ -6,7 +6,7 @@ import type { NewsItem } from "@/data/news";
 export const englishCopy: Record<string, string> = {
   "Инфраструктура и приступ": "Infrastructure & access",
   "Сигурност": "Security",
-  "Комуникациони сервиси": "Communication services",
+  "Кориснички сервиси": "User services",
   "Остале услуге": "Other services",
   "Права коришћења: ": "Eligibility: ",
   "Процедура и детаљи": "Process and details",
@@ -942,6 +942,14 @@ export const englishServices: Record<string, Partial<Pick<Service, "title" | "sh
   },
   "filtriranje-saobracaja": { title: "Traffic filtering", short: "Network traffic filtering to protect AMRES users and infrastructure." },
   "multipoint-video-konferencije": { title: "Multipoint video conferencing", short: "Connect multiple participants in a single video conference." },
+  edumeet: {
+    title: "eduMEET web conferencing service",
+    short: "Host web conferences using the eduMEET platform.",
+    description: ["eduMEET is a platform for web conferences. Open the service to access its features."],
+    features: ["Web conferencing through the eduMEET platform"],
+    eligibility: "Users who need a web conferencing service.",
+    external: { label: "Open eduMEET", href: "https://edumeet.amres.ac.rs/" },
+  },
 };
 
 export const englishEvents: Record<string, Partial<Pick<AmresEvent, "title" | "dateLabel" | "time" | "location" | "description" | "details" | "resourceLinks" | "agenda">> & { contentBlocks?: EventContentBlock[] }> = {

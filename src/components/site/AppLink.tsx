@@ -50,6 +50,7 @@ export function AppLink({ href, className, children, onClick, activeClassName }:
   return (
     <Link
       to={href.to}
+      hash={href.hash}
       className={className}
       onClick={onClick}
       {...extra}
@@ -65,5 +66,5 @@ export function hrefKey(href: Href) {
   if ("service" in href) return `/usluge/${href.service}`;
   if ("info" in href) return `/info/${href.info}`;
   if ("news" in href) return `/vesti/${href.news}`;
-  return href.to;
+  return href.hash ? `${href.to}#${href.hash}` : href.to;
 }

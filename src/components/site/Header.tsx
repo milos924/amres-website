@@ -111,7 +111,7 @@ function MegaPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void
             </p>
             <ul className="mt-3 space-y-0.5">
               {col.links.map((l, li) => (
-                <li key={li}>
+                <li key={li} className={l.children ? "group/iamres" : undefined}>
                   <AppLink
                     href={l.href}
                     onClick={onNavigate}
@@ -121,6 +121,17 @@ function MegaPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void
                     <span>{t(l.label)}</span>
                     <ArrowRight className="size-3.5 -translate-x-1 text-signal-strong opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
                   </AppLink>
+                  {l.children && (
+                    <ul className="ml-2 hidden border-l border-border pl-3 group-hover/iamres:block group-focus-within/iamres:block">
+                      {l.children.map((child) => (
+                        <li key={child.label.sr}>
+                          <AppLink href={child.href} onClick={onNavigate} className="block rounded-sm px-2 py-1.5 text-sm text-body hover:bg-mist hover:text-navy">
+                            {t(child.label)}
+                          </AppLink>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>
@@ -164,6 +175,17 @@ function MobileNav({ open, onOpenChange }: { open: boolean; onOpenChange: (v: bo
                               <AppLink href={l.href} onClick={close} className="block py-1.5 text-sm text-body hover:text-navy">
                                 {t(l.label)}
                               </AppLink>
+                              {l.children && (
+                                <ul className="mb-2 ml-3 border-l pl-3">
+                                  {l.children.map((child) => (
+                                    <li key={child.label.sr}>
+                                      <AppLink href={child.href} onClick={close} className="block py-1.5 text-sm text-muted-foreground hover:text-navy">
+                                        {t(child.label)}
+                                      </AppLink>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
                             </li>
                           ))}
                         </ul>
@@ -238,7 +260,7 @@ export function Header() {
       return ["/o-nama", "/hronologija", "/organizacija", "/infrastruktura", "/medjunarodna-saradnja", "/dokumenti", "/nabavke"].some((p) =>
         pathname.startsWith(p),
       );
-    if (item.id === "institucije") return pathname.startsWith("/usluge-za-institucije");
+    if (item.id === "institucije") return pathname.startsWith("/usluge-za-institucije") || pathname.startsWith("/institucije/iamres-federacija-identiteta") || pathname.startsWith("/institucije/digitalni-sertifikati") || pathname.startsWith("/institucije/csirt");
     if (item.id === "krajnji") return pathname.startsWith("/usluge-za-krajnje-korisnike");
     return false;
   };

@@ -10,12 +10,12 @@ import { useLang } from "@/lib/i18n";
 export type SidebarGroup = { title: string; links: NavLink[] };
 export type Download = { label: string; href: string; meta?: string | undefined };
 
-type Props = { groups: SidebarGroup[]; downloads?: Download[] | undefined; children: ReactNode };
+type Props = { groups: SidebarGroup[]; downloads?: Download[] | undefined; children: ReactNode; rightAside?: ReactNode; layoutClassName?: string };
 
-export function SidebarLayout({ groups, downloads, children }: Props) {
+export function SidebarLayout({ groups, downloads, children, rightAside, layoutClassName }: Props) {
   const { lang, t } = useLang();
   return (
-    <div className="container-site grid gap-12 py-14 lg:grid-cols-[17rem_1fr] lg:gap-16 lg:py-20">
+    <div className={layoutClassName ?? "container-site grid gap-12 py-14 lg:grid-cols-[17rem_1fr] lg:gap-16 lg:py-20"}>
       <aside className="order-2 space-y-8 lg:order-1">
         <div className="space-y-8 lg:sticky lg:top-28">
           {groups.map((g) => (
@@ -76,6 +76,7 @@ export function SidebarLayout({ groups, downloads, children }: Props) {
         </div>
       </aside>
       <div className="order-1 min-w-0 lg:order-2">{children}</div>
+      {rightAside && <div className="order-3 min-w-0 lg:order-3">{rightAside}</div>}
     </div>
   );
 }

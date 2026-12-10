@@ -82,6 +82,11 @@ export const amresUrlRewrites = {
   input: ({ url }: { url: URL }) => {
     url.pathname = url.pathname.replace(/^\/en(?=\/|$)/i, "") || "/";
     const path = normalizePath(url.pathname).toLowerCase();
+    if (
+      path === "/institucije/iamres-federacija-identiteta" ||
+      path === "/institucije/csirt" ||
+      path === "/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat"
+    ) return url;
     const rewritten = legacyToCurrent.get(path);
     if (rewritten) url.pathname = rewritten;
     return url;

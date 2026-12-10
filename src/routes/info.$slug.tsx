@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { AppLink } from "@/components/site/AppLink";
 import { AmresUserDirectory } from "@/components/site/AmresUserDirectory";
 import { SidebarLayout } from "@/components/site/SidebarLayout";
+import { WebProxyNavigation } from "@/components/site/WebProxyNavigation";
 import { endUserSidebar, institutionSidebar } from "@/components/site/sidebars";
 import { getInfoPage, type InfoPage } from "@/data/info-pages";
 import { pageMeta } from "@/lib/seo";
@@ -85,7 +86,13 @@ export function InfoPageContent({ slug, page: directPage }: { slug?: string; pag
           { label: t(p.title) },
         ]}
       />
-      <SidebarLayout groups={isInst ? institutionSidebar : endUserSidebar}>
+      <SidebarLayout
+        groups={isInst ? institutionSidebar : endUserSidebar}
+        layoutClassName={p.slug === "nacin-rada-amres-proksi-uredjaja"
+          ? "container-site grid gap-8 py-14 lg:grid-cols-[17rem_minmax(0,1fr)_14rem] lg:gap-8 lg:py-20"
+          : undefined}
+        rightAside={p.slug === "nacin-rada-amres-proksi-uredjaja" ? <WebProxyNavigation /> : undefined}
+      >
         <article className={p.slug === "spisak-amres-korisnika" ? "min-w-0" : "prose-amres max-w-3xl"}>
           {p.slug === "spisak-amres-korisnika" ? <AmresUserDirectory /> : <>
           {p.intro && <p>{renderInlineLinks(t(p.intro))}</p>}
