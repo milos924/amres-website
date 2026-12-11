@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 
 import { AmresPage } from "@/components/site/ContentPage";
 import { NetworkMap, pointsOfPresence } from "@/components/site/NetworkMap";
@@ -65,7 +65,7 @@ function Page() {
           </div>
         </div>
       </figure>
-      <div className="prose-amres mt-10 max-w-3xl">
+      <div className="prose-amres mt-10 max-w-[57.5rem]">
         <h2>{english ? englishInfrastructure.technologyHeading : "Технологије"}</h2>
         <p>{english ? englishInfrastructure.technologyIntro : infrastructureTechnologyIntro}</p>
         <ul>

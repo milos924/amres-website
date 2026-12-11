@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/institucije/digitalni-sertifikati/repozitorijum")({ component: Repository });
 
@@ -13,6 +14,22 @@ const documentLinks = {
 } as const;
 
 function Repository() {
+  const { lang } = useLang();
+  if (lang === "en") return <div className="prose-amres w-full max-w-none" lang="en">
+    <h2>Repository</h2><p>This page contains the documents, guides and files used to register for TCS and obtain TCS certificates.</p>
+    <h3>Consent to use the TCS service</h3><ul><li><a href={documentLinks.consent}>Consent to use the TCS certificate issuance service</a></li></ul>
+    <h3>TCS user rights and responsibilities</h3><ul><li><a href={documentLinks.policy}>TCS certificate service rules</a></li></ul>
+    <h3>Registering an AMRES user organisation in the SCM portal</h3><ul><li><a href={documentLinks.registration}>Guide to registering an AMRES user for TCS</a></li></ul>
+    <h3>Guides</h3><ul><li><a href={documentLinks.admins}>TCS Administrator Guide</a></li></ul>
+    <h3>Configuration file templates</h3><ul><li><a href={documentLinks.singleDomainConfig}>Configuration file for single-domain and wildcard certificates</a></li><li><a href={documentLinks.multiDomainConfig}>Configuration file for multi-domain certificates</a></li></ul>
+    <h3>TCS certification authority certificates</h3><h4>RSA chain</h4><p><strong>Option 1:</strong></p>
+    <ul><li><strong>Intermediate certificate — GEANT OV TLS (RSA):</strong> <a href="https://repo.harica.gr/certs/HARICA-GEANT-TLS-R1.pem" target="_blank" rel="noreferrer">CN=GEANT TLS RSA 1, O=Hellenic Academic and Research Institutions CA, C=GR</a></li><li><strong>New self-signed root certificate:</strong> <a href="https://repo.harica.gr/certs/HARICA-TLS-Root-2021-RSA.pem" target="_blank" rel="noreferrer">CN=HARICA TLS RSA Root CA 2021, O=Hellenic Academic and Research Institutions CA, C=GR</a></li></ul>
+    <p><strong>Option 2</strong> (include in applications requiring maximum compatibility, such as <strong>eduroam CAT</strong>):</p>
+    <ul><li><strong>Intermediate certificate — GEANT OV TLS (RSA):</strong> <a href="https://repo.harica.gr/certs/HARICA-GEANT-TLS-R1.pem" target="_blank" rel="noreferrer">CN=GEANT TLS RSA 1, O=Hellenic Academic and Research Institutions CA, C=GR</a></li><li><strong>New root certificate cross-signed by the old root — Cross-signed Intermediate Root CA for GEANT OV TLS (RSA):</strong> <a href="https://repo.harica.gr/certs/HARICA-TLS-Root-2021-RSA-cross.pem" target="_blank" rel="noreferrer">CN=HARICA TLS RSA Root CA 2021, O=Hellenic Academic and Research Institutions CA, C=GR</a></li><li><strong>Old root certificate:</strong> <a href={documentLinks.oldRsaRoot}>HARICA TLS RSA Root CA 2015-2040</a></li></ul>
+    <p><strong>Note for eduroam CAT:</strong> Windows can have a known issue when two trust paths are available. If certificates are already installed in the TrustStore, path selection may fail and a certificate may need to be removed manually; this is not recommended. Option 1 has proven reliable: use the new 2021 root certificate with the intermediate GEANT OV TLS (RSA) certificate in CAT. In the EAP RADIUS module, configure the GEANT OV TLS (RSA) intermediate followed by the new root from Option 2 to support devices that only have the 2015 root. If Option 1 does not work on Windows, use Option 2.</p>
+    <h4>ECC chain</h4><ul><li><strong>Intermediate certificate — GEANT OV TLS (ECC):</strong> <a href="https://repo.harica.gr/certs/HARICA-GEANT-TLS-E1.pem" target="_blank" rel="noreferrer">CN=GEANT TLS ECC 1, O=Hellenic Academic and Research Institutions CA, C=GR</a></li><li><strong>New self-signed root certificate:</strong> <a href="https://repo.harica.gr/certs/HARICA-TLS-Root-2021-ECC.pem" target="_blank" rel="noreferrer">CN=HARICA TLS ECC Root CA 2021, O=Hellenic Academic and Research Institutions CA, C=GR</a></li><li><strong>New root certificate cross-signed by the old root — Cross-signed Intermediate Root CA for GEANT OV TLS (ECC):</strong> <a href="https://repo.harica.gr/certs/HARICA-TLS-Root-2021-ECC-cross.pem" target="_blank" rel="noreferrer">CN=HARICA TLS ECC Root CA 2021, O=Hellenic Academic and Research Institutions CA, C=GR</a> (for applications requiring maximum compatibility)</li><li><strong>Old root certificate:</strong> <a href="https://repo.harica.gr/certs/HaricaECCRootCA2015.pem" target="_blank" rel="noreferrer">HARICA TLS ECC Root CA 2015</a></li></ul>
+    <h3>External documentation</h3><ul><li><a href="https://wiki.geant.org/download/attachments/929693773/TCS%20Server%20CAs%20CPS-2.1.pdf?api=v2" target="_blank" rel="noreferrer">TCS Certification Practice Statement — Server, eScience Server and Code Signing Certificates</a></li><li><a href="https://wiki.geant.org/download/attachments/929693773/TCS%20Personal%20CAs%20CPS-2.2.pdf?api=v2" target="_blank" rel="noreferrer">TCS Certification Practice Statement — Personal, eScience Personal and Document Signing Certificates</a></li><li><a href="https://wiki.geant.org/download/attachments/929693773/TCSG5-CPS-technical-addendum.pdf?api=v2" target="_blank" rel="noreferrer">TCSG5-CPS-technical-addendum</a></li></ul>
+  </div>;
   return (
     <div className="prose-amres w-full max-w-none">
       <h2>Репозиторијум</h2>

@@ -1,18 +1,14 @@
-import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
+﻿import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
 import { Fragment } from "react";
 
 import { AppLink } from "@/components/site/AppLink";
+import { englishServices } from "@/data/locales/en";
 import { PageHeader } from "@/components/site/PageHeader";
 import { SectionSideNav } from "@/components/site/SectionSideNav";
+import { SidebarLayout } from "@/components/site/SidebarLayout";
+import { iamresFederationLinks, institutionServiceSidebar } from "@/data/institution-service-sidebar";
 import { useContent } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
-
-const federationLinks = [
-  { label: { sr: "иАМРЕС начин рада", en: "How iAMRES works" }, href: { service: "iamres-nacin-rada" } },
-  { label: { sr: "Даваоци идентитета", en: "Identity Providers" }, href: { to: "/institucije/iamres-federacija-identiteta" } },
-  { label: { sr: "Листа корисника и сервиса", en: "List of users and services" }, href: { to: "/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa" } },
-  { label: { sr: "Речник појмова", en: "Glossary" }, href: { service: "iamres-recnik" } },
-] as const;
 
 function renderInlineLinks(text: string) {
   return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
@@ -49,10 +45,11 @@ function FederationPage() {
   const { lang } = useLang();
   const { services } = useContent();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  if (pathname.includes("/lista-korisnika-i-servisa")) return <Outlet />;
+  if (pathname.includes("/lista-korisnika-i-servisa") || pathname.includes("/davaoci-identiteta")) return <Outlet />;
 
   const english = lang === "en";
   const service = services.find((item) => item.slug === "iamres-federacija");
+  const sections = (english ? englishServices["iamres-federacija"]?.content : undefined) ?? service?.content;
 
   return (
     <>
@@ -61,9 +58,13 @@ function FederationPage() {
         title={english ? "iAMRES Identity Federation" : "иАМРЕС Федерација идентитета"}
         crumbs={[{ label: english ? "Institutions" : "Институције" }, { label: english ? "iAMRES Identity Federation" : "иАМРЕС Федерација идентитета" }]}
       />
-      <div className="container-site grid gap-8 py-14 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16 lg:py-20">
-        <article className="prose-amres min-w-0 w-full max-w-none">
-          {service?.content?.map((section, sectionIndex) => (
+      <SidebarLayout
+        groups={institutionServiceSidebar}
+        layoutClassName="container-site grid gap-6 py-14 lg:grid-cols-[13rem_minmax(0,1fr)_15rem] lg:gap-6 lg:py-20"
+        rightAside={<SectionSideNav title={{ sr: "иАМРЕС Федерација идентитета", en: "Identity Federation" }} links={iamresFederationLinks} />}
+      >
+        <article className="prose-amres min-w-0 w-full max-w-[57.5rem]">
+          {sections?.map((section, sectionIndex) => (
             <section key={section.id ?? section.heading ?? `section-${sectionIndex}`} className={section.heading ? "mt-10" : undefined}>
               {section.heading && <h2 id={section.id}>{section.heading}</h2>}
               {section.paragraphs?.map((paragraph, paragraphIndex) => (
@@ -86,8 +87,7 @@ function FederationPage() {
             </section>
           ))}
         </article>
-        <SectionSideNav title={{ sr: "иАМРЕС Федерација идентитета", en: "Identity Federation" }} links={federationLinks} />
-      </div>
+      </SidebarLayout>
     </>
   );
 }

@@ -17,6 +17,7 @@ export type StaticPath =
   | "/politika-privatnosti"
   | "/uslovi-koriscenja"
   | "/institucije/iamres-federacija-identiteta"
+  | "/institucije/iamres-federacija-identiteta/davaoci-identiteta"
   | "/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa"
   | "/institucije/digitalni-sertifikati"
   | "/institucije/digitalni-sertifikati/prijava-tcs-servis"
@@ -121,7 +122,7 @@ export const institutionColumns: MegaColumn[] = [
         href: { to: "/institucije/iamres-federacija-identiteta" },
         children: [
           svc("иАМРЕС начин рада", "How iAMRES works", "iamres-nacin-rada"),
-          page("Даваоци идентитета", "Identity Providers", "/institucije/iamres-federacija-identiteta"),
+          page("Даваоци идентитета", "Identity Providers", "/institucije/iamres-federacija-identiteta/davaoci-identiteta"),
           page("Листа корисника и сервиса", "List of users and services", "/institucije/iamres-federacija-identiteta/lista-korisnika-i-servisa"),
           svc("Речник појмова", "Glossary", "iamres-recnik"),
         ],

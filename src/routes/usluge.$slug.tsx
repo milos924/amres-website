@@ -1,13 +1,15 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+﻿import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Fragment } from "react";
 import { ArrowRight, ArrowUpRight, Check, TriangleAlert, Users } from "lucide-react";
 
 import { PageHeader } from "@/components/site/PageHeader";
+import { SectionSideNav } from "@/components/site/SectionSideNav";
 import { SidebarLayout, type SidebarGroup } from "@/components/site/SidebarLayout";
 import { WebProxyNavigation } from "@/components/site/WebProxyNavigation";
 import { AppLink } from "@/components/site/AppLink";
 import { Button } from "@/components/ui/button";
 import { categoryLabels, getService } from "@/data/services";
+import { iamresFederationLinks, videoConferenceLinks } from "@/data/institution-service-sidebar";
 import { englishCopy, englishServices } from "@/data/locales/en";
 import { pageMeta } from "@/lib/seo";
 import { useContent } from "@/lib/content";
@@ -98,6 +100,16 @@ function ServicePage() {
     },
   ];
 
+  const videoConferenceSlugs = ["video-konferencije", "gds", "gatekeeper", "multipoint-video-konferencije"];
+  const iamresSectionSlugs = ["iamres-recnik", "iamres-nacin-rada", "iamres-mrps"];
+  const rightAside = videoConferenceSlugs.includes(s.slug)
+    ? <SectionSideNav title={{ sr: "Видео-конференције", en: "Videoconferencing" }} links={videoConferenceLinks} />
+    : iamresSectionSlugs.includes(s.slug)
+      ? <SectionSideNav title={{ sr: "иАМРЕС Федерација идентитета", en: "Identity Federation" }} links={iamresFederationLinks} />
+      : s.slug === "filtriranje-saobracaja"
+        ? <WebProxyNavigation />
+        : undefined;
+
   return (
     <>
       <PageHeader
@@ -118,23 +130,23 @@ function ServicePage() {
       />
       <SidebarLayout
         groups={groups}
-        layoutClassName={s.slug === "filtriranje-saobracaja"
-          ? "container-site grid gap-8 py-14 lg:grid-cols-[17rem_minmax(0,1fr)_14rem] lg:gap-8 lg:py-20"
+        layoutClassName={rightAside
+          ? "container-site grid gap-6 py-14 lg:grid-cols-[13rem_minmax(0,1fr)_15rem] lg:gap-6 lg:py-20"
           : undefined}
-        rightAside={s.slug === "filtriranje-saobracaja" ? <WebProxyNavigation /> : undefined}
+        rightAside={rightAside}
       >
         {s.callout && (
           <aside
             className={s.slug === "vpn-krajnji-korisnici"
-              ? "mb-8 max-w-3xl rounded-sm border-2 border-amber-500 bg-amber-50 p-5 text-base font-semibold leading-relaxed text-amber-950 shadow-sm md:p-6"
-              : "mb-8 max-w-3xl border-l-2 border-signal bg-mist p-5 text-sm leading-relaxed text-body"}
+              ? "mb-8 max-w-[57.5rem] rounded-sm border-2 border-amber-500 bg-amber-50 p-5 text-base font-semibold leading-relaxed text-amber-950 shadow-sm md:p-6"
+              : "mb-8 max-w-[57.5rem] border-l-2 border-signal bg-mist p-5 text-sm leading-relaxed text-body"}
             role={s.slug === "vpn-krajnji-korisnici" ? "alert" : undefined}
           >
             {s.slug === "vpn-krajnji-korisnici" && <TriangleAlert className="mr-2 inline size-5 -translate-y-0.5 text-amber-700" aria-hidden="true" />}
             {renderInlineLinks(translation?.callout ?? t(s.callout))}
           </aside>
         )}
-        <div className="prose-amres max-w-3xl" lang={alwaysEnglish || lang === "en" ? "en" : undefined}>
+        <div className="prose-amres max-w-[57.5rem]" lang={alwaysEnglish || lang === "en" ? "en" : undefined}>
           {serviceDescription.map((p, i) => (
             <p key={i}>
               {renderInlineLinks(t(p))}
@@ -176,7 +188,7 @@ function ServicePage() {
           ))}
         </div>
         {!(["povezivanje", "dns-hosting", "registracija-domena", "digitalni-sertifikati", "filtriranje-saobracaja", "csirt", "iamres-federacija", "video-konferencije", "multipoint-video-konferencije", "gds", "gatekeeper", "iamres-recnik", "iamres-nacin-rada", "iamres-mrps", "tcs-procedura", "forum-za-administratore", "medija-portal", "elearning", "elearning-krajnji-korisnici", "veb-proksi", "veb-proksi-krajnji-korisnici", "vpn-krajnji-korisnici", "veb-konferencije", "filesender", "eduroam", "klijentski-sertifikati"].includes(s.slug)) && <>
-        <div className="mt-10 grid max-w-3xl gap-6 md:grid-cols-2">
+        <div className="mt-10 grid max-w-[57.5rem] gap-6 md:grid-cols-2">
           <div className="border p-6">
             <p className="eyebrow text-signal-strong">{t("Могућности")}</p>
             <ul className="mt-4 space-y-3">
@@ -203,7 +215,7 @@ function ServicePage() {
           </div>
         </div>
 
-        {!(["registracija-domena", "veb-proksi", "veb-proksi-krajnji-korisnici", "vpn", "vpn-krajnji-korisnici", "gatekeeper", "tcs-procedura", "iamres-recnik", "iamres-nacin-rada", "iamres-mrps"].includes(s.slug)) && <section className="mt-14 max-w-3xl" aria-labelledby="aktivacija">
+        {!(["registracija-domena", "veb-proksi", "veb-proksi-krajnji-korisnici", "vpn", "vpn-krajnji-korisnici", "gatekeeper", "tcs-procedura", "iamres-recnik", "iamres-nacin-rada", "iamres-mrps"].includes(s.slug)) && <section className="mt-14 max-w-[57.5rem]" aria-labelledby="aktivacija">
           <h2 id="aktivacija" className="text-2xl font-semibold">{t(s.slug === "helpdesk" ? "Како остварити подршку" : "Како активирати услугу")}</h2>
           <ol className="mt-6 space-y-0">
             {s.steps.map((st, i) => (
@@ -216,7 +228,7 @@ function ServicePage() {
         </section>}
         </>}
 
-        {s.slug !== "iamres-mrps" && <div className="mt-10 flex max-w-3xl flex-wrap gap-3">
+        {s.slug !== "iamres-mrps" && <div className="mt-10 flex max-w-[57.5rem] flex-wrap gap-3">
           {s.external && (
             <Button asChild variant="navy" size="xl">
               <a href={s.external.href} target="_blank" rel="noopener noreferrer">

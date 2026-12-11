@@ -85,6 +85,8 @@ export const amresUrlRewrites = {
     if (
       path === "/institucije/iamres-federacija-identiteta" ||
       path === "/institucije/csirt" ||
+      path === "/institucije/digitalni-sertifikati" ||
+      path === "/institucije/veb-proksi" ||
       path === "/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat"
     ) return url;
     const rewritten = legacyToCurrent.get(path);

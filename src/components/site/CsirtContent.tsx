@@ -1,3 +1,6 @@
+import { englishServices } from "@/data/locales/en";
+import { useLang } from "@/lib/i18n";
+
 const missionActions = [
   "Истраживање и решавање конкретних инцидената у оквиру АМРЕС мреже",
   "Координација између АМРЕС корисника и помоћ при решавању њихових инцидената",
@@ -26,6 +29,11 @@ const csirtRelations = [
 ];
 
 export function CsirtOverviewContent() {
+  const { lang } = useLang();
+  const englishContent = englishServices.csirt?.content;
+  if (lang === "en" && englishContent) {
+    return <><h2>CSIRT</h2>{englishContent.map((section, index) => <section key={section.id ?? section.heading ?? index}>{section.heading && <h3>{section.heading}</h3>}{section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.list && <ul>{section.list.map((item) => <li key={item}>{item}</li>)}</ul>}</section>)}</>;
+  }
   return (
     <>
       <h2>CSIRT</h2>
@@ -46,6 +54,8 @@ export function CsirtOverviewContent() {
 }
 
 export function CsirtServicesContent() {
+  const { lang } = useLang();
+  if (lang === "en") return <CsirtServicesEnglish />;
   return (
     <>
       <h2>CSIRT сервиси</h2>
@@ -103,6 +113,31 @@ export function CsirtServicesContent() {
   );
 }
 
+function CsirtServicesEnglish() {
+  return <>
+    <h2>CSIRT services</h2>
+    <p>The services provided by the AMRES CSIRT team are divided into:</p>
+    <ul><li><a href="#reaktivni_servisi">Reactive services</a></li><li><a href="#proaktivni_servisi">Proactive services</a></li></ul>
+    <section id="reaktivni_servisi" className="scroll-mt-28">
+      <h3>Reactive services</h3>
+      <p>Reactive services respond to an event or request, such as a virus outbreak, spam report, log entry or scan detected by an IDS (Intrusion Detection System) or network-monitoring system.</p>
+      <p>The service receives, sorts, categorises and analyses incident reports, then responds as needed. Responses may include:</p>
+      <ul><li>Protecting affected systems and networks.</li><li>Finding solutions and strategies to prevent further incidents.</li><li>Checking the rest of the network for signs that an incident has spread.</li><li>Filtering network traffic.</li><li>Restoring systems and installing required software patches.</li><li>Creating procedures.</li></ul>
+      <p>Reactive work includes incident analysis, technical assistance to affected users, and coordination between AMRES users and external organisations involved in an incident. The team gathers evidence, assesses the incident's scope and impact, identifies its cause, and helps restore affected systems.</p>
+      <p>AMRES CSIRT also issues alerts about security problems such as attacks, viruses, worms and spam, with recommended response procedures. Alerts are sent by email or telephone depending on severity.</p>
+      <p>Malware includes files or objects that scan or attack systems and networks, disable security systems, or exploit vulnerabilities. The team receives malware reports, detects and analyses malicious activity, informs users, recommends detection and removal tools, and helps contain threats.</p>
+    </section>
+    <section id="proaktivni_servisi" className="mt-10 scroll-mt-28">
+      <h3>Proactive services</h3>
+      <p>Proactive services improve ICT security before an incident occurs. Their aim is to prevent incidents and reduce their number and impact.</p>
+      <p>The AMRES CSIRT team monitors information from international and regional security organisations, other CSIRT teams, and vendors of operating systems, software and network equipment. It also follows developments in security technologies, antivirus software, firewalls, IDS and IPS systems.</p>
+      <p>The team sends security incident alerts, warnings about possible vulnerabilities and security recommendations to AMRES users by email. These notices explain new security measures, known vulnerabilities and attacks detected on the AMRES network.</p>
+      <p>AMRES CSIRT publishes guidance for securely configuring and maintaining ICT infrastructure, network devices, servers and services. It can advise AMRES users on implementing recommendations and developing their own security policies.</p>
+      <p>The team provides ICT security advice and education, including seminars for technical contacts. It also helps raise end-user awareness through the <a href="/institucije/csirt/dokumenti">CSIRT documents</a>.</p>
+    </section>
+  </>;
+}
+
 const documents = [
   {
     href: "/dokumenti/institucije/csirt/csirt-dokumenti/preporuke_za_zastitu_i_koriscenje_lozinki.pdf",
@@ -122,6 +157,8 @@ const documents = [
 ] as const;
 
 export function CsirtDocumentsContent() {
+  const { lang } = useLang();
+  if (lang === "en") return <><h2>CSIRT documents</h2><p>The AMRES CSIRT team publishes documents for the Academic Network community with guidance for improving the security of ICT systems. Users should apply these recommendations throughout their networks. The CSIRT team also recommends that AMRES user institutions adopt similar recommendations or provisions in their security policies. The documents are intended for end users and technical contacts.</p><ul>{documents.map((document, index) => <li key={document.href}><a href={document.href} target="_blank" rel="noreferrer" className="font-semibold text-navy underline underline-offset-4 hover:text-signal-strong">{["Password protection and use recommendations", "Network device security recommendations", "Network service security recommendations"][index]}</a>{" – "}{["Guidance on choosing, protecting and changing passwords, an important safeguard for computer and network accounts.", "Defines minimum security requirements for routers and switches connected to the AMRES infrastructure, with Cisco configuration examples. Apply these recommendations to devices used in production networks.", "Recommendations for protecting network infrastructure services, including Syslog, NTP and SNMP."][index]}</li>)}</ul></>;
   return (
     <>
       <h2>CSIRT документи</h2>
@@ -152,6 +189,8 @@ const incidentTypes = [
 ];
 
 export function CsirtIncidentContent() {
+  const { lang } = useLang();
+  if (lang === "en") return <><h2>Reporting security incidents</h2><p>AMRES users may be targeted by internet attacks. In such cases, the institution's technical contact should report the incident to the AMRES CSIRT team. Include as much relevant information as possible to help the team investigate and resolve the case. Please use the <a href="/dokumenti/institucije/csirt/csirt-dokumenti/amres_csirt_prijava_bezbednosnih_incidenata.doc" target="_blank" rel="noreferrer">Security Incident Report Form</a> for every report.</p><p>Send the completed form to <a href="mailto:csirt@amres.ac.rs">csirt@amres.ac.rs</a> or <a href="mailto:abuse@amres.ac.rs">abuse@amres.ac.rs</a>.</p><p>Reportable security incidents include:</p><ul>{["Attacks on a network layer, network service or application", "Network scanning", "Denial-of-service (DoS) attacks", "Sending spam", "Copyright infringement", "Unauthorised access or attempted unauthorised access", "Virus, worm or Trojan activity", "Unauthorised use of network resources or computers", "Insertion of phishing content", "Violation of the acceptable-use policy"].map((item) => <li key={item}>{item}</li>)}</ul></>;
   return (
     <>
       <h2>Пријава безбедносних инцидената</h2>

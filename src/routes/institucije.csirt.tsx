@@ -1,7 +1,9 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+﻿import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 import { PageHeader } from "@/components/site/PageHeader";
 import { SectionSideNav } from "@/components/site/SectionSideNav";
+import { SidebarLayout } from "@/components/site/SidebarLayout";
+import { institutionServiceSidebar } from "@/data/institution-service-sidebar";
 import { useLang } from "@/lib/i18n";
 
 const csirtPages = [
@@ -25,10 +27,13 @@ function CsirtLayout() {
           : "CSIRT (Computer Security Incident Response Team) је служба чији је главни задатак да реагује на инциденте везане за безбедност ИКТ инфраструктуре и система."}
         crumbs={[{ label: english ? "Institutions" : "Институције" }, { label: "CSIRT" }]}
       />
-      <div className="container-site grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16 lg:py-20">
-        <article className="order-1 min-w-0 prose-amres max-w-3xl"><Outlet /></article>
-        <div className="order-2"><SectionSideNav title={{ sr: "CSIRT", en: "CSIRT" }} links={csirtPages} /></div>
-      </div>
+      <SidebarLayout
+        groups={institutionServiceSidebar}
+        layoutClassName="container-site grid gap-6 py-14 lg:grid-cols-[13rem_minmax(0,1fr)_15rem] lg:gap-6 lg:py-20"
+        rightAside={<SectionSideNav title={{ sr: "CSIRT", en: "CSIRT" }} links={csirtPages} />}
+      >
+        <article className="min-w-0 prose-amres max-w-[57.5rem]"><Outlet /></article>
+      </SidebarLayout>
     </>
   );
 }

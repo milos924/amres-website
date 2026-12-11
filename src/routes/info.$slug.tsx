@@ -1,10 +1,11 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+﻿import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Info } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { PageHeader } from "@/components/site/PageHeader";
 import { AppLink } from "@/components/site/AppLink";
 import { AmresUserDirectory } from "@/components/site/AmresUserDirectory";
-import { SidebarLayout } from "@/components/site/SidebarLayout";
+import { SidebarLayout, type SidebarGroup } from "@/components/site/SidebarLayout";
 import { WebProxyNavigation } from "@/components/site/WebProxyNavigation";
 import { endUserSidebar, institutionSidebar } from "@/components/site/sidebars";
 import { getInfoPage, type InfoPage } from "@/data/info-pages";
@@ -67,7 +68,7 @@ function InfoPageView() {
   return <InfoPageContent slug={slug} />;
 }
 
-export function InfoPageContent({ slug, page: directPage }: { slug?: string; page?: InfoPage }) {
+export function InfoPageContent({ slug, page: directPage, groups, rightAside }: { slug?: string; page?: InfoPage; groups?: SidebarGroup[]; rightAside?: ReactNode }) {
   const { infoPages } = useContent();
   const { t, lang } = useLang();
   const p = directPage ?? infoPages.find((page) => page.slug === slug);
@@ -87,13 +88,15 @@ export function InfoPageContent({ slug, page: directPage }: { slug?: string; pag
         ]}
       />
       <SidebarLayout
-        groups={isInst ? institutionSidebar : endUserSidebar}
-        layoutClassName={p.slug === "nacin-rada-amres-proksi-uredjaja"
-          ? "container-site grid gap-8 py-14 lg:grid-cols-[17rem_minmax(0,1fr)_14rem] lg:gap-8 lg:py-20"
-          : undefined}
-        rightAside={p.slug === "nacin-rada-amres-proksi-uredjaja" ? <WebProxyNavigation /> : undefined}
+        groups={groups ?? (isInst ? institutionSidebar : endUserSidebar)}
+        layoutClassName={rightAside
+          ? "container-site grid gap-6 py-14 lg:grid-cols-[13rem_minmax(0,1fr)_15rem] lg:gap-6 lg:py-20"
+          : p.slug === "nacin-rada-amres-proksi-uredjaja"
+            ? "container-site grid gap-8 py-14 lg:grid-cols-[17rem_minmax(0,1fr)_14rem] lg:gap-8 lg:py-20"
+            : undefined}
+        rightAside={rightAside ?? (p.slug === "nacin-rada-amres-proksi-uredjaja" ? <WebProxyNavigation /> : undefined)}
       >
-        <article className={p.slug === "spisak-amres-korisnika" ? "min-w-0" : "prose-amres max-w-3xl"}>
+        <article className={p.slug === "spisak-amres-korisnika" ? "min-w-0" : "prose-amres max-w-[57.5rem]"}>
           {p.slug === "spisak-amres-korisnika" ? <AmresUserDirectory /> : <>
           {p.intro && <p>{renderInlineLinks(t(p.intro))}</p>}
           {p.sections.map((s, index) => (
@@ -128,7 +131,7 @@ export function InfoPageContent({ slug, page: directPage }: { slug?: string; pag
           </>}
         </article>
         {p.callout && (
-          <div className="mt-10 flex max-w-3xl gap-4 border-l-2 border-signal bg-mist p-6 text-sm leading-relaxed text-body">
+          <div className="mt-10 flex max-w-[57.5rem] gap-4 border-l-2 border-signal bg-mist p-6 text-sm leading-relaxed text-body">
             <Info className="size-5 shrink-0 text-signal-strong" />
             <p>{renderInlineLinks(p.callout)}</p>
           </div>

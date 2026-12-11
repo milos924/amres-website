@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { AmresPage } from "@/components/site/ContentPage";
 import { aboutAmres } from "@/data/about";
@@ -27,7 +27,7 @@ function Page() {
   };
   return (
     <AmresPage title={content.title}>
-      <div className="prose-amres max-w-3xl">
+      <div className="prose-amres max-w-[57.5rem]">
         <p>{content.intro}</p>
         <p>
           <Link to="/hronologija">{content.historyLabel}</Link> {content.history}

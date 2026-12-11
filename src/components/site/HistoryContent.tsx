@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 
 import historyText from "@/data/history-content.md?raw";
 import historyTextEn from "@/data/history-content.en.md?raw";
@@ -20,7 +20,7 @@ export function HistoryContent() {
   const blocks = (lang === "en" ? historyTextEn : historyText).trim().split(/\n\s*\n/);
 
   return (
-    <div className="prose-amres max-w-3xl space-y-5">
+    <div className="prose-amres max-w-[57.5rem] space-y-5">
       {blocks.map((block, index) => {
         const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
         if (lines.every((line) => line.startsWith("- "))) {

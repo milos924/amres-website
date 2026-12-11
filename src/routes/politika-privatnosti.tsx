@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 
 import { SimplePage } from "@/components/site/ContentPage";
 import { privacyPolicy } from "@/data/legal";
@@ -16,7 +16,7 @@ function Page() {
   const content = lang === "en" ? englishLegal.privacy : privacyPolicy;
   return (
     <SimplePage title={content.title}>
-      <div className="prose-amres max-w-3xl">
+      <div className="prose-amres max-w-[57.5rem]">
         {content.body.map((block, index) => "heading" in block
           ? <h2 key={index}>{block.heading}</h2>
           : <p key={index}>{block.paragraph}</p>)}

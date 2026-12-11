@@ -1,10 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { AppLink } from "@/components/site/AppLink";
+import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/institucije/digitalni-sertifikati/prijava-tcs-servis")({ component: Registration });
 
 function Registration() {
+  const { lang } = useLang();
+  if (lang === "en") return <div className="prose-amres w-full max-w-none" lang="en">
+    <h2>Registration for the TCS certificate service and organisation enrolment in the SCM portal</h2>
+    <p>AMRES users with an officially registered domain under ac.rs, edu.rs or gov.rs are eligible to use TCS.</p>
+    <ul><li>If an AMRES user is eligible for an ac.rs domain but is not registered for TCS, its administrative contact can request registration through the <a href="http://registar.ac.rs/" target="_blank" rel="noreferrer">Register</a> portal.</li><li>If an AMRES user is eligible for edu.rs or gov.rs but is not registered for TCS, its administrative contact can email <a href="mailto:tcs@amres.ac.rs">tcs@amres.ac.rs</a> with proof that the institution's official domain is registered under the relevant domain.</li></ul>
+    <p>Registration requires a completed, signed and certified <a href="/dokumenti/institucije/digitalni-sertifikati/Saglasnost_TCS.doc">consent form for the TCS certificate service</a>. It contains statements in Serbian and English confirming that the AMRES user has read the service terms and conditions.</p>
+    <p>AMRES users already registered for TCS when the new HARICA portal was introduced do not need to repeat the registration procedure above.</p>
+    <p>To enrol in the new HARICA portal, each registered AMRES user must appoint at least two administrators responsible for TCS (TCS administrators). Each TCS administrator must have:</p>
+    <ul><li>An AMRES administrator account in the AMRES Admin database hosted by AMRES; or</li><li>An employee account with the institution's Identity Provider, registered in the iAMRES Identity Federation and joined to the <em>eduGAIN</em> interfederation.</li><li>The <em>eduPersonEntitlement</em> attribute set to <em>urn:mace:amres.ac.rs:amres:entitlement:tcs:admin</em>.</li></ul>
+    <p>AMRES creates and validates all organisations in the portal. TCS administrators add all domains except the primary domain, which is already added, and validate each domain.</p>
+    <p><strong>Important:</strong></p><ul><li>The domain in a TCS administrator's email address must match an official domain registered to the organisation in the portal. This domain is used to associate the administrator's account with the organisation.</li><li>To change an existing TCS administrator's privileges or status, email <a href="mailto:tcs@amres.ac.rs">tcs@amres.ac.rs</a>.</li></ul>
+    <p>AMRES users registering for TCS should follow the <a href="/dokumenti/institucije/digitalni-sertifikati/tcs2025/Uputstvo_za_registraciju_za_TCS_uslugu.pdf">guide to TCS registration and organisation enrolment in the HARICA portal</a>.</p>
+    <p>The TCS user registration and portal access procedure is as follows:</p>
+    <ol><li>The TCS administrator emails <a href="mailto:tcs@amres.ac.rs">tcs@amres.ac.rs</a> to request TCS access and provide the email address for portal notifications.</li><li>The administrator creates an account in the AMRES Admin database or with the institution's Identity Provider, which must be registered in iAMRES and joined to <em>eduGAIN</em>.</li><li>The administrator authenticates and creates an account in the HARICA portal.</li><li>The administrator enables two-factor authentication (2FA).</li><li>AMRES creates the organisation and sets its notification email. The administrator tells AMRES when their account is ready, and AMRES assigns its administrative privileges.</li><li>The administrator adds and validates the domains.</li><li>Certificates can be requested after both the organisation and domains have been validated.</li></ol>
+    <p>More information about the <AppLink href={{ to: "/institucije/digitalni-sertifikati/centralni-portal-tcs" }} className="font-medium text-navy underline underline-offset-4 hover:text-signal-strong">HARICA portal organisation</AppLink> is available on a separate page.</p>
+    <h3>Organisation validation</h3><p>Organisation validation is the process by which HARICA checks the accuracy of the organisation information entered in the portal.</p>
+    <p>Under TCS, server and client certificates are issued with the following validation level:</p><ul><li><strong>Organisation Validation (OV)</strong> — standard organisation validation.</li></ul>
+    <p>OV certificates are <em>SSL</em> certificates that include verified general information about the certificate owner's organisation.</p>
+    <p>HARICA performs OV validation in accordance with <a href="https://cabforum.org/" target="_blank" rel="noreferrer">CA/Browser Forum</a> recommendations. It checks organisation details against recognised third-party databases not owned by an NREN (AMRES in this case) or by the institution using TCS.</p>
+    <p>For AMRES users, AMRES performs OV validation by checking and providing evidence from the Serbian <a href="https://www.purs.gov.rs/pib.html" target="_blank" rel="noreferrer">Tax Identification Number (PIB) register</a>.</p><p>OV validation is renewed every two years and managed by AMRES.</p>
+  </div>;
   return (
     <div className="prose-amres w-full max-w-none">
       <h2>Регистрација за коришћење услуге издавања TCS сертификата и пријава организације за SCM портал</h2>
