@@ -18,7 +18,17 @@ import { useLang } from "@/lib/i18n";
 function renderInlineLinks(text: string) {
   return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (!match) return part;
+    if (!match) {
+      return part.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((inline, inlineIndex) => {
+        if (inline.startsWith("**") && inline.endsWith("**")) {
+          return <strong key={`${index}-${inlineIndex}`}>{inline.slice(2, -2)}</strong>;
+        }
+        if (inline.startsWith("*") && inline.endsWith("*")) {
+          return <em key={`${index}-${inlineIndex}`}>{inline.slice(1, -1)}</em>;
+        }
+        return inline;
+      });
+    }
     const label = match[1];
     const href = match[2];
     if (!label || !href) return part;
