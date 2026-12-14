@@ -87,6 +87,9 @@ const project = (lat: number, lon: number) => ({
 const posMap = new Map(cities.map((c) => [c.id, project(c.lat, c.lon)]));
 const at = (id: string) => posMap.get(id) ?? { x: 0, y: 0 };
 const geant = project(46.42, 20.15); // Сегедин – GÉANT
+// International links continue beyond the Serbia-only map outline.
+const zagreb = { x: -105, y: 170 };
+const sofia = { x: 390, y: 352 };
 
 type Props = { variant?: "dark" | "light"; labels?: "hubs" | "all"; className?: string; title?: string };
 
@@ -99,7 +102,7 @@ export function NetworkMap({ variant = "dark", labels = "hubs", className, title
   const label = dark ? "fill-ink-muted" : "fill-body";
 
   return (
-    <svg viewBox={`0 -24 ${W} ${H + 30}`} role="img" aria-label={title} className={cn("h-auto w-full", className)}>
+    <svg viewBox={`0 -24 ${W} ${H + 30}`} role="img" aria-label={title} className={cn("h-auto w-full overflow-visible", className)}>
       <defs>
         <pattern id={`dots-${variant}`} width="12" height="12" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="0.9" className={dark ? "fill-ink-foreground/10" : "fill-navy/10"} />
@@ -118,10 +121,23 @@ export function NetworkMap({ variant = "dark", labels = "hubs", className, title
       {/* GÉANT uplink */}
       <line x1={at("su").x} y1={at("su").y} x2={geant.x} y2={geant.y - 18} className={cn(flow, "animate-flow")} strokeWidth="1.6" />
       <g transform={`translate(${geant.x}, ${geant.y - 26})`}>
-        <rect x="-34" y="-11" width="68" height="20" rx="2" className={dark ? "fill-signal" : "fill-navy"} />
-        <text textAnchor="middle" y="3.5" className={cn("font-mono text-[9px] font-semibold", dark ? "fill-signal-foreground" : "fill-primary-foreground")}>
+        <rect x="-22" y="-8" width="44" height="15" rx="2" className={dark ? "fill-signal" : "fill-navy"} />
+        <text textAnchor="middle" y="2.5" className={cn("font-mono text-[7px] font-bold", dark ? "fill-signal-foreground" : "fill-primary-foreground")}>
           GÉANT ↑
         </text>
+      </g>
+
+      {/* Straight international links from Belgrade */}
+      <line x1={at("bg").x} y1={at("bg").y} x2={zagreb.x + 78} y2={zagreb.y - 5} className={cn(flow, "animate-flow")} strokeWidth="2.8" style={{ strokeDasharray: "8 12" }} />
+      <g transform={`translate(${zagreb.x + 80}, ${zagreb.y})`}>
+        <rect x="-2" y="-10" width="58" height="20" rx="2" className={dark ? "fill-signal" : "fill-navy"} />
+        <text x="27" textAnchor="middle" y="3.5" className={cn("font-mono text-[8px] font-bold", dark ? "fill-signal-foreground" : "fill-primary-foreground")}>GÉANT ↑</text>
+      </g>
+      <line x1={at("bg").x} y1={at("bg").y} x2={sofia.x} y2={sofia.y} className={cn(flow, "animate-flow")} strokeWidth="1.6" />
+      <g transform={`translate(${sofia.x}, ${sofia.y})`}>
+        <circle r="3" className={cn(flow)} />
+        <rect x="-22" y="-8" width="44" height="15" rx="2" className={dark ? "fill-signal" : "fill-navy"} />
+        <text textAnchor="middle" y="2.5" className={cn("font-mono text-[7px] font-bold", dark ? "fill-signal-foreground" : "fill-primary-foreground")}>GÉANT ↑</text>
       </g>
 
       {links.map(([a, b], i) => (
