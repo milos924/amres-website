@@ -16,6 +16,7 @@ const currentToLegacy: Record<string, string> = {
 };
 
 const legacyServiceSlugs: Record<string, string> = {
+  "eduroam-krajnji-korisnici": "eduroam",
   povezivanje: "povezivanje-na-amres-infrastrukturu",
   "iamres-federacija": "iamres-federacija-identiteta",
   "medija-portal": "media-portal",
@@ -30,7 +31,8 @@ const legacyServiceSlugs: Record<string, string> = {
 };
 
 const preferredServiceGroups: Record<string, "institucije" | "krajnji-korisnici"> = {
-  eduroam: "krajnji-korisnici",
+  eduroam: "institucije",
+  "eduroam-krajnji-korisnici": "krajnji-korisnici",
   "medija-portal": "krajnji-korisnici",
 };
 

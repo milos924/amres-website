@@ -159,7 +159,7 @@ export const endUserColumns: MegaColumn[] = [
   {
     title: { sr: "Интернет приступ и сигурност", en: "Internet access & security" },
     links: [
-      svc("eduroam", "eduroam", "eduroam"),
+      svc("eduroam", "eduroam", "eduroam-krajnji-korisnici"),
       svc("VPN", "VPN", "vpn-krajnji-korisnici"),
       svc("Веб-прокси", "Web proxy", "veb-proksi-krajnji-korisnici"),
       svc("Клијентски сертификати", "Client certificates", "klijentski-sertifikati"),

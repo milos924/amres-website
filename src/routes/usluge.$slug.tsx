@@ -82,7 +82,11 @@ function ServicePage() {
   const serviceShort = translation?.short ?? (lang === "en" ? t(s.short) : s.short);
   const serviceDescription = translation?.description ?? s.description;
   const serviceContent = translation?.content ?? s.content;
-  const related = services.filter((x) => x.slug !== s.slug && x.category === s.category);
+  const related = services.filter((x) =>
+    x.slug !== s.slug &&
+    x.category === s.category &&
+    !(["eduroam", "eduroam-krajnji-korisnici"].includes(x.slug) && ["eduroam", "eduroam-krajnji-korisnici"].includes(s.slug)),
+  );
 
   const groups: SidebarGroup[] = [
     {
@@ -162,9 +166,10 @@ function ServicePage() {
               {renderInlineLinks(t(p))}
             </p>
           ))}
-          {serviceContent?.map((section) => (
-            <section key={section.heading} className="mt-10">
+          {serviceContent?.map((section, sectionIndex) => (
+            <section key={section.id ?? section.heading ?? sectionIndex} className="mt-10">
               {section.heading && <h2 id={section.id}>{t(section.heading)}</h2>}
+              {section.image && section.imageAfterParagraph === 0 && <ServiceSectionImage image={section.image} alt={t(section.image.alt)} />}
               {section.paragraphs?.map((paragraph, i) => (
                 <Fragment key={i}>
                   <p className={s.slug.startsWith("vpn") && paragraph.trimStart().startsWith("Напомена:") ? "font-semibold text-red-700" : undefined}>{renderInlineLinks(t(paragraph))}</p>
@@ -186,7 +191,7 @@ function ServicePage() {
                 <div className="my-8 aspect-video overflow-hidden rounded-sm border bg-ink">
                   <iframe
                     src={section.video}
-                    title={section.heading ? t(section.heading) : t("Видео о eduGAIN")}
+                    title={section.heading ? t(section.heading) : t(s.slug.startsWith("eduroam") ? "Видео о eduroam" : "Видео о eduGAIN")}
                     className="size-full"
                     loading="lazy"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -197,7 +202,7 @@ function ServicePage() {
             </section>
           ))}
         </div>
-        {!(["povezivanje", "dns-hosting", "registracija-domena", "digitalni-sertifikati", "filtriranje-saobracaja", "csirt", "iamres-federacija", "video-konferencije", "multipoint-video-konferencije", "gds", "gatekeeper", "iamres-recnik", "iamres-nacin-rada", "iamres-mrps", "tcs-procedura", "forum-za-administratore", "medija-portal", "elearning", "elearning-krajnji-korisnici", "veb-proksi", "veb-proksi-krajnji-korisnici", "vpn-krajnji-korisnici", "veb-konferencije", "filesender", "eduroam", "klijentski-sertifikati"].includes(s.slug)) && <>
+        {!(["povezivanje", "dns-hosting", "registracija-domena", "digitalni-sertifikati", "filtriranje-saobracaja", "csirt", "iamres-federacija", "video-konferencije", "multipoint-video-konferencije", "gds", "gatekeeper", "iamres-recnik", "iamres-nacin-rada", "iamres-mrps", "tcs-procedura", "forum-za-administratore", "medija-portal", "elearning", "elearning-krajnji-korisnici", "veb-proksi", "veb-proksi-krajnji-korisnici", "vpn-krajnji-korisnici", "veb-konferencije", "filesender", "eduroam", "eduroam-krajnji-korisnici", "klijentski-sertifikati"].includes(s.slug)) && <>
         <div className="mt-10 grid max-w-[57.5rem] gap-6 md:grid-cols-2">
           <div className="border p-6">
             <p className="eyebrow text-signal-strong">{t("Могућности")}</p>
@@ -246,7 +251,7 @@ function ServicePage() {
               </a>
             </Button>
           )}
-          {!(["povezivanje", "multipoint-video-konferencije", "gds", "filtriranje-saobracaja", "veb-proksi", "dns-hosting", "forum-za-administratore", "medija-portal", "elearning", "veb-proksi-krajnji-korisnici", "vpn-krajnji-korisnici", "veb-konferencije"].includes(s.slug)) && <Button asChild variant={s.external ? "outline" : "navy"} size="xl">
+          {!(["povezivanje", "multipoint-video-konferencije", "gds", "filtriranje-saobracaja", "veb-proksi", "dns-hosting", "forum-za-administratore", "medija-portal", "elearning", "veb-proksi-krajnji-korisnici", "vpn-krajnji-korisnici", "veb-konferencije", "eduroam-krajnji-korisnici"].includes(s.slug)) && <Button asChild variant={s.external ? "outline" : "navy"} size="xl">
             <Link to="/kontakt">
               {t("Контактирајте нас")} <ArrowRight />
             </Link>
