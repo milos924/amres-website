@@ -348,6 +348,32 @@ export const englishInfoCopy: Record<string, string> = {
 };
 
 export const englishServices: Record<string, Partial<Pick<Service, "title" | "short" | "description" | "content" | "features" | "eligibility" | "steps" | "callout" | "external">>> = {
+  "eduroam-krajnji-korisnici": {
+    title: "AMRES eduroam service",
+    short: "Wireless internet access for students and employees across Serbia and around the world.",
+    description: [],
+    content: [
+      {
+        id: "eduroam-for-end-users",
+        image: {
+          src: "/dokumenti/krajnji-korisnici/eduroam/eduroam_300p.png",
+          alt: "The eduroam service",
+          size: "compact",
+        },
+        imageAfterParagraph: 0,
+        paragraphs: [
+          "The AMRES *eduroam* service provides wireless internet access across Serbia and around the world. Using your wireless device (laptop, *smart* mobile phone, PDA, etc.), you can access the internet from any *eduroam* hotspot at an AMRES location or at hotspots throughout Europe and the rest of the world. For more information about the AMRES *eduroam* service, visit the official [AMRES eduroam service website](http://www.eduroam.amres.ac.rs/).",
+          "To use the *eduroam* service, your institution must participate in AMRES *eduroam*, and you must have the username and password provided by your institution. For more information about institutions that offer the AMRES *eduroam* service, see the [list of institutions using eduroam](http://www.eduroam.amres.ac.rs/rs/institucije-povezane.php).",
+          "Connecting to *eduroam* is quick and easy, and you only need to configure your device once. Your device must support the 802.11g or 802.11n standards and the WPA-Enterprise or WPA2-Enterprise security protocols. These are supported by devices running Android 4.0 or later, Windows XP, Windows Vista, Windows 7, Windows 8, iOS, Mac OS and Linux. **For instructions on configuring your device, visit your institution's website. If you have any questions, contact your institution's IT service.**",
+          "You can find *eduroam* hotspots on the [map](https://monitor.eduroam.org/eduroam_map.php?type=levels).",
+        ],
+        video: "https://www.youtube.com/embed/l4Yl_bjzGII?hl=rs&fs=1&cc_load_policy=1&rel=0",
+      },
+    ],
+    features: ["Wireless internet access through eduroam hotspots"],
+    eligibility: "Students and employees of institutions participating in the eduroam service.",
+    steps: [],
+  },
   povezivanje: {
     title: "Connection to the AMRES infrastructure",
     short: "Connect an institution to the AMRES network and the internet.",

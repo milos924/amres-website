@@ -191,7 +191,11 @@ function ServicePage() {
                 <div className="my-8 aspect-video overflow-hidden rounded-sm border bg-ink">
                   <iframe
                     src={section.video}
-                    title={section.heading ? t(section.heading) : t(s.slug.startsWith("eduroam") ? "Видео о eduroam" : "Видео о eduGAIN")}
+                    title={section.heading
+                      ? t(section.heading)
+                      : s.slug.startsWith("eduroam")
+                        ? (lang === "en" ? "Video about eduroam" : t("Видео о eduroam"))
+                        : t("Видео о eduGAIN")}
                     className="size-full"
                     loading="lazy"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
