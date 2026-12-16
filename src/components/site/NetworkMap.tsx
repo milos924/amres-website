@@ -47,7 +47,8 @@ const cities: City[] = [
   { id: "ml", name: "Младеновац", lat: 44.44, lon: 20.70 },
   { id: "sd", name: "Смедерево", lat: 44.66, lon: 20.93, labelDy: -3 },
   { id: "po", name: "Пожаревац", lat: 44.62, lon: 21.19 },
-  { id: "pa2", name: "Параћин", lat: 43.86, lon: 21.41 },
+  { id: "pa2", name: "Параћин", lat: 43.86, lon: 21.5 },
+  { id: "ru", name: "Рума", lat: 45.0, lon: 19.82, labelDx: 0, labelDy: -8, labelAnchor: "middle" },
   { id: "gm", name: "Горњи Милановац", lat: 44.03, lon: 20.46, labelDy: -8, labelAnchor: "middle" },
   { id: "le", name: "Лесковац", lat: 42.99, lon: 21.94 },
   { id: "pk", name: "Прокупље", lat: 43.23, lon: 21.59 },
@@ -70,13 +71,18 @@ const cities: City[] = [
 
 const links: [string, string][] = [
   ["su", "ns"], ["su", "ki"], ["ki", "zr"], ["zr", "pa"], ["so", "ap"], ["ap", "ns"], ["ns", "vb"], ["ns", "bc"],
-  ["ns", "in"], ["in", "bg"], ["ns", "sm"], ["sm", "si"], ["sm", "sa"], ["sa", "lo"], ["lo", "zv"],
+  ["ns", "in"], ["in", "bg"], ["sm", "si"], ["sm", "sa"], ["sa", "lo"], ["lo", "zv"], ["sm", "ru"], ["ru", "in"],
   ["va", "ue"], ["ue", "pr"], ["sj", "np"], ["np", "tu"], ["np", "ra"], ["ra", "kv"], ["np", "km"],
-  ["ue", "iv"], ["ue", "ca"], ["ca", "gm"], ["ca", "kv"], ["kv", "kg"], ["kv", "ks"], ["ks", "ja"],
+  ["ue", "iv"], ["ue", "ca"], ["ca", "gm"], ["ca", "kv"], ["kv", "kg"], ["kv", "ks"], ["ja", "ni"],
   ["ml", "bg"], ["bg", "va"], ["sd", "po"], ["bo", "za"], ["za", "ne"], ["ne", "kl"],
   ["po", "vp"], ["bg", "vp"], ["vp", "ja"], ["ja", "pa2"], ["vp", "kg"], ["ni", "pi"], ["pi", "di"], ["ni", "pk"],
   ["ni", "le"], ["le", "me"], ["le", "vr"], ["vr", "bu"], ["vr", "pre"], ["ni", "ks"], ["ni", "za"], ["pa", "bg"], ["vs", "pa"],
 ];
+const hundredGigLinks = new Set(["bg-vp", "vp-kg"]);
+const infrastructureTenGigLinks = new Set([
+  "bg-in", "bg-ml", "bg-pa", "bg-va", "ca-kv", "ca-ue", "in-ns", "in-ru", "ja-ni", "ki-zr",
+  "kg-kv", "ks-kv", "ks-ni", "kv-ra", "np-ra", "ru-sm", "sa-sm", "ns-su", "su-ki", "pa-zr", "ue-va",
+]);
 
 const W = 400;
 const H = 480;
@@ -91,9 +97,9 @@ const geant = project(46.42, 20.15); // Сегедин – GÉANT
 const zagreb = { x: -105, y: 170 };
 const sofia = { x: 390, y: 352 };
 
-type Props = { variant?: "dark" | "light"; labels?: "hubs" | "all"; className?: string; title?: string };
+type Props = { variant?: "dark" | "light"; labels?: "hubs" | "all"; fullExtent?: boolean; className?: string; title?: string };
 
-export function NetworkMap({ variant = "dark", labels = "hubs", className, title = "Мапа АМРЕС мреже" }: Props) {
+export function NetworkMap({ variant = "dark", labels = "hubs", fullExtent = false, className, title = "Мапа АМРЕС мреже" }: Props) {
   const { lang } = useLang();
   const dark = variant === "dark";
   const line = dark ? "stroke-ink-foreground/20" : "stroke-navy/25";
@@ -102,7 +108,7 @@ export function NetworkMap({ variant = "dark", labels = "hubs", className, title
   const label = dark ? "fill-ink-muted" : "fill-body";
 
   return (
-    <svg viewBox={`0 -24 ${W} ${H + 30}`} role="img" aria-label={title} className={cn("h-auto w-full overflow-visible", className)}>
+    <svg viewBox={fullExtent ? "-40 -24 470 550" : `0 -24 ${W} ${H + 30}`} role="img" aria-label={title} className={cn("h-auto w-full overflow-visible", className)}>
       <defs>
         <pattern id={`dots-${variant}`} width="12" height="12" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="0.9" className={dark ? "fill-ink-foreground/10" : "fill-navy/10"} />
@@ -111,11 +117,38 @@ export function NetworkMap({ variant = "dark", labels = "hubs", className, title
           <stop offset="0%" stopColor="var(--signal)" stopOpacity="0.45" />
           <stop offset="100%" stopColor="var(--signal)" stopOpacity="0" />
         </radialGradient>
+        {fullExtent && (
+          <radialGradient id={`map-wash-${variant}`} cx="52%" cy="48%" r="68%">
+            <stop offset="0%" stopColor="var(--signal)" stopOpacity="0.09" />
+            <stop offset="100%" stopColor="var(--background)" stopOpacity="0" />
+          </radialGradient>
+        )}
+        {fullExtent && (
+          <filter id={`map-outline-${variant}`} x="-8%" y="-8%" width="116%" height="116%" colorInterpolationFilters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="expanded" />
+            <feComposite in="expanded" in2="SourceAlpha" operator="out" result="outline" />
+            <feFlood floodColor="var(--navy)" floodOpacity="0.22" result="outline-color" />
+            <feComposite in="outline-color" in2="outline" operator="in" result="border" />
+            <feMerge>
+              <feMergeNode in="border" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        )}
       </defs>
-      <rect width={W} height={H} fill={`url(#dots-${variant})`} />
+      <g transform={fullExtent ? "translate(-7.8 -10) scale(1.04)" : undefined}>
+      {fullExtent && <rect x="-40" y="-24" width="470" height="550" fill={`url(#map-wash-${variant})`} />}
+      <rect
+        x={fullExtent ? -40 : 0}
+        y={fullExtent ? -24 : 0}
+        width={fullExtent ? 470 : W}
+        height={fullExtent ? 550 : H}
+        fill={`url(#dots-${variant})`}
+      />
       <path
         d={serbiaOutline}
-        className={dark ? "fill-ink-foreground/[0.06]" : "fill-navy/[0.05]"}
+        className={dark ? "fill-ink-foreground/[0.06]" : (fullExtent ? "fill-navy/[0.08]" : "fill-navy/[0.05]")}
+        filter={fullExtent ? `url(#map-outline-${variant})` : undefined}
       />
 
       {/* GÉANT uplink */}
@@ -128,52 +161,60 @@ export function NetworkMap({ variant = "dark", labels = "hubs", className, title
       </g>
 
       {/* Straight international links from Belgrade */}
-      <line x1={at("bg").x} y1={at("bg").y} x2={zagreb.x + 78} y2={zagreb.y - 5} className={cn(flow, "animate-flow")} strokeWidth="2.8" style={{ strokeDasharray: "8 12" }} />
+      <line x1={at("bg").x} y1={at("bg").y} x2={zagreb.x + 78} y2={zagreb.y - 5} className={cn(flow, "animate-flow")} strokeWidth={fullExtent ? "2.6" : "2.8"} style={{ strokeDasharray: fullExtent ? "14 12" : "8 12" }} />
       <g transform={`translate(${zagreb.x + 80}, ${zagreb.y})`}>
         <rect x="-2" y="-10" width="58" height="20" rx="2" className={dark ? "fill-signal" : "fill-navy"} />
         <text x="27" textAnchor="middle" y="3.5" className={cn("font-mono text-[8px] font-bold", dark ? "fill-signal-foreground" : "fill-primary-foreground")}>GÉANT ↑</text>
       </g>
-      <line x1={at("bg").x} y1={at("bg").y} x2={sofia.x} y2={sofia.y} className={cn(flow, "animate-flow")} strokeWidth="1.6" />
+      <line x1={at("bg").x} y1={at("bg").y} x2={sofia.x} y2={sofia.y} className={cn(flow, "animate-flow")} strokeWidth={fullExtent ? "2.6" : "2.8"} style={{ strokeDasharray: fullExtent ? "14 12" : "8 12" }} />
       <g transform={`translate(${sofia.x}, ${sofia.y})`}>
         <circle r="3" className={cn(flow)} />
         <rect x="-22" y="-8" width="44" height="15" rx="2" className={dark ? "fill-signal" : "fill-navy"} />
         <text textAnchor="middle" y="2.5" className={cn("font-mono text-[7px] font-bold", dark ? "fill-signal-foreground" : "fill-primary-foreground")}>GÉANT ↑</text>
       </g>
 
-      {links.map(([a, b], i) => (
+      {links.map(([a, b], i) => {
+        const routeKey = [a, b].sort().join("-");
+        const isHundredGig = hundredGigLinks.has(routeKey);
+        const isTenGig = !isHundredGig && infrastructureTenGigLinks.has(routeKey);
+        return (
         <g key={`${a}-${b}`}>
-          <line x1={at(a).x} y1={at(a).y} x2={at(b).x} y2={at(b).y} className={line} strokeWidth="1" />
-          {i % 3 === 0 && (
+          <line x1={at(a).x} y1={at(a).y} x2={at(b).x} y2={at(b).y} className={line} strokeWidth={isHundredGig ? (fullExtent ? "1.5" : "1") : "1"} />
+          {(isHundredGig || isTenGig) && (
             <line
               x1={at(a).x}
               y1={at(a).y}
               x2={at(b).x}
               y2={at(b).y}
               className={cn(flow, "animate-flow")}
-              strokeWidth="1.3"
-              style={{ animationDelay: `${(i % 7) * -0.35}s` }}
+              strokeWidth={isHundredGig ? (fullExtent ? "3.2" : "1.8") : (fullExtent ? (isTenGig ? "1.7" : "1.1") : "1.3")}
+              style={{
+                strokeDasharray: isHundredGig ? (fullExtent ? "4 9" : "7 9") : undefined,
+                animationDelay: `${(i % 7) * -0.35}s`,
+              }}
             />
           )}
         </g>
-      ))}
+        );
+      })}
 
       {cities.map((c, i) => {
         const p = at(c.id);
         const showLabel = labels === "all" || c.hub;
         return (
           <g key={c.id}>
-            {c.hub && <circle cx={p.x} cy={p.y} r="22" fill={`url(#glow-${variant})`} />}
+            {c.hub && <circle cx={p.x} cy={p.y} r={fullExtent ? 27 : 22} fill={`url(#glow-${variant})`} />}
             {c.hub && (
               <circle
                 cx={p.x}
                 cy={p.y}
-                r="6"
+                r={fullExtent ? 7.5 : 6}
                 className={cn(flow, "animate-node-pulse fill-none")}
                 strokeWidth="1"
                 style={{ animationDelay: `${i * -0.4}s` }}
               />
             )}
-            <circle cx={p.x} cy={p.y} r={c.hub ? 4.2 : 2.4} className={c.hub ? (dark ? "fill-signal" : "fill-signal-strong") : node} />
+            <circle cx={p.x} cy={p.y} r={c.hub ? (fullExtent ? 4.8 : 4.2) : 2.4} className={c.hub ? (dark ? "fill-signal" : "fill-signal-strong") : node} />
             {showLabel && (
               <text
                 x={p.x + (c.labelDx ?? (c.hub ? 9 : 6))}
@@ -187,6 +228,7 @@ export function NetworkMap({ variant = "dark", labels = "hubs", className, title
           </g>
         );
       })}
+      </g>
     </svg>
   );
 }

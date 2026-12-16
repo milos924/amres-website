@@ -50,8 +50,8 @@ function Page() {
         </a>.
       </p>
 
-      <section className="mt-16" aria-labelledby="zaposleni-2026">
-        <h2 id="zaposleni-2026" className="max-w-5xl text-2xl font-semibold leading-snug">{english ? englishOrganization.employeesTitle : employeeStats.title}</h2>
+      <section className="mt-16 max-w-4xl" aria-labelledby="zaposleni-2026">
+        <h2 id="zaposleni-2026" className="text-2xl font-semibold leading-snug">{english ? englishOrganization.employeesTitle : employeeStats.title}</h2>
         <div className="mt-6 overflow-x-auto border">
           <table className="min-w-[1500px] border-collapse text-left text-sm">
             <thead className="bg-mist align-bottom">

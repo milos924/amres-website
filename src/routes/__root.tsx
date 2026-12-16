@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon.png" },
+      { rel: "icon", type: "image/png", sizes: "20x20", href: "/dokumenti/amres_logo/amres-kockicica.png" },
     ],
   }),
   shellComponent: RootShell,
