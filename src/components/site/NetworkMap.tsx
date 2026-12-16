@@ -81,7 +81,7 @@ const links: [string, string][] = [
 const hundredGigLinks = new Set(["bg-vp", "kg-vp"]);
 const infrastructureTenGigLinks = new Set([
   "bg-in", "bg-ml", "bg-pa", "bg-va", "ca-kv", "ca-ue", "in-ns", "in-ru", "ja-ni", "ki-zr",
-  "ja-vp", "kg-kv", "ks-kv", "ks-ni", "kv-ra", "np-ra", "ru-sm", "sa-sm", "ns-su", "su-ki", "pa-zr", "ue-va",
+  "ja-vp", "kg-kv", "ki-su", "ks-kv", "ks-ni", "kv-ra", "np-ra", "ru-sm", "sa-sm", "ns-su", "pa-zr", "ue-va",
 ]);
 
 const W = 400;
