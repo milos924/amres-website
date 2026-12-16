@@ -278,6 +278,12 @@
   }
 }
 
+@keyframes amres-flow-smooth {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
 @keyframes amres-pulse {
   0%,
   100% {
@@ -304,6 +310,10 @@
 @utility animate-flow {
   stroke-dasharray: 4 16;
   animation: amres-flow 2.4s linear infinite;
+}
+
+@utility animate-flow-smooth {
+  animation: amres-flow-smooth 2.4s linear infinite;
 }
 
 @utility animate-node-pulse {
