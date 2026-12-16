@@ -186,10 +186,10 @@ export function NetworkMap({ variant = "dark", labels = "hubs", fullExtent = fal
               y1={at(a).y}
               x2={at(b).x}
               y2={at(b).y}
-              className={cn(flow, "animate-flow")}
+              className={cn(flow, isHundredGig ? "animate-flow-smooth" : "animate-flow")}
               strokeWidth={isHundredGig ? (fullExtent ? "3.2" : "1.8") : (fullExtent ? (isTenGig ? "1.7" : "1.1") : "1.3")}
               style={{
-                strokeDasharray: isHundredGig ? (fullExtent ? "4 9" : "7 9") : undefined,
+                strokeDasharray: isHundredGig ? (fullExtent ? "6 14" : "8 12") : undefined,
                 animationDelay: `${(i % 7) * -0.35}s`,
               }}
             />
