@@ -427,7 +427,7 @@ export const services: Service[] = [
     title: "Helpdesk",
     icon: MessagesSquare,
     short: "",
-    category: "ostalo",
+    category: "kolaboracija",
     audience: ["institucije"],
     description: [
       "Helpdesk је служба за техничку подршку АМРЕС корисницима, доступна 24/7. Намењена је пријави проблема, пружању помоћи и подршци у коришћењу АМРЕС услуга и инфраструктуре.",

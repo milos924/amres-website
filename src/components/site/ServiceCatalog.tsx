@@ -15,6 +15,14 @@ export function ServiceCatalog({ audience, steps, showSteps = true }: { audience
   const { services } = useContent();
   const { lang, t } = useLang();
   const list = services.filter((s) => s.audience.includes(audience) && !(audience === "institucije" && (s.slug === "forum-za-administratore" || s.slug === "gds" || s.slug === "iamres-recnik" || s.slug === "iamres-nacin-rada" || s.slug === "iamres-mrps")));
+  if (audience === "institucije") {
+    const helpdeskIndex = list.findIndex((s) => s.slug === "helpdesk");
+    const connectionIndex = list.findIndex((s) => s.slug === "povezivanje");
+    if (helpdeskIndex >= 0 && connectionIndex >= 0) {
+      const [helpdesk] = list.splice(helpdeskIndex, 1);
+      list.splice(connectionIndex + 1, 0, helpdesk);
+    }
+  }
   const categories = (Object.keys(categoryLabels) as ServiceCategory[]).filter((c) => list.some((s) => s.category === c));
   const visible = list.filter((s) => filter === "sve" || s.category === filter);
 

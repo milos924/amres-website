@@ -127,7 +127,7 @@ function ServicePage() {
   return (
     <>
       <PageHeader
-        eyebrow={alwaysEnglish ? "iAMRES Identity Federation" : pageT(categoryLabels[s.category])}
+        eyebrow={alwaysEnglish ? "iAMRES Identity Federation" : s.slug === "helpdesk" ? pageT("Кориснички сервиси") : pageT(categoryLabels[s.category])}
         title={serviceTitle}
         intro={serviceShort}
         crumbs={[
