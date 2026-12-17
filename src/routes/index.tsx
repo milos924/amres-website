@@ -96,7 +96,7 @@ function HomePage() {
           </div>
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
             <div className="absolute -inset-4 rounded-sm border border-ink-line" aria-hidden="true" />
-            <NetworkMap variant="dark" labels="hubs" className="relative" title={copy.hero.mapTitle} />
+            <NetworkMap variant="dark" labels="hubs" compactFlowMarks className="relative" title={copy.hero.mapTitle} />
             <p className="relative mt-3 flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-wider text-ink-muted">
               <span className="size-1.5 rounded-full bg-signal" /> {copy.hero.mapCaption}
             </p>

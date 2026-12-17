@@ -33,11 +33,10 @@ function Article() {
         eyebrow={`${t(n.category)} · ${lang === "en" ? formatDateEn(n.date) : formatDateSr(n.date)}`}
         title={title}
         titleClassName={n.slug === "ministar-ristic-posetio-amres" ? "text-2xl font-semibold leading-[1.1] md:text-3xl" : undefined}
-        intro={translation?.excerpt ?? t(n.excerpt)}
         crumbs={[{ label: t("Вести"), href: { to: "/vesti" } }, { label: title }]}
       />
       <article className="container-site max-w-4xl py-14">
-        {!n.hideArticleImage && <img src={n.articleImage ?? n.image} alt={n.articleImage ? title : ""} width={1280} height={832} className={n.slug === "iamres-edugain" ? "mx-auto block h-auto max-h-48 max-w-[300px] object-contain" : "aspect-[16/8] w-full object-cover"} />}
+        {!n.hideArticleImage && <img src={n.articleImage ?? n.image} alt={n.articleImage ? title : ""} width={n.slug === "eduroam-na-preko-2000-lokacija" ? 300 : 1280} height={n.slug === "eduroam-na-preko-2000-lokacija" ? 120 : 832} className={n.slug === "eduroam-na-preko-2000-lokacija" ? "mx-auto block h-auto w-full max-w-[300px] object-contain" : n.slug === "iamres-edugain" ? "mx-auto block h-auto max-h-48 max-w-[300px] object-contain" : "aspect-[16/8] w-full object-cover"} />}
         <div className="prose-amres mt-6">
           {(translation?.body ?? n.body).map((p, i) => <p key={i}>{t(p)}</p>)}
         </div>

@@ -97,9 +97,9 @@ const geant = project(46.42, 20.15); // Сегедин – GÉANT
 const zagreb = { x: -105, y: 170 };
 const sofia = { x: 390, y: 352 };
 
-type Props = { variant?: "dark" | "light"; labels?: "hubs" | "all"; fullExtent?: boolean; className?: string; title?: string };
+type Props = { variant?: "dark" | "light"; labels?: "hubs" | "all"; fullExtent?: boolean; compactFlowMarks?: boolean; className?: string; title?: string };
 
-export function NetworkMap({ variant = "dark", labels = "hubs", fullExtent = false, className, title = "Мапа АМРЕС мреже" }: Props) {
+export function NetworkMap({ variant = "dark", labels = "hubs", fullExtent = false, compactFlowMarks = false, className, title = "Мапа АМРЕС мреже" }: Props) {
   const { lang } = useLang();
   const dark = variant === "dark";
   const line = dark ? "stroke-ink-foreground/20" : "stroke-navy/25";
@@ -161,12 +161,12 @@ export function NetworkMap({ variant = "dark", labels = "hubs", fullExtent = fal
       </g>
 
       {/* Straight international links from Belgrade */}
-      <line x1={at("bg").x} y1={at("bg").y} x2={zagreb.x + 78} y2={zagreb.y - 5} className={cn(flow, "animate-flow-smooth")} strokeWidth={fullExtent ? "2.6" : "2.8"} style={{ strokeDasharray: "12 8" }} />
+      <line x1={at("bg").x} y1={at("bg").y} x2={zagreb.x + 78} y2={zagreb.y - 5} className={cn(flow, "animate-flow-smooth")} strokeWidth={fullExtent ? "2.6" : "2.8"} style={{ strokeDasharray: compactFlowMarks ? "8 12" : "12 8" }} />
       <g transform={`translate(${zagreb.x + 80}, ${zagreb.y})`}>
         <rect x="-2" y="-10" width="58" height="20" rx="2" className={dark ? "fill-signal" : "fill-navy"} />
         <text x="27" textAnchor="middle" y="3.5" className={cn("font-mono text-[8px] font-bold", dark ? "fill-signal-foreground" : "fill-primary-foreground")}>GÉANT ↑</text>
       </g>
-      <line x1={at("bg").x} y1={at("bg").y} x2={sofia.x} y2={sofia.y} className={cn(flow, "animate-flow-smooth")} strokeWidth={fullExtent ? "2.6" : "2.8"} style={{ strokeDasharray: "12 8" }} />
+      <line x1={at("bg").x} y1={at("bg").y} x2={sofia.x} y2={sofia.y} className={cn(flow, "animate-flow-smooth")} strokeWidth={fullExtent ? "2.6" : "2.8"} style={{ strokeDasharray: compactFlowMarks ? "8 12" : "12 8" }} />
       <g transform={`translate(${sofia.x}, ${sofia.y})`}>
         <circle r="3" className={cn(flow)} />
         <rect x="-22" y="-8" width="44" height="15" rx="2" className={dark ? "fill-signal" : "fill-navy"} />

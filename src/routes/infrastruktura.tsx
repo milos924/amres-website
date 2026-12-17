@@ -71,7 +71,7 @@ function Page() {
                   <strong className="text-navy">400 G</strong>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-2 h-[2px] w-10 shrink-0" style={{ backgroundImage: "repeating-linear-gradient(to right, var(--signal-strong) 0 5px, transparent 5px 13px)" }} />
+                  <span className="mt-2 h-[4px] w-10 shrink-0" style={{ backgroundImage: "repeating-linear-gradient(to right, var(--signal-strong) 0 6px, transparent 6px 14px)" }} />
                   <strong className="text-navy">100 G</strong>
                 </li>
                 <li className="flex items-start gap-3">
