@@ -1266,7 +1266,7 @@ export const englishAbout = {
   historyLabel: "History",
   history: "AMRES began in the 1990s, when several major faculties connected their computer networks. This work grew into Serbia's academic network, which now connects more than 300 research and educational institutions and serves over 150,000 end users.",
   infrastructureLabel: "AMRES infrastructure",
-  infrastructure: "The network includes Serbia's academic and research network, external connections to the internet and GÉANT, and server and computing infrastructure. Optical links connect institutions across Serbia, while international links connect researchers to global research and education networks.",
+  infrastructure: "The network includes Serbia's academic and research network, external connections to the internet and GÉANT, and server and computing infrastructure. AMRES institutions are connected to the network by optical links with capacities of up to 10 Gbps. The AMRES backbone uses optical links with capacities of up to 100 Gbps and connects 50 cities in Serbia. Through its connection to the European research and education network GÉANT, AMRES provides three internet links: a 400 Gbps primary link and two backup links with capacities of 400 Gbps and 40 Gbps.",
   servicesHeading: "Services",
   services: "In addition to connectivity, AMRES provides its users with IT services for the research and education community, including collaboration tools and wireless access at locations throughout Serbia. Explore the services available to",
   institutionServices: "institutions",
@@ -1343,7 +1343,7 @@ export const englishInfrastructure = {
   technologyHeading: "Technologies",
   technologyIntro: "The technologies used in the AMRES infrastructure depend on the type and purpose of each link:",
   technologies: [
-    { title: "Optical technologies", text: "carry data over optical fibre infrastructure (dark fibre). AMRES uses 10 Gigabit Ethernet (10GBASE-X) and Gigabit Ethernet (1000BASE-X) in both the backbone and access networks. The optical modules used depend on link length and fibre type (single-mode or multi-mode)." },
+    { title: "Optical technologies", text: "carry data over optical fibre infrastructure (dark fibre). AMRES network links have capacities of up to 100 Gbps in both the backbone and access network, while links to the GÉANT network have capacities of up to 400 Gbps. Different types of optical modules are used depending on link length and fibre type (single-mode or multi-mode)." },
     { title: "Other access technologies", text: "Technologies such as xDSL and VPN are provided in cooperation with local telecommunications providers, which carry traffic from AMRES users to AMRES access points." },
   ],
   accessMapTitle: "AMRES access points map",

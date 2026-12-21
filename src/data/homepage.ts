@@ -36,7 +36,7 @@ export const homeCopy = {
   infrastructure: {
     eyebrow: "Инфраструктура",
     title: "Мрежа која повезује знање",
-    description: "АМРЕС представља савремену научноистраживачку и образовну рачунарску мрежу Републике Србије. Обезбеђује поуздану дигиталну инфраструктуру, брзу повезаност академских институција и приступ међународним истраживачким мрежама.",
+    description: "АМРЕС представља савремену научноистраживачку и образовну рачунарску мрежу Републике Србије. Обезбеђује поуздану дигиталну инфраструктуру, велики капацитет интернет везе академским институцијама и приступ међународним истраживачким мрежама.",
     action: "Детаљније о инфраструктури",
     mapTitle: "Топологија АМРЕС мреже",
     accessPoints: "50 приступних тачака",
@@ -76,7 +76,7 @@ export const homeCopyEn = {
   },
   news: { eyebrow: "Latest", title: "News and announcements", description: "The latest information, events and announcements from the Academic Network of Serbia.", action: "All news and announcements" },
   services: { eyebrow: "AMRES services", title: "Digital services for science and education", description: "Specialized digital services for the academic, education and research communities.", action: "Service catalogue", moreInfo: "More information" },
-  infrastructure: { eyebrow: "Infrastructure", title: "A network that connects knowledge", description: "AMRES is the modern research and education network of the Republic of Serbia. It provides reliable digital infrastructure, fast connections between academic institutions and access to international research networks.", action: "Explore the infrastructure", mapTitle: "AMRES network topology", accessPoints: "50 access points", legend: ["Regional node", "Access point", "Optical link"] },
+  infrastructure: { eyebrow: "Infrastructure", title: "A network that connects knowledge", description: "AMRES is the modern research and education network of the Republic of Serbia. It provides reliable digital infrastructure, high-capacity internet connectivity for academic institutions and access to international research networks.", action: "Explore the infrastructure", mapTitle: "AMRES network topology", accessPoints: "50 access points", legend: ["Regional node", "Access point", "Optical link"] },
   statistics: { title: "AMRES in numbers" },
   platforms: { eyebrow: "Digital resources", title: "AMRES portals and services", description: "Easy access to digital services, academic resources and specialized portals.", openWindow: "(opens in a new window, {domain})" },
   partners: { title: "National and international cooperation", government: "Ministry of Information and Telecommunications of the Republic of Serbia", country: "Republic of Serbia" },

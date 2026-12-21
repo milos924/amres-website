@@ -21,17 +21,15 @@ function Page() {
       <p className="prose-amres mb-8 max-w-5xl text-justify leading-relaxed text-body">
         {english ? englishInfrastructure.intro : <>{infrastructureIntro.split("GÉANT")[0]}<a href={geantUrl} target="_blank" rel="noreferrer" className="font-medium text-navy underline underline-offset-4 hover:text-signal-strong">GÉANT</a>{infrastructureIntro.split("GÉANT").slice(1).join("GÉANT")}</>}
       </p>
-      <div className="grid max-w-5xl items-start gap-px border bg-border md:grid-cols-3">
+      <div className="prose-amres max-w-5xl space-y-8">
         {infrastructureParts.map((p, index) => {
           const translated = englishInfrastructure.parts[index];
           return (
-          <section key={p.title} className="h-full bg-background p-6">
-            <h2 className="font-semibold">{english ? translated?.title ?? p.title : p.title}</h2>
-            <p className="mt-3 text-justify text-sm leading-relaxed text-body">{english ? translated?.text ?? p.text : p.text}</p>
+          <section key={p.title}>
+            <h2>{english ? translated?.title ?? p.title : p.title}</h2>
+            <p className="text-justify">{english ? translated?.text ?? p.text : p.text}</p>
             {p.cities && (
-              <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm leading-snug text-body">
-                {[...p.cities].sort((a, b) => a.localeCompare(b, "sr")).map((city) => <li key={city} className="break-words">{english ? serbianLatin(city) : city}</li>)}
-              </ul>
+              <p className="text-justify">{[...p.cities].sort((a, b) => a.localeCompare(b, "sr")).map((city) => english ? serbianLatin(city) : city).join(", ")}.</p>
             )}
           </section>
           );
