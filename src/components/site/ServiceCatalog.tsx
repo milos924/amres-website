@@ -23,6 +23,11 @@ export function ServiceCatalog({ audience, steps, showSteps = true }: { audience
       list.splice(connectionIndex + 1, 0, helpdesk);
     }
   }
+  const kobsonIndex = list.findIndex((s) => s.slug === "pristup-kobsonu");
+  if (kobsonIndex >= 0) {
+    const [kobson] = list.splice(kobsonIndex, 1);
+    list.push(kobson);
+  }
   const categories = (Object.keys(categoryLabels) as ServiceCategory[]).filter((c) => list.some((s) => s.category === c));
   const visible = list.filter((s) => filter === "sve" || s.category === filter);
   const defaultEligibility = lang === "en"
@@ -59,8 +64,8 @@ export function ServiceCatalog({ audience, steps, showSteps = true }: { audience
         {visible.map((s) => (
           <li key={s.slug}>
             <Link
-              to="/usluge/$slug"
-              params={{ slug: s.slug }}
+              to={s.slug === "pristup-kobsonu" ? (audience === "krajnji" ? "/krajnji-korisnici/kobson" : "/institucije/kobson") : "/usluge/$slug"}
+              params={s.slug === "pristup-kobsonu" ? undefined : { slug: s.slug }}
               className="group flex h-full flex-col border bg-background p-7 transition-colors hover:border-navy/50"
             >
               <div className="flex items-center justify-between">

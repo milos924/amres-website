@@ -14,7 +14,7 @@ export const englishCopy: Record<string, string> = {
   "Све услуге": "All services",
   "Услуге за институције": "Services for institutions",
   "Услуге за крајње кориснике": "Services for end users",
-  "Комплетан каталог услуга које АМРЕС пружа образовним и научноистраживачким институцијама – од оптичког повезивања до безбедности и колаборације.": "A complete catalogue of services AMRES provides to educational and research institutions, from optical connectivity to security and collaboration.",
+  "Комплетан каталог услуга које АМРЕС пружа образовним и научно-истраживачким институцијама – од физичког повезивања до сигурности и колаборације.": "A complete catalogue of services AMRES provides to educational and research institutions, from physical connectivity to security and collaboration.",
   "Студенти, ђаци, наставници и истраживачи користе АМРЕС услуге бесплатно, преко налога своје матичне институције.": "Students, pupils, teachers and researchers can use AMRES services free of charge through their home institution accounts.",
   "Конференције, радионице и вебинари за АМРЕС кориснике.": "Conferences, workshops and webinars for AMRES users.",
   "Видео о eduroam": "Video about eduroam",

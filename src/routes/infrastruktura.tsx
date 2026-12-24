@@ -3,7 +3,7 @@
 import { AmresPage } from "@/components/site/ContentPage";
 import { NetworkMap, pointsOfPresence } from "@/components/site/NetworkMap";
 import { pageMeta } from "@/lib/seo";
-import { geantUrl, infrastructureIntro, infrastructureParts, infrastructureTechnologies, infrastructureTechnologyIntro } from "@/data/infrastructure";
+import { geantUrl, infrastructureIntro, infrastructureNetworkSentence, infrastructureParts, infrastructureTechnologies, infrastructureTechnologyIntro } from "@/data/infrastructure";
 import { englishInfrastructure } from "@/data/locales/en";
 import { useLang } from "@/lib/i18n";
 import { serbianLatin } from "@/lib/serbian";
@@ -21,6 +21,7 @@ function Page() {
       <p className="prose-amres mb-8 max-w-5xl text-justify leading-relaxed text-body">
         {english ? englishInfrastructure.intro : <>{infrastructureIntro.split("GÉANT")[0]}<a href={geantUrl} target="_blank" rel="noreferrer" className="font-medium text-navy underline underline-offset-4 hover:text-signal-strong">GÉANT</a>{infrastructureIntro.split("GÉANT").slice(1).join("GÉANT")}</>}
       </p>
+      {!english && <p className="prose-amres mb-8 max-w-5xl text-justify leading-relaxed text-body">{infrastructureNetworkSentence}</p>}
       <div className="prose-amres max-w-5xl space-y-8">
         {infrastructureParts.map((p, index) => {
           const translated = englishInfrastructure.parts[index];
@@ -91,7 +92,13 @@ function Page() {
         <ul>
           {infrastructureTechnologies.map((item, index) => {
             const translated = englishInfrastructure.technologies[index];
-            return <li key={item.title} className="text-justify"><strong>{english ? translated?.title ?? item.title : item.title}</strong> {english ? translated?.text ?? item.text : item.text}</li>;
+            const text = english ? translated?.text ?? item.text : item.text;
+            const formattedText = text.split(/(\*[^*]+\*)/g).map((part, partIndex) =>
+              part.startsWith("*") && part.endsWith("*")
+                ? <em key={partIndex}>{part.slice(1, -1)}</em>
+                : part,
+            );
+            return <li key={item.title} className="text-justify"><strong>{english ? translated?.title ?? item.title : item.title}</strong> {formattedText}</li>;
           })}
         </ul>
       </div>

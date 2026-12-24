@@ -1,6 +1,7 @@
 import {
 
   Cable,
+  BookOpen,
   Clapperboard,
   CloudUpload,
   Fingerprint,
@@ -97,6 +98,18 @@ export const services: Service[] = [
       "Подесите прокси у свом веб-прегледачу према упутству.",
       "Пријавите се корисничким налогом своје институције.",
     ],
+  },
+  {
+    slug: "pristup-kobsonu",
+    title: "Приступ КоБСОН-у",
+    icon: BookOpen,
+    short: "Приступ великом броју иностраних научних часописа у пуном тексту, електронским књигама и базама.",
+    category: "ostalo",
+    audience: ["institucije", "krajnji"],
+    description: ["Информације о условима коришћења и начинима приступа КоБСОН-у доступне су на страници услуге."],
+    features: ["Приступ ресурсима КоБСОН-а преко АМРЕС мреже"],
+    eligibility: "Корисници који испуњавају услове и правила КоБСОН-а.",
+    steps: [],
   },
   {
     slug: "dns-hosting",
