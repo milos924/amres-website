@@ -21,7 +21,7 @@ export const institutionCatalogLinks: NavLink[] = [
 
 export const institutionServiceSidebar: SidebarGroup[] = [
   { title: "Сигурност", links: institutionSecurityLinks },
-  { title: "Каталози", links: institutionCatalogLinks },
+  { title: "Услуге", links: institutionCatalogLinks },
 ];
 
 export const iamresFederationLinks: NavLink[] = [

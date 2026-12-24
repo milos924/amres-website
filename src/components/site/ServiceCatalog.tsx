@@ -25,6 +25,9 @@ export function ServiceCatalog({ audience, steps, showSteps = true }: { audience
   }
   const categories = (Object.keys(categoryLabels) as ServiceCategory[]).filter((c) => list.some((s) => s.category === c));
   const visible = list.filter((s) => filter === "sve" || s.category === filter);
+  const defaultEligibility = lang === "en"
+    ? "See the service details for eligibility information."
+    : "Погледајте страницу услуге за услове коришћења.";
 
   const tabs: { id: Filter; label: string; count: number }[] = [
     { id: "sve", label: t("Све услуге"), count: list.length },
@@ -33,7 +36,7 @@ export function ServiceCatalog({ audience, steps, showSteps = true }: { audience
 
   return (
     <div className="container-site py-14 lg:py-20">
-      <div role="tablist" aria-label="Категорије услуга" className="flex flex-wrap gap-2 border-b pb-5">
+      <div role="tablist" aria-label={t("Категорије услуга")} className="flex flex-wrap gap-2 border-b pb-5">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -70,7 +73,7 @@ export function ServiceCatalog({ audience, steps, showSteps = true }: { audience
               <p className="mt-2 text-justify text-sm leading-relaxed text-body">{lang === "en" ? englishServices[s.slug]?.short ?? t(s.short) : s.short}</p>
               <p className="mt-5 flex gap-2 border-t pt-4 text-xs leading-relaxed text-muted-foreground">
                 <Check className="mt-0.5 size-3.5 shrink-0 text-success" />
-                <span><span className="font-semibold text-foreground">{t("Право коришћења: ")}</span>{lang === "en" ? englishServices[s.slug]?.eligibility ?? t(s.eligibility) : s.eligibility}</span>
+                <span><span className="font-semibold text-foreground">{t("Право коришћења: ")}</span>{lang === "en" ? (englishServices[s.slug]?.eligibility || t(s.eligibility) || defaultEligibility) : (s.eligibility || defaultEligibility)}</span>
               </p>
               <span className="mt-auto flex items-center gap-1.5 pt-6 text-sm font-semibold text-navy">
                 {t("Процедура и детаљи")}

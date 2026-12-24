@@ -119,7 +119,11 @@ function MegaPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void
                     activeClassName="text-navy font-medium"
                   >
                     <span>{t(l.label)}</span>
-                    <ArrowRight className="size-3.5 -translate-x-1 text-signal-strong opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                    {l.children ? (
+                      <ChevronDown className="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover/iamres:rotate-180 group-focus-within/iamres:rotate-180" aria-hidden="true" />
+                    ) : (
+                      <ArrowRight className="size-3.5 -translate-x-1 text-signal-strong opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                    )}
                   </AppLink>
                   {l.children && (
                     <ul className="ml-2 hidden border-l border-border pl-3 group-hover/iamres:block group-focus-within/iamres:block">
@@ -150,7 +154,7 @@ function MobileNav({ open, onOpenChange }: { open: boolean; onOpenChange: (v: bo
       <SheetContent side="right" className="flex w-full flex-col gap-0 overflow-y-auto p-0 sm:max-w-md [&>button]:hidden">
         <div className="flex items-center justify-between border-b px-5 py-4">
           <SheetTitle className="sr-only">{t({ sr: "Главни мени", en: "Main menu" })}</SheetTitle>
-          <Link to="/" onClick={close}>
+          <Link to="/" onClick={close} aria-label={t({ sr: "АМРЕС – почетна страна", en: "AMRES – homepage" })}>
             <Logo />
           </Link>
           <SheetClose className="inline-flex size-10 items-center justify-center rounded-md hover:bg-accent" aria-label="Затвори мени">
@@ -283,7 +287,7 @@ export function Header() {
         onMouseEnter={cancelClose}
       >
         <div className="container-site flex h-[76px] items-center justify-between gap-6">
-          <Link to="/" aria-label="АМРЕС – почетна страна" className="shrink-0">
+          <Link to="/" aria-label={t({ sr: "АМРЕС – почетна страна", en: "AMRES – homepage" })} className="shrink-0">
             <Logo />
           </Link>
 

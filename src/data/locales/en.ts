@@ -4,6 +4,7 @@ import type { NewsItem } from "@/data/news";
 
 /** Local English copy keyed by its Serbian source text. Extend this file as page content is translated. */
 export const englishCopy: Record<string, string> = {
+  "Додатне странице": "Additional pages",
   "Инфраструктура и приступ": "Infrastructure & access",
   "Сигурност": "Security",
   "Кориснички сервиси": "User services",
@@ -11,9 +12,21 @@ export const englishCopy: Record<string, string> = {
   "Права коришћења: ": "Eligibility: ",
   "Процедура и детаљи": "Process and details",
   "Све услуге": "All services",
-  "Каталози": "Catalogues",
   "Услуге за институције": "Services for institutions",
   "Услуге за крајње кориснике": "Services for end users",
+  "Комплетан каталог услуга које АМРЕС пружа образовним и научноистраживачким институцијама – од оптичког повезивања до безбедности и колаборације.": "A complete catalogue of services AMRES provides to educational and research institutions, from optical connectivity to security and collaboration.",
+  "Студенти, ђаци, наставници и истраживачи користе АМРЕС услуге бесплатно, преко налога своје матичне институције.": "Students, pupils, teachers and researchers can use AMRES services free of charge through their home institution accounts.",
+  "Конференције, радионице и вебинари за АМРЕС кориснике.": "Conferences, workshops and webinars for AMRES users.",
+  "Видео о eduroam": "Video about eduroam",
+  "Категорије услуга": "Service categories",
+  "Странице": "Pages",
+  "Грешка 404": "Error 404",
+  "Страница није пронађена": "Page not found",
+  "Страница коју тражите не постоји или је премештена.": "The page you are looking for does not exist or has moved.",
+  "Назад на почетну": "Back to home",
+  "Страница није учитана": "Page could not be loaded",
+  "Дошло је до грешке. Покушајте поново или се вратите на почетну.": "Something went wrong. Please try again or return to the homepage.",
+  "Покушај поново": "Try again",
   "Институције": "Institutions",
   "Крајњи корисници": "End users",
   "Могућности": "Features",
@@ -470,12 +483,12 @@ export const englishServices: Record<string, Partial<Pick<Service, "title" | "sh
   },
   "dns-hosting": {
     title: "DNS hosting",
-    short: "",
+    short: "Hosting and maintenance of AMRES users’ internet domains on AMRES DNS servers.",
     description: [
       "DNS *hosting* is a service for storing and maintaining AMRES users’ internet domains on AMRES DNS servers. Users can host internet domains that are exclusively subdomains of [ac.rs](/institucije/registracija-domena#ac.rs) and [ак.срб](/institucije/registracija-domena#ak.srb), whose registration is administered by AMRES.",
     ],
     features: [],
-    eligibility: "",
+    eligibility: "AMRES users with a domain in the ac.rs or ak.srb zones. The request must be submitted by the technical contact responsible for domain registration.",
     steps: [],
     content: [
       { paragraphs: ["The DNS *hosting* service has two options:"], list: ["**Primary DNS server**: AMRES DNS servers store and maintain the internet domain.", "**Secondary DNS server**: an AMRES DNS server stores the domain as a redundant service for the primary DNS server managed by the AMRES user."] },

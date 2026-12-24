@@ -15,6 +15,10 @@ import { useLang } from "@/lib/i18n";
 import { serbianLatin } from "@/lib/serbian";
 
 function renderInlineLinks(text: string) {
+  const noticePrefix = "**! Напомена**:";
+  if (text.startsWith(noticePrefix)) {
+    return <><strong className="text-orange-600"><span className="mr-0.5">!</span>Напомена</strong>:{renderInlineLinks(text.slice(noticePrefix.length))}</>;
+  }
   return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!match) {

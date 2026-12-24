@@ -39,7 +39,7 @@ export function SidebarLayout({ groups, downloads, children, rightAside, layoutC
 
           {downloads && downloads.length > 0 && (
             <div>
-              <p className="eyebrow mb-3 text-muted-foreground">Документи</p>
+              <p className="eyebrow mb-3 text-muted-foreground">{t("Документи")}</p>
               <ul className="space-y-2">
                 {downloads.map((d) => (
                   <li key={d.label}>

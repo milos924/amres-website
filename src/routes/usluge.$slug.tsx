@@ -106,7 +106,7 @@ function ServicePage() {
       }),
     },
     {
-      title: pageT("Каталози"),
+      title: pageT("Услуге"),
       links: [
         { label: { sr: alwaysEnglish ? "Services for institutions" : "Услуге за институције", en: pageT("Услуге за институције") }, href: { to: "/usluge-za-institucije" } },
         { label: { sr: alwaysEnglish ? "Services for end users" : "Услуге за крајње кориснике", en: pageT("Услуге за крајње кориснике") }, href: { to: "/usluge-za-krajnje-korisnike" } },
@@ -206,7 +206,7 @@ function ServicePage() {
             </section>
           ))}
         </div>
-        {!(["povezivanje", "dns-hosting", "registracija-domena", "digitalni-sertifikati", "filtriranje-saobracaja", "csirt", "iamres-federacija", "video-konferencije", "multipoint-video-konferencije", "gds", "gatekeeper", "iamres-recnik", "iamres-nacin-rada", "iamres-mrps", "tcs-procedura", "forum-za-administratore", "medija-portal", "elearning", "elearning-krajnji-korisnici", "veb-proksi", "veb-proksi-krajnji-korisnici", "vpn-krajnji-korisnici", "veb-konferencije", "filesender", "eduroam", "eduroam-krajnji-korisnici", "klijentski-sertifikati"].includes(s.slug)) && <>
+        {!(["povezivanje", "dns-hosting", "registracija-domena", "digitalni-sertifikati", "filtriranje-saobracaja", "csirt", "iamres-federacija", "video-konferencije", "multipoint-video-konferencije", "gds", "gatekeeper", "iamres-recnik", "iamres-nacin-rada", "iamres-mrps", "tcs-procedura", "forum-za-administratore", "medija-portal", "elearning", "elearning-krajnji-korisnici", "veb-proksi", "veb-proksi-krajnji-korisnici", "vpn", "vpn-krajnji-korisnici", "veb-konferencije", "filesender", "eduroam", "eduroam-krajnji-korisnici", "klijentski-sertifikati"].includes(s.slug)) && <>
         <div className="mt-10 grid max-w-[57.5rem] gap-6 md:grid-cols-2">
           <div className="border p-6">
             <p className="eyebrow text-signal-strong">{t("Могућности")}</p>

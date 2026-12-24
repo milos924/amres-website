@@ -25,6 +25,8 @@ export type StaticPath =
   | "/institucije/digitalni-sertifikati/kako-pribaviti-sertifikat"
   | "/institucije/digitalni-sertifikati/repozitorijum"
   | "/institucije/veb-proksi"
+  | "/institucije/kobson"
+  | "/krajnji-korisnici/kobson"
   | "/institucije/csirt"
   | "/institucije/csirt/servisi"
   | "/institucije/csirt/prijava-bezbednosnih-incidenata"
@@ -144,6 +146,7 @@ export const institutionColumns: MegaColumn[] = [
     links: [
       svc("Медија портал", "Media portal", "medija-portal"),
       svc("eLearning", "eLearning", "elearning"),
+      page("КоБСОН", "KoBSON", "/institucije/kobson"),
     ],
   },
 ];
@@ -178,6 +181,7 @@ export const endUserColumns: MegaColumn[] = [
     links: [
       svc("Медија портал", "Media portal", "medija-portal"),
       svc("eLearning", "eLearning", "elearning-krajnji-korisnici"),
+      page("КоБСОН", "KoBSON", "/krajnji-korisnici/kobson"),
     ],
   },
 ];

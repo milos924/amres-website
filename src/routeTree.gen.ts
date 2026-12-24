@@ -29,7 +29,9 @@ import { Route as InfoSlugRouteImport } from './routes/info.$slug'
 import { Route as InstitucijeCsirtRouteImport } from './routes/institucije.csirt'
 import { Route as InstitucijeDigitalniSertifikatiRouteImport } from './routes/institucije.digitalni-sertifikati'
 import { Route as InstitucijeIamresFederacijaIdentitetaRouteImport } from './routes/institucije.iamres-federacija-identiteta'
+import { Route as InstitucijeKobsonRouteImport } from './routes/institucije.kobson'
 import { Route as InstitucijeVebProksiRouteImport } from './routes/institucije.veb-proksi'
+import { Route as KrajnjiKorisniciKobsonRouteImport } from './routes/krajnji-korisnici.kobson'
 import { Route as UslugeSlugRouteImport } from './routes/usluge.$slug'
 import { Route as VestiIndexRouteImport } from './routes/vesti.index'
 import { Route as VestiSlugRouteImport } from './routes/vesti.$slug'
@@ -148,9 +150,19 @@ const InstitucijeIamresFederacijaIdentitetaRoute =
     path: '/institucije/iamres-federacija-identiteta',
     getParentRoute: () => rootRouteImport,
   } as any)
+const InstitucijeKobsonRoute = InstitucijeKobsonRouteImport.update({
+  id: '/institucije/kobson',
+  path: '/institucije/kobson',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InstitucijeVebProksiRoute = InstitucijeVebProksiRouteImport.update({
   id: '/institucije/veb-proksi',
   path: '/institucije/veb-proksi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KrajnjiKorisniciKobsonRoute = KrajnjiKorisniciKobsonRouteImport.update({
+  id: '/krajnji-korisnici/kobson',
+  path: '/krajnji-korisnici/kobson',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UslugeSlugRoute = UslugeSlugRouteImport.update({
@@ -256,7 +268,9 @@ export interface FileRoutesByFullPath {
   '/institucije/csirt': typeof InstitucijeCsirtRouteWithChildren
   '/institucije/digitalni-sertifikati': typeof InstitucijeDigitalniSertifikatiRouteWithChildren
   '/institucije/iamres-federacija-identiteta': typeof InstitucijeIamresFederacijaIdentitetaRouteWithChildren
+  '/institucije/kobson': typeof InstitucijeKobsonRoute
   '/institucije/veb-proksi': typeof InstitucijeVebProksiRoute
+  '/krajnji-korisnici/kobson': typeof KrajnjiKorisniciKobsonRoute
   '/usluge/$slug': typeof UslugeSlugRoute
   '/vesti/$slug': typeof VestiSlugRoute
   '/vesti/': typeof VestiIndexRoute
@@ -291,7 +305,9 @@ export interface FileRoutesByTo {
   '/dogadjaji/$slug': typeof DogadjajiSlugRoute
   '/info/$slug': typeof InfoSlugRoute
   '/institucije/iamres-federacija-identiteta': typeof InstitucijeIamresFederacijaIdentitetaRouteWithChildren
+  '/institucije/kobson': typeof InstitucijeKobsonRoute
   '/institucije/veb-proksi': typeof InstitucijeVebProksiRoute
+  '/krajnji-korisnici/kobson': typeof KrajnjiKorisniciKobsonRoute
   '/usluge/$slug': typeof UslugeSlugRoute
   '/vesti/$slug': typeof VestiSlugRoute
   '/vesti': typeof VestiIndexRoute
@@ -329,7 +345,9 @@ export interface FileRoutesById {
   '/institucije/csirt': typeof InstitucijeCsirtRouteWithChildren
   '/institucije/digitalni-sertifikati': typeof InstitucijeDigitalniSertifikatiRouteWithChildren
   '/institucije/iamres-federacija-identiteta': typeof InstitucijeIamresFederacijaIdentitetaRouteWithChildren
+  '/institucije/kobson': typeof InstitucijeKobsonRoute
   '/institucije/veb-proksi': typeof InstitucijeVebProksiRoute
+  '/krajnji-korisnici/kobson': typeof KrajnjiKorisniciKobsonRoute
   '/usluge/$slug': typeof UslugeSlugRoute
   '/vesti/$slug': typeof VestiSlugRoute
   '/vesti/': typeof VestiIndexRoute
@@ -368,7 +386,9 @@ export interface FileRouteTypes {
     | '/institucije/csirt'
     | '/institucije/digitalni-sertifikati'
     | '/institucije/iamres-federacija-identiteta'
+    | '/institucije/kobson'
     | '/institucije/veb-proksi'
+    | '/krajnji-korisnici/kobson'
     | '/usluge/$slug'
     | '/vesti/$slug'
     | '/vesti/'
@@ -403,7 +423,9 @@ export interface FileRouteTypes {
     | '/dogadjaji/$slug'
     | '/info/$slug'
     | '/institucije/iamres-federacija-identiteta'
+    | '/institucije/kobson'
     | '/institucije/veb-proksi'
+    | '/krajnji-korisnici/kobson'
     | '/usluge/$slug'
     | '/vesti/$slug'
     | '/vesti'
@@ -440,7 +462,9 @@ export interface FileRouteTypes {
     | '/institucije/csirt'
     | '/institucije/digitalni-sertifikati'
     | '/institucije/iamres-federacija-identiteta'
+    | '/institucije/kobson'
     | '/institucije/veb-proksi'
+    | '/krajnji-korisnici/kobson'
     | '/usluge/$slug'
     | '/vesti/$slug'
     | '/vesti/'
@@ -477,7 +501,9 @@ export interface RootRouteChildren {
   InstitucijeCsirtRoute: typeof InstitucijeCsirtRouteWithChildren
   InstitucijeDigitalniSertifikatiRoute: typeof InstitucijeDigitalniSertifikatiRouteWithChildren
   InstitucijeIamresFederacijaIdentitetaRoute: typeof InstitucijeIamresFederacijaIdentitetaRouteWithChildren
+  InstitucijeKobsonRoute: typeof InstitucijeKobsonRoute
   InstitucijeVebProksiRoute: typeof InstitucijeVebProksiRoute
+  KrajnjiKorisniciKobsonRoute: typeof KrajnjiKorisniciKobsonRoute
   UslugeSlugRoute: typeof UslugeSlugRoute
   VestiSlugRoute: typeof VestiSlugRoute
   VestiIndexRoute: typeof VestiIndexRoute
@@ -625,11 +651,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InstitucijeIamresFederacijaIdentitetaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/institucije/kobson': {
+      id: '/institucije/kobson'
+      path: '/institucije/kobson'
+      fullPath: '/institucije/kobson'
+      preLoaderRoute: typeof InstitucijeKobsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/institucije/veb-proksi': {
       id: '/institucije/veb-proksi'
       path: '/institucije/veb-proksi'
       fullPath: '/institucije/veb-proksi'
       preLoaderRoute: typeof InstitucijeVebProksiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/krajnji-korisnici/kobson': {
+      id: '/krajnji-korisnici/kobson'
+      path: '/krajnji-korisnici/kobson'
+      fullPath: '/krajnji-korisnici/kobson'
+      preLoaderRoute: typeof KrajnjiKorisniciKobsonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/usluge/$slug': {
@@ -830,7 +870,9 @@ const rootRouteChildren: RootRouteChildren = {
     InstitucijeDigitalniSertifikatiRouteWithChildren,
   InstitucijeIamresFederacijaIdentitetaRoute:
     InstitucijeIamresFederacijaIdentitetaRouteWithChildren,
+  InstitucijeKobsonRoute: InstitucijeKobsonRoute,
   InstitucijeVebProksiRoute: InstitucijeVebProksiRoute,
+  KrajnjiKorisniciKobsonRoute: KrajnjiKorisniciKobsonRoute,
   UslugeSlugRoute: UslugeSlugRoute,
   VestiSlugRoute: VestiSlugRoute,
   VestiIndexRoute: VestiIndexRoute,

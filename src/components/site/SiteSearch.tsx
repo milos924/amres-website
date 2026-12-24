@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/command";
 import { amresExtraLinks, amresLinks, type Href } from "@/data/navigation";
 import { useContent } from "@/lib/content";
+import { englishNews, englishServices } from "@/data/locales/en";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +29,7 @@ const pages: { label: string; href: Href }[] = [
 export function SiteSearch({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
   const go = useNavigateHref();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { infoPages, news, services } = useContent();
   const searchablePages = [...pages, ...infoPages.map((p) => ({ label: p.title, href: { info: p.slug } as Href }))];
 
@@ -65,27 +66,27 @@ export function SiteSearch({ className }: { className?: string }) {
         <CommandInput placeholder={t({ sr: "Претражите странице, услуге и вести…", en: "Search pages, services and news…" })} />
         <CommandList className="max-h-[420px]">
           <CommandEmpty>{t({ sr: "Нема резултата.", en: "No results." })}</CommandEmpty>
-          <CommandGroup heading="Услуге">
+          <CommandGroup heading={t("Услуге")}>
             {services.map((s) => (
-              <CommandItem key={s.slug} value={`${s.title} ${s.short}`} onSelect={() => select({ service: s.slug })}>
+              <CommandItem key={s.slug} value={`${s.title} ${s.short} ${englishServices[s.slug]?.title ?? ""} ${englishServices[s.slug]?.short ?? ""}`} onSelect={() => select({ service: s.slug })}>
                 <Wrench className="text-signal-strong" />
-                {s.title}
+                {lang === "en" ? englishServices[s.slug]?.title ?? t(s.title) : s.title}
               </CommandItem>
             ))}
           </CommandGroup>
-          <CommandGroup heading="Странице">
+          <CommandGroup heading={t("Странице")}>
             {searchablePages.map((p) => (
               <CommandItem key={p.label} value={p.label} onSelect={() => select(p.href)}>
                 <FileText className="text-signal-strong" />
-                {p.label}
+                {t(p.label)}
               </CommandItem>
             ))}
           </CommandGroup>
-          <CommandGroup heading="Вести">
+          <CommandGroup heading={t("Вести")}>
             {news.map((n) => (
               <CommandItem key={n.slug} value={n.title} onSelect={() => select({ news: n.slug })}>
                 <Newspaper className="text-signal-strong" />
-                {n.title}
+                {lang === "en" ? englishNews[n.slug]?.title ?? t(n.title) : n.title}
               </CommandItem>
             ))}
           </CommandGroup>

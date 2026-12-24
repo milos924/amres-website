@@ -20,11 +20,11 @@ export function PageHeader({ title, eyebrow, intro, crumbs, aside, titleClassNam
     <section className="relative overflow-hidden border-b bg-mist">
       <div className="pointer-events-none absolute inset-0 grid-lines-light [mask-image:linear-gradient(to_left,black,transparent_75%)]" />
       <div className="container-site relative py-12 md:py-16">
-        <nav aria-label="Путања">
+        <nav aria-label={local("Путања")}>
           <ol className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
             <li>
               <Link to="/" className="transition-colors hover:text-navy">
-                Почетна
+                {local("Почетна")}
               </Link>
             </li>
             {crumbs.map((c, i) => (

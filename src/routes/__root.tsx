@@ -12,24 +12,26 @@ import { useEffect, type ReactNode } from "react";
 
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
+import { CookieConsent } from "@/components/site/CookieConsent";
 import { Toaster } from "@/components/ui/sonner";
-import { LanguageProvider } from "@/lib/i18n";
+import { LanguageProvider, useLang } from "@/lib/i18n";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
+  const { t } = useLang();
   return (
     <div className="container-site flex min-h-[60vh] items-center py-24">
       <div className="max-w-xl">
-        <p className="eyebrow text-signal-strong">Грешка 404</p>
-        <h1 className="mt-4 text-4xl font-semibold">Страница није пронађена</h1>
-        <p className="mt-4 text-body">Страница коју тражите не постоји или је премештена.</p>
+        <p className="eyebrow text-signal-strong">{t("Грешка 404")}</p>
+        <h1 className="mt-4 text-4xl font-semibold">{t("Страница није пронађена")}</h1>
+        <p className="mt-4 text-body">{t("Страница коју тражите не постоји или је премештена.")}</p>
         <Link
           to="/"
           className="mt-8 inline-flex h-11 items-center rounded-md bg-navy px-5 text-sm font-semibold text-primary-foreground hover:bg-ink"
         >
-          Назад на почетну
+          {t("Назад на почетну")}
         </Link>
       </div>
     </div>
@@ -39,6 +41,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const { t } = useLang();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -46,8 +49,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">Страница није учитана</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Дошло је до грешке. Покушајте поново или се вратите на почетну.</p>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">{t("Страница није учитана")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t("Дошло је до грешке. Покушајте поново или се вратите на почетну.")}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -56,13 +59,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Покушај поново
+            {t("Покушај поново")}
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Почетна
+            {t("Почетна")}
           </a>
         </div>
       </div>
@@ -130,6 +133,7 @@ function RootComponent() {
           </main>
           <Footer />
         </div>
+        <CookieConsent />
         <Toaster position="bottom-right" />
       </LanguageProvider>
     </QueryClientProvider>

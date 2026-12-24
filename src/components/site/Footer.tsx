@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { footerColumns } from "@/data/navigation";
 import { site, telHref } from "@/data/site";
 import { useLang } from "@/lib/i18n";
+import { OPEN_COOKIE_SETTINGS_EVENT } from "./CookieConsent";
 
 import { AppLink } from "./AppLink";
 import { Logo } from "./Logo";
@@ -20,7 +21,7 @@ export function Footer() {
       <div className="container-site relative">
         <div className="grid gap-10 border-b border-ink-line py-14 md:grid-cols-[1.2fr_2fr]">
           <div className="max-w-sm">
-            <Link to="/" aria-label="АМРЕС – почетна страна">
+            <Link to="/" aria-label={t({ sr: "АМРЕС – почетна страна", en: "AMRES – homepage" })}>
               <Logo tone="footer" />
             </Link>
             <p className="mt-6 text-sm leading-relaxed">
@@ -119,6 +120,11 @@ export function Footer() {
               <Link to="/mapa-sajta" className={link + " text-xs"}>
                 {t({ sr: "Мапа сајта", en: "Sitemap" })}
               </Link>
+            </li>
+            <li>
+              <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))} className={link + " text-xs"}>
+                {t({ sr: "Подешавања колачића", en: "Cookie settings" })}
+              </button>
             </li>
           </ul>
         </div>
