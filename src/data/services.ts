@@ -1493,6 +1493,7 @@ if (iamresService) {
       list: [
         "[Услови остваривања услуге Федерације идентитета](/dokumenti/amres/akti/uslovi/uslovi_ostvarivanja_usluge_federacija_identiteta.pdf)",
         "[Metadata Registration Practice Statement](/usluge/iamres-mrps)",
+        "[Уговор о статусу корисника Федерације идентитета](https://amres.ac.rs/dokumenti/institucije/iamres-federacija-identiteta/Ugovor_o_statusu_korisnika_Federacije_identiteta.docx)",
       ],
     },
     {
